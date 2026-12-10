@@ -527,7 +527,7 @@ internal class ScanFlowModel(
         }
     }
 
-    /** Pauses a save's OCR after the page it is reading, as the app goes to the background (decision of 2026-10-20, item 6). */
+    /** Pauses a save's OCR after the page it is reading, as the app goes to the background (SPEC:R51). */
     fun pauseReading() {
         foreground.value = false
     }

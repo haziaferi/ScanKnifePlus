@@ -172,7 +172,7 @@ internal fun SaveDialog(
 
 /**
  * Leaving without Done (SPEC:R40): Save scan keeps the [count] scanned pages in the app ([onKeep]), Discard drops them,
- * Keep scanning stays ([onStay]). Back from an edited Single page ([retake], owner's call of 2026-11-25), staying keeps the edit screen and
+ * Keep scanning stays ([onStay]). Back from an edited Single page ([retake], SPEC:R40), staying keeps the edit screen and
  * discarding goes back to the camera, so those two read Keep editing and Retake.
  */
 @Composable

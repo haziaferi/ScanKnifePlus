@@ -105,7 +105,7 @@ internal fun SearchableView(
     var job by remember { mutableStateOf<Job?>(null) }
     val showLoadingWarning = rememberLoadingWarning(check.running || currentState == ToolState.PROCESSING)
 
-    // Reading finishes the page it is on and waits while the app is in the background (decision of 2026-10-20, item 6).
+    // Reading finishes the page it is on and waits while the app is in the background, as on Save (SPEC:R51).
     val running = remember { MutableStateFlow(true) }
     LifecycleStartEffect(running) {
         running.value = true

@@ -97,7 +97,7 @@ fun ScanFlow(onClose: () -> Unit, onSaved: () -> Unit, importUris: List<Uri> = e
         granted = CameraPermission.isGranted(context)
         onPauseOrDispose {}
     }
-    // A save's OCR finishes the page it is reading and waits while the app is in the background (decision of 2026-10-20, item 6).
+    // A save's OCR finishes the page it is reading and waits while the app is in the background (SPEC:R51).
     LifecycleStartEffect(model) {
         model.resumeReading()
         onStopOrDispose { model.pauseReading() }

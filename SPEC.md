@@ -20,7 +20,6 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R21 | App identity | 2. Principles and platform |
 | D-R22 | App backup | 2. Principles and platform |
 | D-R23 | Languages | 2. Principles and platform |
-| I-R24 | English-only text | 2. Principles and platform |
 | D-R25 | OpenScan parity | 3. Scanner engine |
 | D-R136 | OpenScan quirks fixed | 3. Scanner engine |
 | D-R26 | Dart behaviours kept | 3. Scanner engine |
@@ -102,7 +101,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R94 | Passwords in tools | 10. Tools |
 | D-R95 | Default author | 10. Tools |
 | D-R96 | Output metadata | 10. Tools |
-| D-R97 | Links inside PDFs | 10. Tools |
+| D-R97 | Web links | 10. Tools |
 | D-R98 | Remove links | 10. Tools |
 | D-R129 | Remove links wording | 10. Tools |
 | D-R99 | Crop pages | 10. Tools |
@@ -295,25 +294,6 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Since:** 2026-10-27 · owner · migrated
 
-### I-R24 · English-only text
-
-**Rule:** Some text is written in Kotlin rather than in string resources and shows in English in both languages, as the rows below list.
-
-**Values:**
-
-| Where | Text |
-|---|---|
-| About | library descriptions |
-| Extract images | `ExtractedImages` messages |
-| File sizes | "Unknown size" |
-| Settings | palette names |
-| Watermark | templates DRAFT, CONFIDENTIAL, APPROVED |
-| `UnifiedPreview` | two content descriptions |
-
-**Evidence:** Listed when the Italian translation landed (#68, 2026-10-27). Not checked: whether later PRs moved any of them into resources.
-
-**Since:** 2026-10-27 · builder · migrated
-
 ## 3. Scanner engine
 
 ### D-R25 · OpenScan parity
@@ -483,7 +463,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Rule:** The camera is released when the app pauses, waiting at most 1 s for it to close, and the scanner screen is locked to portrait. Tablets that ignore the portrait lock at target SDK 37 are left as they are.
 
-**Evidence:** #36 (release on pause, device run on the 6T); `CLOSE_WAIT_MS = 1_000` in `ScanCameraController.kt:90`.
+**Evidence:** #36 (release on pause, device run on the 6T); `CLOSE_WAIT_MS = 1_000L` in `ScanCameraController.kt:90`.
 
 **Acceptance:** `CameraLifecycleTest`, `CloseWaitTest` and `HoldPortraitTest` pass: the camera closes on pause within 1 s, and the scanner holds portrait.
 
@@ -1257,7 +1237,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Redact | before and after, then the skipped notice, in the card; the report card under it |
 | Remove links | report rows of what was removed |
 
-**Evidence:** `SuccessView.kt` (#85 added the size and folder line).
+**Evidence:** `SuccessView.kt` (#85 added the size and folder line). Not checked: the Split row is not built; `SplitView.kt:307` shows the plain result card, with no "Share all".
 
 **Acceptance:** `ResultPlaceTest` and `ToolScaffoldTest` pass, and on every Done screen Open and Share sit on the result card.
 
@@ -1290,7 +1270,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Remove links, Crop, Filters, Merge, Re-edit | yes |
 | Delete, Rearrange, Rotate, Split | yes |
 
-**Evidence:** `PasswordLine()` in `Tool.kt` (#74); Delete, Rearrange, Rotate and Split from #78.
+**Evidence:** `PasswordLine()` in `Tool.kt` (#74); Delete, Rearrange, Rotate and Split from #78. Not checked: the several-files wording is not in `strings.xml` yet; every tool shows `tool_keeps_password`.
 
 **Acceptance:** `PasswordLineTest` and `KeepProtectionTest` pass.
 
@@ -1337,7 +1317,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R90 · Tool catalog
 
-**Rule:** The tool catalog is one list in four headed sections, Edit, Optimize, Secure and Convert, with a search field (R91). The two tools decided but not yet built join the sections in the rows below.
+**Rule:** The tool catalog is one list in four headed sections, Edit, Optimize, Secure and Convert, with a search field (R91). The reader's tool sheet shows the open file as a chip above the list. The two tools decided but not yet built join the sections in the rows below.
 
 **Values:**
 
@@ -1346,13 +1326,13 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Filters | Optimize |
 | Redact | Secure |
 
-**Evidence:** `ToolCatalog.kt`: 23 tools in the four sections; Redact and Filters are not in it, checked 2026-12-10.
+**Evidence:** `ToolCatalog.kt`: 24 tools in the four sections; Redact and Filters are not in it; the chip is in `ToolPicker.kt`; checked 2026-12-11.
 
 **Acceptance:** `ToolCatalogTest` passes, and the catalog shows the four sections in order.
 
 **Not:** A two-column grid of cards: it scored 77.1 against the list's 86.0, and all three judges shipped the list.
 
-**Since:** 2026-11-25 · owner · migrated
+**Since:** 2026-12-11 · owner · migrated
 
 ### D-R91 · Tool search
 
@@ -1447,13 +1427,15 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Since:** 2026-10-13 · owner · migrated
 
-### D-R97 · Links inside PDFs
+### D-R97 · Web links
 
-**Rule:** A link inside a PDF asks before it opens, like every link in the app.
+**Rule:** Every web link, inside a PDF or anywhere else in the app, asks before it opens the browser and shows the whole address. Open starts the browser and Cancel stays.
 
-**Acceptance:** `ReaderLinkTest` passes.
+**Evidence:** `AboutView.kt` (the link dialog) and the reader's link handling (#47).
 
-**Since:** 2026-10-17 · owner · migrated
+**Acceptance:** `ReaderLinkTest` passes, and a link on About asks first with the whole address.
+
+**Since:** 2026-12-11 · owner · migrated
 
 ### D-R98 · Remove links
 
@@ -1840,13 +1822,13 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R120 · How changes land
 
-**Rule:** Each change is a small pull request, one per stage or layer. Before it is called ready it gets an independent gap check and one final check; it is squash-merged on the owner's "Merge it", never pushed to `main` directly.
+**Rule:** Each change is a small pull request, one per stage or layer. Before it is called ready it gets an independent gap check and one final check; it is merged on the owner's "Merge it" by the method the README's "How changes land" names (squash by default), never pushed to `main` directly.
 
-**Evidence:** The squash merges #79 to #89 in `git log`; #83 merged by the auto-merge the owner turned on.
+**Evidence:** `README.md` "How changes land"; the squash merges #79 to #89 in `git log`; #83 merged by the auto-merge the owner turned on.
 
 **Acceptance:** none: a working practice.
 
-**Since:** 2026-11-22 · owner · migrated
+**Since:** 2026-12-11 · owner · migrated
 
 ### D-R121 · Design before build
 
@@ -1987,7 +1969,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R94 · Passwords in tools: `LockedFilePromptTest` and `KeepProtectionTest` pass, and a PDF with only an owner password opens with no prompt.
 - R95 · Default author: A Remove links output carries the default author, and a Redact output does not.
 - R96 · Output metadata: A tool's output has no Producer or Creator entry it did not have before.
-- R97 · Links inside PDFs: `ReaderLinkTest` passes.
+- R97 · Web links: `ReaderLinkTest` passes, and a link on About asks first with the whole address.
 - R98 · Remove links: `RemoveLinksTest` passes: each row's object is removed or kept, and counted, as the row says.
 - R129 · Remove links wording: Each element shows its row's text.
 - R99 · Crop pages: `CropViewTest` and `PageCropTest` pass.

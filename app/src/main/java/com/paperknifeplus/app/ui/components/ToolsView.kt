@@ -56,7 +56,7 @@ internal fun toolMatches(query: String, name: String, description: String): Bool
     }
 }
 
-/** From this many letters a typed word may differ in its last one (user's choice, 2026-11-25). */
+/** From this many letters a typed word may differ in its last one (SPEC:R91). */
 private const val FORGIVING_LENGTH = 5
 
 /**
