@@ -63,10 +63,10 @@ import androidx.compose.ui.unit.dp
 import com.paperknifeplus.app.R
 import com.paperknifeplus.app.ui.theme.TargetStep
 
-/** Miniatures per grid row (U1). */
+/** Miniatures per grid row (SPEC:R80). */
 private const val COLUMNS = 5
 
-/** Up to this many pages a grid shows every page; a longer file shows [FIRST_PAGES] (two rows) and "Show all N pages" (U1). */
+/** Up to this many pages a grid shows every page; a longer file shows [FIRST_PAGES] (two rows) and "Show all N pages" (SPEC:R80). */
 internal const val GRID_ALL_UP_TO = 15
 private const val FIRST_PAGES = 10
 
@@ -110,7 +110,7 @@ internal fun PageGridNote(note: String?, hint: PageHoldHint, modifier: Modifier 
 }
 
 /**
- * The shared page grid (U1): [pageCount] miniatures, five per row, rows wrapping, nothing scrolling sideways. A file of more than
+ * The shared page grid (SPEC:R79): [pageCount] miniatures, five per row, rows wrapping, nothing scrolling sideways. A file of more than
  * [GRID_ALL_UP_TO] pages shows two rows and "Show all N pages", which opens the rest in place.
  *
  * Each tile is the [miniature] of its page (0-based index) with its number under it, and the accent ring and a check when [isSelected]. A

@@ -270,7 +270,7 @@ internal fun DeleteSavedDialog(name: String, onDelete: () -> Unit, onDismiss: ()
     )
 }
 
-/** The search over file names (user answer 7); it narrows whichever list shows. */
+/** The search over file names (SPEC:R134); it narrows whichever list shows. */
 @Composable
 private fun SearchField(query: String, onChange: (String) -> Unit) {
     OutlinedTextField(
