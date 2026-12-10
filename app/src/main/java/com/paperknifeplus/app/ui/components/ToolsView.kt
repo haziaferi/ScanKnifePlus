@@ -103,7 +103,7 @@ fun ToolsView(
     }
 }
 
-/** One tool: icon tile, name and description in a row (T2). Accent-free (3d): the accent is kept for Scan. */
+/** One tool: icon tile, name and description in a row (T2). Accent-free (SPEC:R73): the accent is kept for Scan. */
 @Composable
 private fun ToolRow(tool: Tool, onClick: () -> Unit) {
     Row(

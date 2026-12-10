@@ -99,7 +99,7 @@ internal fun canOpenInReader(mime: String?): Boolean = mime == "application/pdf"
 /** The share intent for [entry]'s output of type [mime]; null when the entry has no file (e.g. PDF to Text). */
 internal fun historyShareIntent(entry: ActivityEntry, mime: String): Intent? = entry.uri?.let { ScanExport.shareIntent(it, entry.name, mime) }
 
-/** History's filter chips (2a), each with the message shown when it matches nothing; [CONFLICTS] shows only for the folder. */
+/** History's filter chips (SPEC:R134), each with the message shown when it matches nothing; [CONFLICTS] shows only for the folder. */
 enum class HistoryFilter(@StringRes val label: Int, @StringRes val empty: Int) {
     ALL(R.string.history_filter_all, R.string.history_empty_all),
     SCANS(R.string.history_filter_scans, R.string.history_empty_scans),

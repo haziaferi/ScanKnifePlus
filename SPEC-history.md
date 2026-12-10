@@ -6,6 +6,8 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-10-09 · R19 · added · Permissions · owner
 - 2026-10-09 · R26 · added · Dart behaviours kept · builder
 - 2026-10-09 · R121 · added · Design before build · owner
+- 2026-10-09 · R136 · added · OpenScan quirks fixed · owner
+- 2026-10-09 · R137 · added · Scan library records · owner
 - 2026-10-10 · R25 · added · OpenScan parity · owner
 - 2026-10-11 · R17 · added · Offline and de-googled · owner
 - 2026-10-11 · R18 · added · Device-agnostic camera · owner
@@ -23,10 +25,13 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-10-13 · R96 · added · Output metadata · owner
 - 2026-10-13 · R127 · added · No splash wait · owner
 - 2026-10-14 · R109 · added · Tool-quality choices · builder
+- 2026-10-14 · R138 · added · Page number placeholders · builder
+- 2026-10-14 · R139 · added · Font for page numbers and watermarks · builder
 - 2026-10-15 · R42 · added · Page sizes · owner
 - 2026-10-15 · R60 · added · Working copy · owner
 - 2026-10-16 · R30 · added · Capture modes · owner
 - 2026-10-16 · R73 · added · Palettes and themes · owner
+- 2026-10-16 · R141 · added · Done in the scan flow · owner
 - 2026-10-17 · R31 · added · Mode lock · owner
 - 2026-10-17 · R39 · added · Camera turned off · owner
 - 2026-10-17 · R41 · added · Detected outline kept · owner
@@ -36,6 +41,8 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-10-17 · R112 · added · Settings, About and credits · owner
 - 2026-10-17 · R133 · added · Screens of their own · owner
 - 2026-10-17 · R134 · added · History search · owner
+- 2026-10-17 · R140 · added · Saved signatures · owner
+- 2026-10-17 · R143 · added · Copy · owner
 - 2026-10-20 · R113 · added · Launcher icon dart · owner
 - 2026-10-20 · R114 · added · Icon colours · owner
 - 2026-10-20 · R115 · added · Wordmark · owner
@@ -74,6 +81,7 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-11-01 · R102 · added · Redact · owner
 - 2026-11-01 · R104 · added · Filters and the filter picker · owner
 - 2026-11-01 · R106 · added · Re-edit a scan · owner
+- 2026-11-01 · R142 · added · Colours over pages · owner
 - 2026-11-20 · R88 · added · Page-range field · owner
 - 2026-11-20 · R95 · added · Default author · owner
 - 2026-11-20 · R98 · added · Remove links · owner

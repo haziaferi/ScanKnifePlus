@@ -328,7 +328,7 @@ internal class ScanFlowModel(
 
     /**
      * Queues camera shot [shot] cropped to [quad] as a [shotMode] shot: a Book mode shot becomes two pages, turned upright by [quarterTurns].
-     * A Single page shot opens Review once its page is stored; one that fails stays on the Scanner with retry and dismiss (7b). False if the
+     * A Single page shot opens Review once its page is stored; one that fails stays on the Scanner with retry and dismiss (SPEC:R38). False if the
      * session is not running.
      */
     fun add(shot: File, quad: Quad?, quarterTurns: Int, shotMode: CaptureMode = mode): Boolean {

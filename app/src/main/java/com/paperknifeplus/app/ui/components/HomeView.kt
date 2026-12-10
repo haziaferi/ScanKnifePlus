@@ -74,7 +74,7 @@ private const val IMAGE_TYPES = "image/*"
 
 /**
  * Home: header (wordmark, All tools, Settings), the folder bar (2b, [folder], opening Folder setup with [onFolder]; Move to folder while
- * [appFiles] wait in the app), the scan card and the Recent list (1a, 3c, 3d), which follows History: the newest files of the folder
+ * [appFiles] wait in the app), the scan card and the Recent list (SPEC:R130), which follows History: the newest files of the folder
  * ([recentFolder]) when one is listed, else this session's outputs, with the files [saved] in the app or elsewhere. The card's upper part
  * starts a scan ([onScan], as the bottom bar's Scan does; SPEC:R130), and below it Import photos (the system picker, then the scan flow with the
  * picked images) and Open PDF (the system picker, then the reader); the accent stays on Scan, the active tab and the Scan tag.
@@ -121,7 +121,7 @@ fun HomeView(
     }
 }
 
-/** The wordmark with the All tools and Settings buttons (3c). */
+/** The wordmark with the All tools and Settings buttons (SPEC:R75). */
 @Composable
 private fun HomeHeader(onAllTools: () -> Unit, onSettings: () -> Unit) {
     Row(

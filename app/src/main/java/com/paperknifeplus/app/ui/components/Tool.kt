@@ -138,7 +138,7 @@ enum class ToolCategory(@StringRes val label: Int) {
     CONVERT(R.string.tool_category_convert)
 }
 
-/** Which palette pair draws a tag. The accepted design (3d) keeps the accent to scans, so every tool shares the [TOOL] pair. */
+/** Which palette pair draws a tag. SPEC:R73 keeps the accent to scans, so every tool shares the [TOOL] pair. */
 enum class TagRole {
     SCAN, TOOL;
 
@@ -409,7 +409,7 @@ private fun appFolderPdfs(): RecentPdfs? {
 }
 
 /**
- * The empty tool screen (1b, then 1c): a card naming the tool's [title] and its three steps ([chooseStep], [task], saving), then the newest
+ * The empty tool screen (SPEC:R93): a card naming the tool's [title] and its three steps ([chooseStep], [task], saving), then the newest
  * PDFs of the user's folder, or those kept in the app without a listed folder ([LocalFolderPdfs]), which [onOpenRecent] opens in the tool,
  * and [chooseLabel] (T1, the picker) pinned at the bottom. With none to list, or without [onOpenRecent] (a tool that takes images), only
  * the card shows.
@@ -504,7 +504,7 @@ fun ToolCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 }
 
 /**
- * A tool screen with its rank-1 [action] (T1, [actionEnabled]) pinned full width at the bottom (2b), so no text size scrolls it away; the
+ * A tool screen with its rank-1 [action] (T1, [actionEnabled]) pinned full width at the bottom (SPEC:R87), so no text size scrolls it away; the
  * [content] above it scrolls, or with [scroll] false fills the space and scrolls itself (a lazy grid of pages). A tool with a second way
  * to save ([secondary], T2) shows it beside the action, the two one height. A tool that saves one new PDF says so in a line over the action
  * ([savesNewPdf], SPEC:R84). An action that saves through [save] gets "Save elsewhere…" (T3) under it, which runs it with the system picker. When
@@ -627,7 +627,7 @@ fun PdfThumbnail(uri: Uri, password: String?, modifier: Modifier = Modifier) {
 internal const val THUMBNAIL_SCALE = 0.4f
 
 /**
- * The picked file as a small card (2b): its first page (from [uri], opened with [password]), [name] over [details] (size and pages), the
+ * The picked file as a small card (SPEC:R87): its first page (from [uri], opened with [password]), [name] over [details] (size and pages), the
  * [PasswordLine] when the tool's output [keepsPassword], and Change ([onChange], T3). The name wraps rather than clips.
  */
 @Composable
@@ -668,7 +668,7 @@ internal fun CardChange(onClick: () -> Unit) {
 }
 
 /**
- * The fact that a tool's output keeps the open password of its source (SPEC:R94), under the file on the file card and the result card:
+ * The fact that a tool's output keeps the open password of its source (SPEC:R86), under the file on the file card and the result card:
  * a lock and one wording wherever it shows.
  */
 @Composable
@@ -919,7 +919,7 @@ val pageBadge: Color @Composable get() = LocalScanPalette.current.camera.cam.cop
 /** The text and icons on [pageBadge]. */
 val pageBadgeText: Color @Composable get() = LocalScanPalette.current.camera.onCam
 
-/** Marks drawn over a page (the crop frame and its handles): the palette's Light accent in both themes, since pages are light (15a). */
+/** Marks drawn over a page (the crop frame and its handles): the palette's Light accent in both themes, since pages are light (SPEC:R142). */
 val pageMark: Color
     @Composable get() = LocalScanPalette.current.let { tokens -> AppPalette.entries.firstOrNull { it.oled == tokens }?.light ?: tokens }.acf
 

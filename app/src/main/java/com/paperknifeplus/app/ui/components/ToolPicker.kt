@@ -47,7 +47,7 @@ import com.paperknifeplus.app.ui.theme.TargetStep
 
 /**
  * The tool sheet, both the All tools sheet and the reader's: every [ToolCatalog] tool (SPEC:R90) under the title and the search field,
- * which stay in view while the list scrolls (SPEC:R91). [fileName] is the file the chosen tool opens with, shown as a chip (35) at the top of
+ * which stay in view while the list scrolls (SPEC:R91). [fileName] is the file the chosen tool opens with, shown as a chip (SPEC:R90) at the top of
  * the list; removing it calls [onRemoveFile], after which the tool opens empty. No chip without [onRemoveFile].
  */
 @Composable

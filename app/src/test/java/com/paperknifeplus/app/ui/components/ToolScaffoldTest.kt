@@ -43,7 +43,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 
-/** The tools' shared scaffold: the empty screen's recent list (1b + 1c), the pinned action (2b) and the result screen (3b). */
+/** The tools' shared scaffold: the empty screen's recent list (SPEC:R93), the pinned action (SPEC:R87) and the result screen (SPEC:R85). */
 @RunWith(RobolectricTestRunner::class)
 class ToolScaffoldTest {
     @get:Rule(order = 0)

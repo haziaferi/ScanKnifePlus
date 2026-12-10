@@ -113,7 +113,7 @@ internal const val OPENSCAN_URL = "https://github.com/ethereal-developers/OpenSc
 internal const val SOURCE_URL = "https://github.com/haziaferi/ScanKnifePlus"
 
 /**
- * The About page (5b): the app and its version, three short facts, the credits, the non-affiliation note, then Legal (libraries, licence and
+ * The About page (SPEC:R112): the app and its version, three short facts, the credits, the non-affiliation note, then Legal (libraries, licence and
  * the source code). Every web link asks before it opens the browser (SPEC:R97).
  */
 @Composable

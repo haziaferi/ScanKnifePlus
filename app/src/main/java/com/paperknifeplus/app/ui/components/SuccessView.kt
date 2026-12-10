@@ -60,7 +60,7 @@ internal const val PDF_MIME = "application/pdf"
 internal const val ZIP_MIME = "application/zip"
 
 /**
- * The tools' shared result screen (3b), under [ToolScreenBar]: a check and [message], then a card with the saved [result] (its first page,
+ * The tools' shared result screen (SPEC:R85), under [ToolScreenBar]: a check and [message], then a card with the saved [result] (its first page,
  * name, size and folder (SPEC:R85), [subMessage] and the [PasswordLine] when it [keepsPassword]) whose rank-1 action is Open ([onOpen], the
  * reader) with Share beside it, or Share alone when the result does not open in the reader; then the [report] of what was removed, when there
  * is one (SPEC:R85); below, Process more files and Back to tools ([onDone]). It scrolls, so nothing clips at large text sizes.

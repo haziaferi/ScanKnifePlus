@@ -420,7 +420,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Home | Scan | History (3c): Scan is the bar's filled rank-1 action; the active tab is the only other accent (3d). */
+/** Home | Scan | History (SPEC:R75): Scan is the bar's filled rank-1 action; the active tab is the only other accent (SPEC:R73). */
 @Composable
 internal fun MainBottomBar(currentScreen: String, onNavigate: (String) -> Unit, onScan: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surface) {

@@ -131,7 +131,7 @@ internal class SurfaceViewProvider : Preview.SurfaceProvider, SurfaceHolder.Call
 }
 
 /**
- * The camera preview, uncropped and centred in the space it is given, with the live outline drawn over it: a tap focuses there (25a) and a
+ * The camera preview, uncropped and centred in the space it is given, with the live outline drawn over it: a tap focuses there (SPEC:R34) and a
  * pinch zooms. Binds [controller] to the screen's lifecycle while shown, so the camera closes when the screen pauses and when the
  * viewfinder leaves the screen. In [book] mode the outline carries the split line and the labels of the two pages it would add after
  * [count] pages.

@@ -279,7 +279,7 @@ fun LinksView(
                                         )
                                     }
                                 }
-                                // The counts of the choices sit last, right above the button (SPEC:R83).
+                                // The counts of the choices sit last, right above the button (SPEC:R98).
                                 LinkCountsCard(counts, options, Modifier.padding(16.dp))
                             }
                         }

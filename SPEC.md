@@ -22,6 +22,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R23 | Languages | 2. Principles and platform |
 | I-R24 | English-only text | 2. Principles and platform |
 | D-R25 | OpenScan parity | 3. Scanner engine |
+| D-R136 | OpenScan quirks fixed | 3. Scanner engine |
 | D-R26 | Dart behaviours kept | 3. Scanner engine |
 | D-R27 | Document detection | 3. Scanner engine |
 | D-R28 | Auto-capture timing | 3. Scanner engine |
@@ -42,6 +43,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | I-R43 | Default page size | 5. Review and save |
 | D-R44 | Review | 5. Review and save |
 | D-R45 | Page edits in Review | 5. Review and save |
+| D-R141 | Done in the scan flow | 5. Review and save |
 | D-R46 | Check crop | 5. Review and save |
 | D-R47 | Document names | 5. Review and save |
 | D-R48 | Save dialog | 5. Review and save |
@@ -53,6 +55,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R54 | Text layer | 6. OCR |
 | D-R55 | Make PDF searchable tool | 6. OCR |
 | D-R56 | Folder layout | 7. Storage and History |
+| D-R137 | Scan library records | 7. Storage and History |
 | D-R57 | Saving with no folder | 7. Storage and History |
 | D-R58 | Saving with a folder | 7. Storage and History |
 | D-R59 | Choosing a folder | 7. Storage and History |
@@ -71,6 +74,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R71 | Large text | 8. Layout and visual system |
 | D-R72 | Contrast | 8. Layout and visual system |
 | D-R73 | Palettes and themes | 8. Layout and visual system |
+| D-R142 | Colours over pages | 8. Layout and visual system |
 | D-R74 | Dialog titles at large text | 8. Layout and visual system |
 | D-R75 | Bottom bar | 8. Layout and visual system |
 | D-R130 | Home's scan card | 8. Layout and visual system |
@@ -82,6 +86,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R81 | Notes | 9. Shared components |
 | D-R82 | Confirm dialog | 9. Shared components |
 | D-R83 | Commit labels | 9. Shared components |
+| D-R143 | Copy | 9. Shared components |
 | D-R84 | New-PDF line | 9. Shared components |
 | D-R85 | Done screens | 9. Shared components |
 | D-R132 | Done headlines | 9. Shared components |
@@ -114,6 +119,9 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R109 | Tool-quality choices | 10. Tools |
 | D-R110 | PDF to images | 10. Tools |
 | D-R111 | Images to PDF | 10. Tools |
+| D-R138 | Page number placeholders | 10. Tools |
+| Q-R139 | Font for page numbers and watermarks | 10. Tools |
+| A-R140 | Saved signatures | 10. Tools |
 | D-R112 | Settings, About and credits | 10. Tools |
 | O-R113 | Launcher icon dart | 11. Brand |
 | D-R114 | Icon colours | 11. Brand |
@@ -152,7 +160,7 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | Password line | The line under a file card or result card saying the output keeps the source's password. |
 | Segmented control | `SegmentedChoice`: one row of 2-3 segments, one selected. |
 | Tip card | A closable card that points to another tool or explains a limit. |
-| Target step | One of T1 to T4 in R73: the minimum drawn size and hit area of a control. |
+| Target step | One of T1 to T4 in R68: the minimum drawn size and hit area of a control. |
 | Large text | The system text size at 1.3x or 2.0x; layouts are checked at 1.0x, 1.3x and 2.0x. |
 | Commit | A dialog's or screen's one primary action. |
 | 6T | The owner's OnePlus 6T (Android 11), the main test phone. |
@@ -240,7 +248,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R20 · Licences
 
-**Rule:** ScanKnife+ is GPL-3.0-or-later, and `NOTICE.md` carries the licences of the code it includes, as the rows below say. Code from PaperKnife (AGPL-3.0) or PaperKnifePlusPC is reimplemented, never copied.
+**Rule:** ScanKnife+ is GPL-3.0-or-later, and `NOTICE.md` carries the licences of the code it includes, as the rows below say. Code from PaperKnife (AGPL-3.0) is reimplemented, never copied.
 
 **Values:**
 
@@ -318,6 +326,27 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Since:** 2026-10-10 · owner · migrated
 
+### D-R136 · OpenScan quirks fixed
+
+**Rule:** The Android-side quirks of OpenScan in the rows below are fixed, and the scanner's output stays as R25 says.
+
+**Values:**
+
+| OpenScan quirk | ScanKnife+ |
+|---|---|
+| Colons in file names | ASCII names (R47) |
+| A name taken is overwritten | a numbered suffix (R47) |
+| The whole cache is wiped | only the files of one scan are deleted |
+| Saves to a hard-coded Downloads path | saves to the chosen folder (R56) |
+| Camera permission asked at app open | asked when the scanner opens (R19) |
+| The shutter blocked while a shot encodes | the shutter stays available |
+
+**Evidence:** Android layer decisions, 2026-10-09.
+
+**Acceptance:** `ScanSessionTest` passes, and a second shot can be taken while the first still encodes.
+
+**Since:** 2026-10-09 · owner · migrated
+
 ### D-R26 · Dart behaviours kept
 
 **Rule:** Kotlin code in `:scanner-core` reproduces each Dart behaviour in the rows below, so that R25 holds.
@@ -341,7 +370,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Rule:** Detection runs OSS-DocumentScanner's outline search first and OpenScan's as the fallback.
 
-**Evidence:** On the hand-marked answer key of 23 photos the combination finds 16 outlines against OpenScan's 14 (#58, `docs/scanner-bench/`); the speed pass kept its output bit-identical.
+**Evidence:** On the hand-marked answer key of 29 photos, with outlines scored on 23, the combination finds 16 against OpenScan's 14 (#58, `docs/scanner-bench/`); the speed pass kept its output bit-identical.
 
 **Acceptance:** The scanner benchmark's detector identity check against the recorded quads passes.
 
@@ -436,7 +465,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Stored page | at most 2400 px | 85 |
 | Original | at most 3200 px | 80 |
 
-**Evidence:** `STILL_JPEG_QUALITY = 95` in `ScanCameraController.kt:84`; `StoredImage.PAGE_MAX_EDGE` and `ORIGINAL_MAX_EDGE` in `CaptureStore.kt`; checked 2026-12-10. A stored page gives OCR about 205 DPI on A4 (`docs/research/ocr-resolution.md`).
+**Evidence:** `STILL_JPEG_QUALITY = 95` in `ScanCameraController.kt:84`; `PAGE_MAX_EDGE` and `ORIGINAL_MAX_EDGE` in `StoredImage.kt:14,18` (`:scanner-core`); checked 2026-12-10. A stored page gives OCR about 205 DPI on A4 (`docs/research/ocr-resolution.md`).
 
 **Acceptance:** A captured page's stored image is at most 2400 px and its original at most 3200 px on the long edge.
 
@@ -444,19 +473,19 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R34 · Flash and zoom
 
-**Rule:** Stills are taken with the flash off; the torch is a toggle. A tap on the picture zooms at the tapped point.
+**Rule:** Stills are taken with the flash off; the torch is a toggle. A tap on the picture focuses at that point, and a pinch zooms.
 
-**Acceptance:** Stills are taken with the flash off, the torch toggles on and off, and a tap on the picture zooms at that point.
+**Acceptance:** Stills are taken with the flash off, the torch toggles on and off, a tap focuses at the tapped point, and a pinch zooms.
 
 **Since:** 2026-10-11 · owner · migrated
 
 ### D-R35 · Camera lifecycle
 
-**Rule:** The camera is released when the app pauses, and the scanner screen is locked to portrait. Tablets that ignore the portrait lock at target SDK 37 are left as they are.
+**Rule:** The camera is released when the app pauses, waiting at most 1 s for it to close, and the scanner screen is locked to portrait. Tablets that ignore the portrait lock at target SDK 37 are left as they are.
 
-**Evidence:** #36 (release on pause, device run on the 6T).
+**Evidence:** #36 (release on pause, device run on the 6T); `CLOSE_WAIT_MS = 1_000` in `ScanCameraController.kt:90`.
 
-**Acceptance:** `CameraLifecycleTest` and `HoldPortraitTest` pass: the camera closes on pause, and the scanner holds portrait.
+**Acceptance:** `CameraLifecycleTest`, `CloseWaitTest` and `HoldPortraitTest` pass: the camera closes on pause within 1 s, and the scanner holds portrait.
 
 **Since:** 2026-10-28 · owner · migrated
 
@@ -583,11 +612,21 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R45 · Page edits in Review
 
-**Rule:** Each page can be rotated, re-cropped and filtered, and every edit can be undone. Rotation is relative to the kept original, and page labels move with their pages.
+**Rule:** Each page can be rotated, re-cropped, filtered and deleted, and every edit can be undone; a delete is followed by Undo. Rotation is relative to the kept original, and page labels move with their pages.
 
 **Acceptance:** `PageEditingTest` passes: a filter or re-crop can be undone, and a rotation is measured from the original.
 
 **Since:** 2026-10-13 · owner · migrated
+
+### D-R141 · Done in the scan flow
+
+**Rule:** In Review, Done sits bottom-right; in the scanner, the shutter sits centred between the page stack and Done. In OLED the thumbnails in Review's row are dimmed and framed in the surface colour, so they do not outweigh Done.
+
+**Evidence:** `ReviewScreen.kt:143,525`, `ScannerScreen.kt:128`; mockup choices of 2026-10-16.
+
+**Acceptance:** In OLED, Review's thumbnails are drawn dimmed, and Done sits at the bottom right.
+
+**Since:** 2026-10-16 · owner · migrated
 
 ### D-R46 · Check crop
 
@@ -677,7 +716,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R52 · Text copy
 
-**Rule:** "Also save the text as .txt" saves the recognised text beside the PDF, its pages separated by a form feed. Saved through the picker, a second picker opens for the .txt.
+**Rule:** "Also save the text as .txt" saves the recognised text beside the PDF, its pages separated by a form feed. Saved through the picker, a second picker opens for the .txt, and a failed .txt write there shows no message.
 
 **Acceptance:** With the .txt switch on, a .txt of the PDF's name sits beside it, its pages separated by form feeds.
 
@@ -740,6 +779,18 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Since:** 2026-10-13 · owner · migrated
 
+### D-R137 · Scan library records
+
+**Rule:** Each scan is a folder of its page images and a `document.json` record, read and written as plain files. A scan saved also adds a History entry.
+
+**Evidence:** `ScanLibrary.kt:52`.
+
+**Acceptance:** A saved scan's folder holds its pages and a `document.json` that a restart reads back.
+
+**Not:** Room or KSP: plain files need no schema migration.
+
+**Since:** 2026-10-09 · owner · migrated
+
 ### D-R57 · Saving with no folder
 
 **Rule:** With no folder chosen, scans and tool results save to the app's private storage (`filesDir`) with no picker. The commit stays the primary button, and a smaller "Save elsewhere…" opens the system picker. History and Home's folder bar say "Saved in the app until you choose a folder".
@@ -794,11 +845,11 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R62 · Folder out of reach
 
-**Rule:** When the folder cannot be reached, a dialog offers "Not now", "Save elsewhere" and "Choose again".
+**Rule:** When the folder cannot be reached, saving a scan opens a dialog offering "Not now", "Save elsewhere" and "Choose the folder again". A tool saves its output in the app instead, and the folder bar reads "Can't reach" and the folder's name.
 
-**Evidence:** Not checked: L8 decided that the failed-copy message `tool_copy_failed` ("Saved locally in the app. Could not access your folder.") is reworded, and whether #88 or #89 did so.
+**Evidence:** `scan_folder_blocked_choose` and `folder_bar_unreachable` in `strings.xml`; the old failed-copy message `tool_copy_failed` is gone (#88); checked 2026-12-10.
 
-**Acceptance:** With the folder out of reach, saving shows the dialog with "Not now", "Save elsewhere" and "Choose again".
+**Acceptance:** With the folder out of reach, saving a scan shows the dialog with its three choices, and `SaveTargetTest` passes for tools.
 
 **Since:** 2026-11-26 · owner · migrated
 
@@ -948,7 +999,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R71 · Large text
 
-**Rule:** Text follows the system text size. At 2.0x on a 320 × 640 dp screen everything on every screen is reachable, and nothing on any screen scrolls sideways.
+**Rule:** Text follows the system text size. At 2.0x on a 320 × 640 dp screen everything on every screen is reachable, and nothing on any screen scrolls sideways. A tool's file card and choices scroll with its pages, and no label breaks inside a word.
 
 **Acceptance:** `LargeTextLayoutTest` reaches every control at 2.0x on 320 and 384 dp widths.
 
@@ -974,7 +1025,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R73 · Palettes and themes
 
-**Rule:** Settings offers three palettes, Still Water (the default), Rose and Graphite Scholastic, each in a Light and an OLED theme. The blue palettes use a blue accent, and no surface is pure black or pure white.
+**Rule:** Settings offers three palettes, Still Water (the default), Rose and Graphite Scholastic, each in a Light and an OLED theme. The blue palettes use a blue accent, and no surface is pure black or pure white. The accent is kept to Scan and the active tab; tool rows and tags are accent-free.
 
 **Evidence:** #42 (theme and tokens).
 
@@ -983,6 +1034,16 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 **Not:** A grey dark theme.
 
 **Since:** 2026-10-16 · owner · migrated
+
+### D-R142 · Colours over pages
+
+**Rule:** Paper, ink and redaction fills show the PDF's own content. Marks drawn over a page, such as the selection, the crop frame and its handles, use the palette's Light accent in both themes, since pages are light.
+
+**Evidence:** `Tool.kt:922`; variants page answers of 2026-11-01.
+
+**Acceptance:** In the OLED theme the crop frame is drawn in the Light theme's accent.
+
+**Since:** 2026-11-01 · owner · migrated
 
 ### D-R74 · Dialog titles at large text
 
@@ -1166,6 +1227,16 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Since:** 2026-11-24 · owner · migrated
 
+### D-R143 · Copy
+
+**Rule:** Text the app shows is in sentence case and comes from `strings.xml`. The same action has the same label on every screen.
+
+**Evidence:** Answers on #46, 2026-10-17.
+
+**Acceptance:** none: applied in review of each string.
+
+**Since:** 2026-10-17 · owner · migrated
+
 ### D-R84 · New-PDF line
 
 **Rule:** On the screens of the seven commits in R83 that save one PDF, the line above the button reads "Saves a new PDF. The original stays as it is." ("Salva un nuovo PDF. L'originale resta com'è.").
@@ -1176,7 +1247,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R85 · Done screens
 
-**Rule:** Every Done screen shows a result card with Open and Share beside it. Under the file name a line gives the size in the locale's format and the folder ("1.2 MB · Download"): the folder only when Android reports it, the size whenever it is known. A warning about the result sits inside the card above Open and Share, report rows follow the card, and a before-and-after pair sits at the top of the card.
+**Rule:** Every Done screen shows a result card with Open and Share beside it. Under the file name a line gives the size in the locale's format and the folder ("1.2 MB · Download"): the folder only when Android reports it, "In the app" for a file kept in the app, the size whenever it is known. A warning about the result sits inside the card above Open and Share, report rows follow the card, and a before-and-after pair sits at the top of the card.
 
 **Values:**
 
@@ -1227,7 +1298,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R87 · File card
 
-**Rule:** A tool screen's file card shows the file's name, Change (T3) and the password line. Add a link has the same file card as Remove links.
+**Rule:** A tool screen's file card is small and shows the file's name, Change (T3) and the password line. Add a link has the same file card as Remove links. The tool's action is pinned full width at the bottom (T1).
 
 **Acceptance:** Every tool screen with a chosen file shows its name, Change and, for a protected file, the password line.
 
@@ -1266,23 +1337,20 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R90 · Tool catalog
 
-**Rule:** The tool catalog is one list in four headed sections, Edit, Optimize, Secure and Convert, with a search field (R91). The tools decided but not yet built join the sections in the rows below.
+**Rule:** The tool catalog is one list in four headed sections, Edit, Optimize, Secure and Convert, with a search field (R91). The two tools decided but not yet built join the sections in the rows below.
 
 **Values:**
 
 | Tool | Section |
 |---|---|
-| Links (Remove links, Add a link) | Edit |
-| Crop pages | Edit |
 | Filters | Optimize |
 | Redact | Secure |
-| Make PDF searchable | Convert |
 
 **Evidence:** `ToolCatalog.kt`: 23 tools in the four sections; Redact and Filters are not in it, checked 2026-12-10.
 
 **Acceptance:** `ToolCatalogTest` passes, and the catalog shows the four sections in order.
 
-**Not:** A two-column grid of cards: it scored 77.1 against the list's 86.0, and all three judges shipped the list. Tags on catalog entries (2026-10-17): the sections replaced them.
+**Not:** A two-column grid of cards: it scored 77.1 against the list's 86.0, and all three judges shipped the list.
 
 **Since:** 2026-11-25 · owner · migrated
 
@@ -1417,14 +1485,15 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Element | Text |
 |---|---|
 | Task line | "Remove links, all or only external ones, and scripts that run on their own" |
-| Italian task line | "Spariscono tutti i link e gli script che si avviano da soli" |
+| Italian task line | "Rimuovi i link, tutti o solo quelli esterni, e gli script che si avviano da soli" |
+| Tool subtitle | "Remove or add links", until Add a link is built |
 | Count tile | "script that runs on its own" / "scripts that run on their own" |
 | Report row | "Scripts that run on their own" |
 | Progress | "Removing links…" |
-| Done headline | "Links removed" |
-| Nothing to remove | the button disabled, reading "Nothing to remove", and no choices |
+| Done headline | "Links removed" (R132) |
+| Nothing to remove | the counts read "No links or scripts in this file", the button is disabled and reads "Nothing to remove", no choices show, and nothing is saved |
 
-**Evidence:** #74, #77.
+**Evidence:** #74, #77. Not checked: the Done headline in `strings.xml` (`links_done`) still reads "Link removal complete".
 
 **Acceptance:** Each element shows its row's text.
 
@@ -1452,6 +1521,13 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Rule:** Split has three modes on one segmented control, Pick pages, By ranges and By bookmarks. By bookmarks cuts at every level up to the chosen one, with the levels on one row and their counts on one line under it ("Top level makes 6 files, 2 levels 14, 3 levels 23."). A split into several files saves them in a `<name>-parts` folder.
 
+**Values:**
+
+| Case | Behaviour |
+|---|---|
+| By ranges | a semicolon separates files and commas join pages inside one file ("1-3, 5; 6-9" makes two files) |
+| A file without bookmarks | By bookmarks stays visible but disabled, with "This file has no bookmarks"; the subtitle reads "Extract pages or split into files" |
+
 **Evidence:** Engines `splitPdf` and `bookmarkParts` in `PdfSplit.kt` (#39). Not checked: the modes have no screen yet.
 
 **Acceptance:** `PdfSplitTest` passes; once Split's screen is built, it offers the three modes on one segmented control.
@@ -1460,7 +1536,14 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R101 · Merge
 
-**Rule:** Each file in Merge has an expand-in-place card holding its Pages field and its page miniatures, shown as large numbered tiles. A range error stays on the collapsed card's Pages pill ("Pages 1-3, 7" with a warning icon), and the button names what to fix ("Check the pages of file 2"). A page named twice is copied, and the output keeps the source's password.
+**Rule:** Each file in Merge has an expand-in-place card holding its Pages field and its page miniatures, shown as large numbered tiles. A range error stays on the collapsed card's Pages pill ("Pages 1-3, 7" with a warning icon), and the button names what to fix ("Check the pages of file 2"). A page named twice is copied, and protected inputs give the output the rows below say.
+
+**Values:**
+
+| Protected inputs | Output |
+|---|---|
+| All with the same password | keeps that password |
+| Different passwords | no password; a line says so, and Done offers Protect |
 
 **Evidence:** Engine `mergePdfs` with `keepRanges` in `PdfMerge.kt` (#39). Not checked: the Pages field has no screen yet; the output dropped the source's password when found on 2026-10-31, to be fixed with a failing test first.
 
@@ -1491,7 +1574,9 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Case | Behaviour |
 |---|---|
 | Images on a page | a warning, never closable |
-| Streams over 64 MB | left in place and counted as skipped; the Done screen warns |
+| Phrases | one per run |
+| Box list | says that words under a box are also removed wherever they appear in the file |
+| Streams over 64 MB | left in place and counted as skipped; the Done screen's notice gives the count and what to do, not the limit |
 | Done at 2.0x | Open one scroll down, the warning read first |
 | Rendering | the platform renderer (`NativePageRasterizer`) |
 
@@ -1503,7 +1588,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R103 · Add a link
 
-**Rule:** Add a link has three named steps under the Links tabs, and links text the user selects, as in any document, to a web address or a page in the same file. Linked text is underlined, opens its link on a tap, and offers Change and Remove. A page with no text shows a notice and "Make searchable first", which runs OCR and returns to Links.
+**Rule:** Add a link has three named steps under the Links tabs, and links text the user selects, as in any document, to a web address or a page in the same file. Linked text carries the link's own underline in the standard link blue, drawn by PDF viewers with nothing printed into the page; it opens its link on a tap and offers Change and Remove. A page with no text shows a notice and "Make searchable first", which runs OCR and returns to Links.
 
 **Evidence:** Not checked: no screen yet.
 
@@ -1515,7 +1600,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R104 · Filters and the filter picker
 
-**Rule:** The Filters tool and Review's filter sheet use the same tiles: the page's own preview, the name under it, the candidate tag and the selected ring. The Filters tool has a Before and After toggle and keeps a protected PDF's password; Review's sheet adds "Apply to all N pages" under the tiles.
+**Rule:** The Filters tool and Review's filter sheet use the same tiles: the page's own preview, the name under it, the candidate tag and the selected ring. The Filters tool has a Before and After toggle and keeps a protected PDF's password; Review's sheet adds "Apply to all N pages" under the tiles. Only images are filtered: a scan page keeps its searchable text, and pages of real text are skipped and counted.
 
 **Evidence:** Not checked: the Filters tool has no screen yet.
 
@@ -1545,7 +1630,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R107 · Grayscale
 
-**Rule:** Grayscale converts to true grayscale, with a 150 DPI lossless fallback for content it cannot convert. It works from an owner-only decrypted copy as a precaution.
+**Rule:** Grayscale converts to true grayscale, with a 150 DPI lossless fallback for content it cannot convert. It works from an owner-only decrypted copy as a precaution, and Filters points to it, since it also turns text and drawings grey.
 
 **Evidence:** #37; the decrypted copy was tested on Android 11 only.
 
@@ -1575,7 +1660,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R110 · PDF to images
 
-**Rule:** PDF to images shows Format and then Quality, each in its own full-width row under its own label, and the commit reads "Convert N pages to JPG". The file card and both choices scroll with the pages.
+**Rule:** PDF to images shows Format and then Quality, each in its own full-width row under its own label, and the commit names the page count and the chosen format ("Convert 12 pages to JPG"). The file card and both choices scroll with the pages.
 
 **Evidence:** #86: in a full-width row Format (226 dp) and Quality (266 dp) fit one row at 1.3x on a 320 dp phone.
 
@@ -1597,9 +1682,45 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Since:** 2026-11-25 · owner · migrated
 
+### D-R138 · Page number placeholders
+
+**Rule:** Page number text replaces the placeholders in the rows below.
+
+**Values:**
+
+| Placeholder | Becomes |
+|---|---|
+| `{n}`, `{page}` | the page's number, from 1 |
+| `{total}` | the document's page count |
+| `{date}` | today's date, in the locale's short format |
+
+**Evidence:** `PageTexts.kt:21`; decided by the builder on 2026-10-14.
+
+**Acceptance:** `{page} of {total}` on page 2 of 5 reads "2 of 5".
+
+**Since:** 2026-10-14 · builder · migrated
+
+### Q-R139 · Font for page numbers and watermarks
+
+**Rule:** Which font draws page numbers and watermarks, and must it cover more than Latin?
+
+**Default:** The PDF standard fonts, Latin only: the app's text is English or Italian (R23), so a Unicode font adds size for text the owner does not write.
+
+**Why:** Left open on 2026-10-14 ("no Unicode font yet") for the UI round, which never settled it.
+
+**Since:** 2026-10-14 · builder · migrated
+
+### A-R140 · Saved signatures
+
+**Rule:** A signature image saved in Sign stays in the app and is not copied into the folder; it leaves only through its export button.
+
+**Evidence:** Not checked: this reads the answer of 2026-10-17 "signature image not copied", which gives no more detail.
+
+**Since:** 2026-10-17 · owner · migrated
+
 ### D-R112 · Settings, About and credits
 
-**Rule:** Settings uses one-line rows that open sheets, and Clear cache acts at once. About names the authors of OpenScan and PaperKnife+ with no handles, links to the repository for contributors, carries a line saying the owner is not affiliated with them, links to the source code, and shows `NOTICE` with OpenScan's full BSD licence. Upstream branding is removed.
+**Rule:** Settings uses one-line rows that open sheets, and Clear cache acts at once. About names the authors of OpenScan and PaperKnife+ with no handles, links to the repository for contributors, carries a line saying the owner is not affiliated with them, links to the source code, and shows `NOTICE` with OpenScan's full BSD licence. Upstream branding is removed; the tagline "Native PDF workshop" and the long credits stay.
 
 **Evidence:** #28, #33.
 
@@ -1719,7 +1840,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Rule:** Each change is a small pull request, one per stage or layer. Before it is called ready it gets an independent gap check and one final check; it is squash-merged on the owner's "Merge it", never pushed to `main` directly.
 
-**Evidence:** #79 to #89 merged this way.
+**Evidence:** The squash merges #79 to #89 in `git log`; #83 merged by the auto-merge the owner turned on.
 
 **Acceptance:** none: a working practice.
 
@@ -1745,6 +1866,9 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | XML comments | never a double hyphen inside |
 | Line endings | LF, set by `.gitattributes` |
 | Text files (Markdown, plain text) | no hard wrapping mid-sentence |
+| Dead code | code a decision makes unnecessary is pruned, not kept dormant |
+| Shared parts | a mode or option arrives with the pull request that first uses it |
+| Bugs | fixed in the pull request that finds them, with a new test |
 
 **Evidence:** #60 (LF).
 
@@ -1754,7 +1878,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R123 · Release 2.0
 
-**Rule:** The first release is version 2.0, versionCode 3. No tag, release, release workflow or AAB is made, as releases are not published (R124). Release notes are written in English and Italian for the owner's approval.
+**Rule:** The first release is version 2.0, versionCode 3. No tag, release or release workflow is made and no AAB is attached to a release, as releases are not published (R124). Release notes are written in English and Italian for the owner's approval, and the README's Download section changes only once a release is published.
 
 **Evidence:** `app/build.gradle.kts:22-23` (#73); draft notes `docs/release-notes/v2.0.md`, untracked.
 
@@ -1783,6 +1907,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R22 · App backup: The merged manifest has `allowBackup="false"` and the backup rules exclude every domain.
 - R23 · Languages: Every string in `values/strings.xml` has an Italian entry in `values-it/strings.xml`.
 - R25 · OpenScan parity: `./gradlew :scanner-core:test` passes against the parity fixtures.
+- R136 · OpenScan quirks fixed: `ScanSessionTest` passes, and a second shot can be taken while the first still encodes.
 - R26 · Dart behaviours kept: Replacing any row's Kotlin with the Kotlin default makes a parity test fail.
 - R27 · Document detection: The scanner benchmark's detector identity check against the recorded quads passes.
 - R28 · Auto-capture timing: On the 6T a page held still is captured 1.35 s after it stops moving, and a page shaking 3-4% is never captured.
@@ -1791,8 +1916,8 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R31 · Mode lock: After one shot the mode band shows the chosen mode and the others cannot be selected.
 - R32 · Camera lens: `LensPolicyTest` passes: a back camera opens first, then an external one, and a front camera only when there is neither, without live detection.
 - R33 · Image sizes: A captured page's stored image is at most 2400 px and its original at most 3200 px on the long edge.
-- R34 · Flash and zoom: Stills are taken with the flash off, the torch toggles on and off, and a tap on the picture zooms at that point.
-- R35 · Camera lifecycle: `CameraLifecycleTest` and `HoldPortraitTest` pass: the camera closes on pause, and the scanner holds portrait.
+- R34 · Flash and zoom: Stills are taken with the flash off, the torch toggles on and off, a tap focuses at the tapped point, and a pinch zooms.
+- R35 · Camera lifecycle: `CameraLifecycleTest`, `CloseWaitTest` and `HoldPortraitTest` pass: the camera closes on pause within 1 s, and the scanner holds portrait.
 - R36 · Auto-capture: On a fresh install auto-capture is on; turned off, it stays off after a restart and the steadiness cue is hidden; while it waits, the ring fills and the capture fires as it closes.
 - R37 · Scanner overlay: Text and icons over the picture reach at least 4.5:1 over a white page in every palette (R72), and Retry and Dismiss stay above the footer at 2.0x.
 - R38 · Failed shot: A shot that fails shows a retry, and the retry takes a new shot.
@@ -1802,6 +1927,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R42 · Page sizes: A Fit page's long edge equals A4's and its aspect equals the image's.
 - R44 · Review: Review shows the row described in every mode; dragging the row up opens the all-pages sheet with Add page last; the arrows change only the shown page.
 - R45 · Page edits in Review: `PageEditingTest` passes: a filter or re-crop can be undone, and a rotation is measured from the original.
+- R141 · Done in the scan flow: In OLED, Review's thumbnails are drawn dimmed, and Done sits at the bottom right.
 - R46 · Check crop: `CheckCropTest` passes.
 - R47 · Document names: A scan made at 14:30:05 on 10 October 2026 is named `scanknife-scan-2026-10-10-143005`.
 - R48 · Save dialog: `SaveDialogTest` passes, and at 2.0x on a 320 dp phone the dialog scrolls while its buttons stay in place.
@@ -1813,12 +1939,13 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R54 · Text layer: `InvisibleTextTest` passes, and a saved PDF embeds a Liberation Sans subset for its text layer.
 - R55 · Make PDF searchable tool: `SearchablePdfTest` and `SearchableViewTest` pass: a page with text is kept unless Redo is on, and a redo leaves no old render-mode-3 text on the page.
 - R56 · Folder layout: `ScanFolderTest` passes: a scan saved into the folder is a PDF at its top level, with its images in `Scan sources/<name>/`.
+- R137 · Scan library records: A saved scan's folder holds its pages and a `document.json` that a restart reads back.
 - R57 · Saving with no folder: `SavedFilesTest` passes; with no folder, a tool's commit saves without opening a picker.
 - R58 · Saving with a folder: With a folder, a tool's commit writes into the folder without a picker.
 - R59 · Choosing a folder: `AppFolderMoveTest` passes: after a folder is chosen every kept file is in it and the app's copy is gone, and an interrupted move finishes at the next launch.
 - R60 · Working copy: Editing a scan and saving it leaves no page file that the edit made obsolete.
 - R61 · Sync conflicts: `SyncConflictTest` passes, and History labels a conflict copy "Conflict copy" and leaves it out of the recent list.
-- R62 · Folder out of reach: With the folder out of reach, saving shows the dialog with "Not now", "Save elsewhere" and "Choose again".
+- R62 · Folder out of reach: With the folder out of reach, saving a scan shows the dialog with its three choices, and `SaveTargetTest` passes for tools.
 - R63 · History: `SavedHistoryTest` passes: after a restart History lists what each row gives, and keeps at most 100 picker saves.
 - R64 · Deleting and clearing History: Delete on a kept file asks first, then deletes it; "Clear history" leaves kept files listed and deletes no file.
 - R134 · History search: Typing in History's search narrows the rows to matching file names, and no match shows the row's text.
@@ -1831,6 +1958,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R71 · Large text: `LargeTextLayoutTest` reaches every control at 2.0x on 320 and 384 dp widths.
 - R72 · Contrast: `CameraContrastTest` passes, and a contrast check of every screen finds navigation and button labels at 7:1 or more and all other text at AA or more.
 - R73 · Palettes and themes: Settings offers the three palettes in Light and OLED, a fresh install opens on Still Water, and no theme colour is `#000000` or `#FFFFFF`.
+- R142 · Colours over pages: In the OLED theme the crop frame is drawn in the Light theme's accent.
 - R74 · Dialog titles at large text: `DialogTextScaleTest` passes: at 2.0x every dialog title keeps its longest word whole, at no less than the dialog's body text size.
 - R75 · Bottom bar: The bottom bar shows Home, Scan and History, Scan in the centre; the selected tab is Bold and the others Medium.
 - R130 · Home's scan card: TalkBack reads the card as one button with the label above, and a tap anywhere on its upper part opens the scanner.
@@ -1873,6 +2001,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R109 · Tool-quality choices: `GrayscaleConverterTest` passes, and tool outputs write their JPEG images at quality 0.9.
 - R110 · PDF to images: PDF to images shows Format, then Quality, each one row at 1.3x on a 320 dp phone, and the commit names the page count.
 - R111 · Images to PDF: `ImageToPdfViewTest` passes, and the "Page size" row scrolls with the images.
+- R138 · Page number placeholders: `{page} of {total}` on page 2 of 5 reads "2 of 5".
 - R112 · Settings, About and credits: `AboutViewTest`, `SettingsViewTest` and `ClearCacheTest` pass, and About shows no handles.
 - R114 · Icon colours: Running `make_icon.py` regenerates the drawables with the row's colours and leaves no diff.
 - R115 · Wordmark: `WordmarkTest` passes.

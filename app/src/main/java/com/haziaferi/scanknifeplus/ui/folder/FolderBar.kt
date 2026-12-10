@@ -47,7 +47,7 @@ import com.paperknifeplus.app.ui.theme.LocalScanPalette
 import com.paperknifeplus.app.ui.theme.TargetStep
 
 /**
- * Home's folder bar (2b) on the bar token, apart from the ground: where files are saved, with Change; without a folder, that files are saved
+ * Home's folder bar (SPEC:R57) on the bar token, apart from the ground: where files are saved, with Change; without a folder, that files are saved
  * in the app, with Move to folder while [appFiles] are kept there and Choose folder otherwise; that the folder cannot be reached, with Choose
  * again; or the copy of the scans into a new folder, with its progress. History shows the same bar over its list while files wait to move.
  * The whole bar opens Folder setup (T2); the state is said in words, never by colour alone.

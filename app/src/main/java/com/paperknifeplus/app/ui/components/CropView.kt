@@ -135,7 +135,7 @@ internal fun CropArea.withEdge(edge: FrameEdge, value: Float): CropArea {
 
 /**
  * Crop pages: one frame, dragged by its corners on the page in the viewer, kept as fractions of the page so every page gets it scaled
- * (14a); the grid shows it on the other pages, and Pages chooses all of them or a range. The saved copy's pages get the frame as their crop
+ * (SPEC:R99); the grid shows it on the other pages, and Pages chooses all of them or a range. The saved copy's pages get the frame as their crop
  * box, the content stays in the file (hence the tip pointing to Redact), and it keeps the source's password.
  */
 @Composable
