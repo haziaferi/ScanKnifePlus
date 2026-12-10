@@ -250,7 +250,7 @@ internal fun ScannerScreen(ui: ScannerUi, actions: ScannerActions, preview: @Com
                 .padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 24.dp)
         ) {
             if (!single) {
-                // Each side slot ends where the centred shutter begins, so neither reaches its hit area (R14 rule 4).
+                // Each side slot ends where the centred shutter begins, so neither reaches its hit area (SPEC:R69).
                 val side = Modifier.widthIn(max = (maxWidth - SHUTTER) / 2)
                 PageStack(ui, actions.onReview, side.align(Alignment.CenterStart))
                 DoneButton(ui.count > 0, actions.onReview, side.align(Alignment.CenterEnd))

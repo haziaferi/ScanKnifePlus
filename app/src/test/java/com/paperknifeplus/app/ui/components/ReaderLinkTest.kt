@@ -24,7 +24,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.GraphicsMode
 
-/** Decision 27d in the reader: a web link tapped inside a PDF asks first, like every other link in the app. */
+/** SPEC:R97 in the reader: a web link tapped inside a PDF asks first, like every other link in the app. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ReaderLinkTest {

@@ -11,7 +11,7 @@ import com.paperknifeplus.app.ui.theme.PlusJakartaSans
 import org.junit.Assert.fail
 
 /**
- * Rule 1 of 2026-11-21 over every text on screen, in every window: each draws in Plus Jakarta Sans at 12 sp or more, its spans too. The
+ * SPEC:R70 over every text on screen, in every window: each draws in Plus Jakarta Sans at 12 sp or more, its spans too. The
  * style checked is the one the text was laid out with, so a Material component's own default counts as much as a style given in the app.
  * Text marked [DocumentContent] shows a document's own content and is left out.
  */

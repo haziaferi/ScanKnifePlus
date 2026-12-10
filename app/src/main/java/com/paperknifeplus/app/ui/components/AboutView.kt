@@ -114,7 +114,7 @@ internal const val SOURCE_URL = "https://github.com/haziaferi/ScanKnifePlus"
 
 /**
  * The About page (5b): the app and its version, three short facts, the credits, the non-affiliation note, then Legal (libraries, licence and
- * the source code). Every web link asks before it opens the browser (decision 27d).
+ * the source code). Every web link asks before it opens the browser (SPEC:R97).
  */
 @Composable
 fun AboutMain(onNavigate: (String) -> Unit) {
@@ -194,7 +194,7 @@ fun AboutMain(onNavigate: (String) -> Unit) {
     link?.let { url -> WebLinkPrompt(url, onDismiss = { link = null }) }
 }
 
-/** Asks before [url] opens in the browser (decision 27d), showing the whole address; Open starts the browser, Cancel stays. */
+/** Asks before [url] opens in the browser (SPEC:R97), showing the whole address; Open starts the browser, Cancel stays. */
 @Composable
 internal fun WebLinkPrompt(url: String, onDismiss: () -> Unit) {
     val context = LocalContext.current

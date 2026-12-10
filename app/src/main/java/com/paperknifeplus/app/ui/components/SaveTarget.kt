@@ -54,8 +54,9 @@ fun interface SavePlaces {
 val LocalSavePlaces = staticCompositionLocalOf { SavePlaces { null } }
 
 /**
- * The one save path of a tool's output (ledger L8): [launch] makes the file where saves go now ([LocalSavePlaces]) and hands its URI to the
- * tool's callback, as the system picker would have; [launchElsewhere] asks the picker. A launch while a file is being made is ignored.
+ * The one save path of a tool's output (SPEC:R57 and SPEC:R58): [launch] makes the file where saves go now ([LocalSavePlaces]) and hands
+ * its URI to the tool's callback, as the system picker would have; [launchElsewhere] asks the picker. A launch while a file is being made is
+ * ignored.
  */
 class SaveTarget internal constructor(
     private val places: () -> SavePlaces,

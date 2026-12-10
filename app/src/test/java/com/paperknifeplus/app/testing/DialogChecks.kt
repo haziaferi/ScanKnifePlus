@@ -39,7 +39,7 @@ fun SemanticsNodeInteraction.startFill(density: Density): Color {
 fun sameColour(a: Color, b: Color): Boolean = abs(a.red - b.red) + abs(a.green - b.green) + abs(a.blue - b.blue) < 0.03f
 
 /**
- * R5 in an open dialog: of its [buttons], given start to end, the [commit] alone is filled with [fill], and the rest are text buttons. A
+ * SPEC:R82 in an open dialog: of its [buttons], given start to end, the [commit] alone is filled with [fill], and the rest are text buttons. A
  * dialog with no commit (null) fills none of them.
  */
 fun SemanticsNodeInteractionsProvider.assertCommitFilled(buttons: List<String>, commit: String?, fill: Color, density: Density, where: String) {
@@ -70,7 +70,7 @@ fun assertWordsWhole(layout: TextLayoutResult) {
     }
 }
 
-/** Decision 6 of 2026-11-24 for the dialog [title]: its words whole, at [floor] (the dialog's body text) or larger. */
+/** SPEC:R74 for the dialog [title]: its words whole, at [floor] (the dialog's body text) or larger. */
 fun SemanticsNodeInteractionsProvider.assertTitleFits(title: String, floor: TextUnit) {
     for (layout in dialogTextLayouts(title)) {
         assertWordsWhole(layout)

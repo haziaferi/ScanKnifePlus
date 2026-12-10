@@ -54,9 +54,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Ledger L8's new controls at twice the text size, on the 6T's 384 dp and on 320 dp, in English and Italian: "Save elsewhere…" sits
- * directly under each tool's save button (a page grid's under its file card, at this text size) and under the Save dialog's commit, and
- * History's Move to folder line, Home's folder bar and the
+ * The storage controls (SPEC:R57, SPEC:R59, SPEC:R64) at twice the text size, on the 6T's 384 dp and on 320 dp, in English and Italian:
+ * "Save elsewhere…" sits directly under each tool's save button (a page grid's under its file card, at this text size) and under the Save
+ * dialog's commit, and History's Move to folder line, Home's folder bar and the
  * Delete dialog show whole. Each check holds every target to its step with no overlap ([assertTargetsFit]) and finds its text uncut.
  */
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // Real text measurement, so text wraps.
@@ -111,7 +111,7 @@ abstract class StorageLayout {
         val button = target(elsewhere)
         val least = with(rule.density) { TargetStep.ACT.hit.toPx() } - 0.5f
         assertTrue("$where: Save elsewhere is ${button.hit}", button.hit.height >= least && button.hit.width >= least)
-        // A page grid at large text keeps it under its file card, so a whole page always fits in view (rule 10): it scrolls with the pages.
+        // A page grid at large text keeps it under its file card, so a whole page always fits in view (SPEC:R71): it scrolls with the pages.
         if (generateSequence(button.parent) { it.parent }.any { SemanticsActions.ScrollBy in it.config }) {
             assertWhole(elsewhere)
             rule.assertTargetsFit(rule.density, "$where at 2.0x")

@@ -217,7 +217,7 @@ fun rememberToolOutputs(toolId: String): ToolOutputs {
 
 /**
  * The top bar of the tool screens, Settings and About: a back button named [backLabel], [title] over [subtitle], a [changeLabel] button
- * (Change) when [showChange], and the (i) that brings a closed tip back ([onShowTip], R4) when there is one; the three are T2.
+ * (Change) when [showChange], and the (i) that brings a closed tip back ([onShowTip], SPEC:R81) when there is one; the three are T2.
  */
 @Composable
 fun ToolTopBar(
@@ -300,7 +300,7 @@ internal fun RowIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, e
 
 /**
  * A bar: [leading], then [middle], then [trailing]. On one line when the title and the trailing group each get at least their longest word:
- * the leading and trailing controls are then peers at the height of the taller (R14 rule 1), each measured at the width it gets, the title
+ * the leading and trailing controls are then peers at the height of the taller (SPEC:R69), each measured at the width it gets, the title
  * takes the width between, and each is centred in the row. Otherwise the trailing group moves under the title, at the end edge and its own
  * width, so a line breaks between words; a word breaks only when it alone is wider than its line. The leading control then keeps its own
  * step, level with the title's top, and the trailing controls share one height among themselves. Mirrors right to left.
@@ -335,7 +335,7 @@ private fun BarRow(modifier: Modifier, leading: @Composable () -> Unit, middle: 
             val leadPlaced = lead.map { it.measure(loose) }
             val rest = (total - leadPlaced.sumOf { it.width }).coerceAtLeast(0)
             val midPlaced = mid.map { it.measure(Constraints(minWidth = rest, maxWidth = rest)) }
-            // One height for the trailing controls, so a grown label and the (i) beside it stay peers (R14 rule 1).
+            // One height for the trailing controls, so a grown label and the (i) beside it stay peers (SPEC:R69).
             val trailPlaced = trail.map {
                 val shared = it.minIntrinsicHeight(minOf(it.maxIntrinsicWidth(Constraints.Infinity), total))
                 it.measure(Constraints(maxWidth = total, minHeight = shared, maxHeight = shared))
@@ -507,9 +507,9 @@ fun ToolCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
  * A tool screen with its rank-1 [action] (T1, [actionEnabled]) pinned full width at the bottom (2b), so no text size scrolls it away; the
  * [content] above it scrolls, or with [scroll] false fills the space and scrolls itself (a lazy grid of pages). A tool with a second way
  * to save ([secondary], T2) shows it beside the action, the two one height. A tool that saves one new PDF says so in a line over the action
- * ([savesNewPdf], R6). An action that saves through [save] gets "Save elsewhere…" (T3) under it, which runs it with the system picker. When
+ * ([savesNewPdf], SPEC:R84). An action that saves through [save] gets "Save elsewhere…" (T3) under it, which runs it with the system picker. When
  * pinning that would leave the content less than half the window (large text on a short phone), or over a page grid at large text, it goes to the
- * end of the scrolling content instead, or under a page grid's file card ([LocalSaveElsewhere]), so every page stays in reach (rule 10).
+ * end of the scrolling content instead, or under a page grid's file card ([LocalSaveElsewhere]), so every page stays in reach (SPEC:R71).
  */
 @Composable
 fun ToolConfigLayout(
@@ -668,7 +668,7 @@ internal fun CardChange(onClick: () -> Unit) {
 }
 
 /**
- * The fact that a tool's output keeps the open password of its source (decision 20d), under the file on the file card and the result card:
+ * The fact that a tool's output keeps the open password of its source (SPEC:R94), under the file on the file card and the result card:
  * a lock and one wording wherever it shows.
  */
 @Composable
@@ -806,7 +806,7 @@ fun ToolStatusText(text: String) {
 /**
  * The [status] line of a page grid with its text [action] (T3) at the end edge. Side by side while the action's label fits one line beside the
  * status's longest word, the status then wrapping between words; otherwise, measured at the current text size, the action moves under the
- * status, so neither breaks inside a word (rule 10).
+ * status, so neither breaks inside a word (SPEC:R71).
  */
 @Composable
 fun ToolStatusRow(status: String, modifier: Modifier = Modifier, action: @Composable () -> Unit) {

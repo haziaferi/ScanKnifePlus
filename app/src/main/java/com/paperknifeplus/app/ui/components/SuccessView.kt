@@ -61,9 +61,9 @@ internal const val ZIP_MIME = "application/zip"
 
 /**
  * The tools' shared result screen (3b), under [ToolScreenBar]: a check and [message], then a card with the saved [result] (its first page,
- * name, size and folder (rule 14), [subMessage] and the [PasswordLine] when it [keepsPassword]) whose rank-1 action is Open ([onOpen], the
+ * name, size and folder (SPEC:R85), [subMessage] and the [PasswordLine] when it [keepsPassword]) whose rank-1 action is Open ([onOpen], the
  * reader) with Share beside it, or Share alone when the result does not open in the reader; then the [report] of what was removed, when there
- * is one (R8); below, Process more files and Back to tools ([onDone]). It scrolls, so nothing clips at large text sizes.
+ * is one (SPEC:R85); below, Process more files and Back to tools ([onDone]). It scrolls, so nothing clips at large text sizes.
  */
 @Composable
 fun SuccessView(
@@ -201,7 +201,7 @@ internal fun resultPlace(context: Context, uri: Uri): ResultPlace =
         ?: resultPlace(context.contentResolver, uri)
 
 /**
- * The line under the result's name (rule 14): "1.2 MB · Download" (the size in the locale's format; "In the app" for a file kept there), the
+ * The line under the result's name (SPEC:R85): "1.2 MB · Download" (the size in the locale's format; "In the app" for a file kept there), the
  * size or the folder alone when only one is known, nothing for neither. Read off the main thread, it shows once known and takes no room until then.
  */
 @Composable
@@ -214,7 +214,7 @@ private fun ResultPlaceLine(uri: Uri) {
     if (line != null) Text(line, style = MaterialTheme.typography.bodySmall, color = LocalScanPalette.current.meta)
 }
 
-/** The report rows (R8): a card headed What was removed, one row per label and count of [rows], each row read as one. */
+/** The report rows (SPEC:R85): a card headed What was removed, one row per label and count of [rows], each row read as one. */
 @Composable
 private fun ReportRows(rows: List<Pair<String, Int>>, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme

@@ -31,7 +31,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.shadows.ShadowToast
 
-/** Ledger L8: a tool's saved file is listed across restarts under the tool's id, with no copy into a folder; a text read stays in the session. */
+/**
+ * SPEC:R63 and SPEC:R58: a tool's saved file is listed across restarts under the tool's id, with no copy into a folder; a text read stays
+ * in the session.
+ */
 @RunWith(RobolectricTestRunner::class)
 class ToolOutputsTest {
     @get:Rule(order = 0)

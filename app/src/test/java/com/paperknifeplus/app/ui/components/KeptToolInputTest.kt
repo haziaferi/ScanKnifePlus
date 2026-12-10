@@ -37,7 +37,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The empty tool screens with no folder listed list the newest PDFs kept in the app (ledger 2026-11-27, answer 3); with one, the folder's. */
+/** The empty tool screens with no folder listed list the newest PDFs kept in the app (SPEC:R66); with one, the folder's. */
 @RunWith(RobolectricTestRunner::class)
 class KeptToolInputTest {
     @get:Rule(order = 0)

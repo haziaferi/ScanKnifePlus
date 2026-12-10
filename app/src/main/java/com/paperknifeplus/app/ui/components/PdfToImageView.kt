@@ -175,7 +175,7 @@ fun PdfToImageView(
                         scroll = false
                     ) {
                         val qualityLabels = QUALITIES.map { stringResource(it.second) }
-                        // The file card and the choices scroll with the pages, so at large text they never squeeze the grid out (rule 10).
+                        // The file card and the choices scroll with the pages, so at large text they never squeeze the grid out (SPEC:R71).
                         LazyVerticalGrid(
                             columns = GridCells.Fixed(2),
                             modifier = Modifier.weight(1f),

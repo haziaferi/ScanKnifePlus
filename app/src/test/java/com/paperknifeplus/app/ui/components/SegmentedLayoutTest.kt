@@ -36,7 +36,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The choices R2 puts on [SegmentedChoice] in L6, by screen; [labels] are their segments' labels in the app's language. */
+/** The choices SPEC:R78 puts on [SegmentedChoice] in L6, by screen; [labels] are their segments' labels in the app's language. */
 enum class SegmentedPlace(val labels: (Context) -> List<String>) {
     FORMAT({ IMAGE_FORMATS }),
     QUALITY({ it.strings(R.string.pdf2img_quality_standard, R.string.pdf2img_quality_hd, R.string.pdf2img_quality_ultra) }),

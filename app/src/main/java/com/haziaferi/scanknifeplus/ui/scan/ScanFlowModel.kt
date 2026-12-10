@@ -252,7 +252,7 @@ internal class ScanFlowModel(
     val canShoot: Boolean
         get() = !shooting && (mode != CaptureMode.SINGLE || (sessionState.count == 0 && sessionState.failures.isEmpty()))
 
-    /** Back from Single page Review would retake an edited page, so it asks first (decision 6). */
+    /** Back from Single page Review would retake an edited page, so it asks first (SPEC:R40). */
     val backNeedsPrompt: Boolean get() = mode == CaptureMode.SINGLE && edited && pages.isNotEmpty()
 
     val failure: ShotFailure? get() = sessionState.failures.firstOrNull()
@@ -273,7 +273,7 @@ internal class ScanFlowModel(
         if (canChangeMode) mode = next
     }
 
-    /** Turns auto-capture on or off and remembers the choice for the next scan (decision 8a). */
+    /** Turns auto-capture on or off and remembers the choice for the next scan (SPEC:R36). */
     fun toggleAutoCapture() {
         autoCapture = !autoCapture
         prefs.autoCapture = autoCapture
@@ -575,7 +575,7 @@ internal class ScanFlowModel(
         scope.launch { withContext(io) { deleteCreatedDocument(appContext, dest) } }
     }
 
-    /** Leaves the flow without saving a PDF (decision 6): [keep] keeps the pages in the scan library, otherwise they are discarded. */
+    /** Leaves the flow without saving a PDF (SPEC:R40): [keep] keeps the pages in the scan library, otherwise they are discarded. */
     fun leave(keep: Boolean, onDone: () -> Unit) {
         if (keep) commitDelete() else deleted = null
         busy = true

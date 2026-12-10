@@ -106,7 +106,7 @@ internal fun FilterDialog(current: String?, onPick: (String) -> Unit, onDismiss:
 }
 
 /**
- * The export options before saving: page size (Fit included) and an optional password, where empty means none (decision 6a), then Make
+ * The export options before saving: page size (Fit included) and an optional password, where empty means none (SPEC:R48), then Make
  * searchable ([searchable] to start with) and, while it is on, the OCR language ([language] to start with), the Reading layout (Automatic each
  * time) and the .txt copy ([txt] to start with). The PDF is then saved into the user's [folder] when one is chosen (its name, shown here), else
  * kept in the app ("Save scan"), with [onSaveElsewhere] under the commit for where the system file picker says.
@@ -171,7 +171,7 @@ internal fun SaveDialog(
 }
 
 /**
- * Leaving without Done (decision 6, words of rule 5): Save scan keeps the [count] scanned pages in the app ([onKeep]), Discard drops them,
+ * Leaving without Done (SPEC:R40): Save scan keeps the [count] scanned pages in the app ([onKeep]), Discard drops them,
  * Keep scanning stays ([onStay]). Back from an edited Single page ([retake], owner's call of 2026-11-25), staying keeps the edit screen and
  * discarding goes back to the camera, so those two read Keep editing and Retake.
  */
@@ -209,7 +209,7 @@ private fun ChoiceRow(@StringRes label: Int, selected: Boolean, onClick: () -> U
 }
 
 /**
- * One choice of [options] under its [heading], as the app's segmented control (R2), [selected] marked, each labelled by [label]. The
+ * One choice of [options] under its [heading], as the app's segmented control (SPEC:R78), [selected] marked, each labelled by [label]. The
  * heading sits nearer its control (8 dp) than the dialog's groups sit to each other (16 dp). The dialog's colours are the palette's own
  * scheme, so the control needs none of its own.
  */

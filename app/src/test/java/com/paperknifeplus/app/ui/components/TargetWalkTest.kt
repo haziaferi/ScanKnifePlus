@@ -62,7 +62,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * R14 on every screen Robolectric can compose, tall enough that nothing scrolls: every hit area at least 48 x 48 dp, 24 x 24 dp for a T4
+ * SPEC:R68 on every screen Robolectric can compose, tall enough that nothing scrolls: every hit area at least 48 x 48 dp, 24 x 24 dp for a T4
  * control marked by DenseTargets, and none overlapping another ([assertTargetsFit]). Four walks: [TargetWalkTest] at the default text size
  * and [TargetWalkLargeTextTest] at twice it, both on the 6T's 384 dp, then [TargetWalkSmallPhoneDefaultTextTest] and
  * [TargetWalkSmallPhoneTest] at those sizes on 320 dp. The camera preview is out of reach; the scanner's controls are walked over an empty
@@ -89,7 +89,7 @@ abstract class TargetWalk(private val fontScale: Float) {
     private fun walk(where: String) {
         rule.waitForIdle()
         rule.assertTargetsFit(rule.density, "$where at ${fontScale}x")
-        // Sizes are in sp, so the text size does not change them: the default size's walks check the type scale (rule 1).
+        // Sizes are in sp, so the text size does not change them: the default size's walks check the type scale (SPEC:R70).
         if (fontScale == 1f) rule.assertTextOnTheScale(where)
     }
 

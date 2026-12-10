@@ -33,7 +33,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Rule 15 and decisions 3-4: the search field over the tool catalog, in both tool sheets, and the matching behind it. */
+/** SPEC:R91: the search field over the tool catalog, in both tool sheets, and the matching behind it. */
 @RunWith(RobolectricTestRunner::class)
 class ToolSearchTest {
     @get:Rule(order = 0)

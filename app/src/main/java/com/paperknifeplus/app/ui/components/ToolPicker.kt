@@ -46,8 +46,8 @@ import com.paperknifeplus.app.R
 import com.paperknifeplus.app.ui.theme.TargetStep
 
 /**
- * The tool sheet, both the All tools sheet and the reader's: every [ToolCatalog] tool (decision 38) under the title and the search field,
- * which stay in view while the list scrolls (rule 15). [fileName] is the file the chosen tool opens with, shown as a chip (35) at the top of
+ * The tool sheet, both the All tools sheet and the reader's: every [ToolCatalog] tool (SPEC:R90) under the title and the search field,
+ * which stay in view while the list scrolls (SPEC:R91). [fileName] is the file the chosen tool opens with, shown as a chip (35) at the top of
  * the list; removing it calls [onRemoveFile], after which the tool opens empty. No chip without [onRemoveFile].
  */
 @Composable
@@ -86,7 +86,7 @@ fun ToolPickerContent(onToolClick: (String) -> Unit, fileName: String? = null, o
 fun rememberToolSheetState(): SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
 /**
- * The search over the tools' names and descriptions (decision 3): at least T2 high, with a clear button (T3) while it holds text. It takes
+ * The search over the tools' names and descriptions (SPEC:R91): at least T2 high, with a clear button (T3) while it holds text. It takes
  * focus, and so the keyboard, only when tapped; the keyboard's Search key puts the keyboard away.
  */
 @Composable

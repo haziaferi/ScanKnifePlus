@@ -19,7 +19,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Ledger L8 item 6: Folder setup's list of what the folder will hold is marked as an example, with plain sample names and neutral bullets. */
+/** SPEC:R65: Folder setup's list of what the folder will hold is marked as an example, with plain sample names and neutral bullets. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // Real drawing, so the bullets' colours can be read.
 @Config(qualifiers = "w384dp-h2400dp") // Tall enough that the whole list shows.

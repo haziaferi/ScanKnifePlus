@@ -74,7 +74,7 @@ private const val FIRST_PAGES = 10
 private val MINIATURE_SIDE = 64.dp
 
 /**
- * Whether the page grids still show the first-time hint "Touch and hold a page to read it." (rule 10): until the user first touches and holds
+ * Whether the page grids still show the first-time hint "Touch and hold a page to read it." (SPEC:R79): until the user first touches and holds
  * a page miniature, or uses its TalkBack action, on any screen; kept in the app's preferences. Read and change it on the main thread.
  */
 class PageHoldHint(private val context: Context) {

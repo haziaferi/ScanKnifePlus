@@ -31,7 +31,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /**
- * Ledger L8: choosing a folder moves everything kept in the app into it. Each file is copied first and leaves the app only once the folder
+ * SPEC:R59: choosing a folder moves everything kept in the app into it. Each file is copied first and leaves the app only once the folder
  * holds it whole; a scan's PDF goes in as its scan's PDF; a move the folder stops keeps every file and its row, and finishes at a later launch.
  */
 @RunWith(RobolectricTestRunner::class)

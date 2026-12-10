@@ -183,7 +183,7 @@ fun DeleteView(
                             actionEnabled = pagesToDeleteSet.isNotEmpty() && pagesToDeleteSet.size < pageCount,
                             scroll = false
                         ) {
-                            // The file card and the choices scroll with the pages, so no text size squeezes the grid out (rule 10).
+                            // The file card and the choices scroll with the pages, so no text size squeezes the grid out (SPEC:R71).
                             UnifiedPdfPreview(
                                 uri = selectedUri!!,
                                 fileName = fileName,

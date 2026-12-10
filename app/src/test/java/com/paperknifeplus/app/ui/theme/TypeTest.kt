@@ -7,7 +7,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Rule 1 of 2026-11-21: every text style comes from Type.kt, in Plus Jakarta Sans and at 12 sp or more. */
+/** SPEC:R70: every text style comes from Type.kt, in Plus Jakarta Sans and at 12 sp or more. */
 class TypeTest {
     private val slots: Map<String, TextStyle> = with(Typography) {
         mapOf(

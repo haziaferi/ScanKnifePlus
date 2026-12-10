@@ -254,7 +254,7 @@ fun HistoryView(
     }
 }
 
-/** "Delete this file?" for a file kept only in the app, named [name]: Cancel, or Delete, filled in the danger colour (R5). */
+/** "Delete this file?" for a file kept only in the app, named [name]: Cancel, or Delete, filled in the danger colour (SPEC:R82). */
 @Composable
 internal fun DeleteSavedDialog(name: String, onDelete: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
@@ -414,7 +414,7 @@ private fun ConflictActions(item: FolderItem, onOpen: (() -> Unit)?, onOpenOrigi
             color = LocalScanPalette.current.mu
         )
         if (onOpen != null || onOpenOriginal != null) {
-            // Buttons on one line grow to one height (R14 rule 1).
+            // Buttons on one line grow to one height (SPEC:R69).
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 onOpen?.let { RowButton(stringResource(R.string.history_open), it, Modifier.fillMaxRowHeight()) }
                 onOpenOriginal?.let { RowButton(stringResource(R.string.history_conflict_open_original, original), it, Modifier.fillMaxRowHeight()) }

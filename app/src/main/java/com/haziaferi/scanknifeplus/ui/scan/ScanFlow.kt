@@ -248,7 +248,7 @@ fun ScanFlow(onClose: () -> Unit, onSaved: () -> Unit, importUris: List<Uri> = e
         val into = folder?.takeIf { state != null && state != FolderState.NotChosen }?.let { it.name ?: yourFolder }
         val prefs = remember(context) { ScanPreferences(context) }
         val locale = LocalLocale.current.platformLocale
-        // Without a folder the scan's PDF is kept in the app; Save elsewhere asks the picker, as every save did before (ledger L8).
+        // Without a folder the scan's PDF is kept in the app; Save elsewhere asks the picker, as every save did before (SPEC:R57).
         val save = { options: SaveOptions, elsewhere: Boolean ->
             saveOptions = false
             prefs.searchable = options.text != null

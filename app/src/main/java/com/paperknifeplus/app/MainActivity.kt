@@ -400,7 +400,7 @@ class MainActivity : ComponentActivity() {
                                         }
                                         ScanFlow(onClose = leave, onSaved = leave, importUris = importUris, folder = folder)
                                     }
-                                    // Any other route is a tool id; its saves go into the folder, else into the app (ledger L8).
+                                    // Any other route is a tool id; its saves go into the folder, else into the app (SPEC:R57 and SPEC:R58).
                                     else -> ToolCatalog.byId(route)?.let { tool ->
                                         CompositionLocalProvider(LocalSavePlaces provides folder) {
                                             key(tool.id) { tool.screen(ToolLaunch(toolInitialUri, toolInitialPassword, closeTool, openPreview)) }
