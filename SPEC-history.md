@@ -138,3 +138,4 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-10 · R123 · changed · no tag, release workflow or README download section · owner
 - 2026-12-10 · R124 · kind · Q → D · owner
 - 2026-12-10 · R132 · kind · Q → D · owner
+- 2026-12-10 · R118 · changed · Robolectric's framework jar resolved by Gradle in the retried step; tests run Robolectric offline · builder

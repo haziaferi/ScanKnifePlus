@@ -100,6 +100,29 @@ tasks.withType<AbstractArchiveTask>().configureEach {
     isReproducibleFileOrder = true
 }
 
+// SPEC:R118 Robolectric's Android framework jar is resolved by Gradle (retried in CI, kept in Gradle's cache) and the tests run
+// with Robolectric offline, reading it from Gradle's cache folder; left to Robolectric, it is downloaded at test time, unretried.
+val robolectricAndroidAllDeps = configurations.dependencyScope("robolectricAndroidAllDeps")
+val robolectricAndroidAll = configurations.resolvable("robolectricAndroidAll") {
+    extendsFrom(robolectricAndroidAllDeps.get())
+    isTransitive = false
+}
+
+// Resolves the jar alone, so CI can fetch it in its retried step.
+tasks.register("resolveRobolectricAndroidAll") {
+    val jar: FileCollection = robolectricAndroidAll.get()
+    inputs.files(jar)
+    doLast { logger.lifecycle("Robolectric android-all: ${jar.singleFile}") }
+}
+
+tasks.withType<Test>().configureEach {
+    val jar: FileCollection = robolectricAndroidAll.get()
+    inputs.files(jar).withPropertyName("robolectricAndroidAll").withPathSensitivity(PathSensitivity.NAME_ONLY)
+    jvmArgumentProviders.add(CommandLineArgumentProvider {
+        listOf("-Drobolectric.offline=true", "-Drobolectric.dependency.dir=${jar.singleFile.parent}")
+    })
+}
+
 dependencies {
     implementation(project(":scanner-core"))
     implementation(libs.androidx.exifinterface)
@@ -119,6 +142,7 @@ dependencies {
     implementation(libs.tesseract4android.openmp)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    add(robolectricAndroidAllDeps.name, libs.robolectric.android.all)
     testImplementation(libs.androidx.test.core)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
