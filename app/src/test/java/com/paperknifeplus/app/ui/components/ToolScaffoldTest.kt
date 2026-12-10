@@ -176,7 +176,7 @@ class ToolScaffoldTest {
 
     private fun result(onOpen: (() -> Unit)?, mime: String = PDF_MIME, done: () -> Unit = {}, more: () -> Unit = {}) = rule.setContent {
         SuccessView(
-            message = "Compression complete",
+            message = "PDF compressed",
             subMessage = "",
             result = ToolResult(Uri.parse("content://test/out.pdf"), "out.pdf", mime),
             onDone = done,
@@ -189,7 +189,7 @@ class ToolScaffoldTest {
     fun `the result card names the file and opens it in the reader`() {
         var opened = 0
         result(onOpen = { opened++ })
-        rule.onNodeWithText("Compression complete").assertExists()
+        rule.onNodeWithText("PDF compressed").assertExists()
         rule.onNodeWithText("out.pdf").assertExists()
         rule.onNodeWithText("Open").performClick()
         assertEquals(1, opened)

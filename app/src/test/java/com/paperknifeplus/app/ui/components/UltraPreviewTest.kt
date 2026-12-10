@@ -206,7 +206,7 @@ class ToolHandOffTest {
         rule.onNodeWithText(PASSWORD_LINE).assertDoesNotExist()
 
         rule.onNodeWithText("Save PDF").performClick()
-        waitFor("Rearrange complete")
+        waitFor("Pages rearranged")
         rule.onNodeWithText(PASSWORD_LINE).assertDoesNotExist()
         PDDocument.load(output).use { assertEquals(1, it.numberOfPages) }
     }

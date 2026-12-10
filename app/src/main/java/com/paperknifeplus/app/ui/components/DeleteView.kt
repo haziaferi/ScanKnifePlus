@@ -296,7 +296,7 @@ fun DeleteView(
                     }
                     ToolState.SUCCESS -> {
                         SuccessView(
-                            message = stringResource(R.string.delete_delete_complete),
+                            message = pluralStringResource(R.plurals.delete_delete_complete, pagesToDeleteSet.size),
                             subMessage = stringResource(R.string.delete_selected_pages_were_removed),
                             result = outputUri?.let { ToolResult(it, fileName, password = unlockPassword.ifEmpty { null }) },
                             onDone = onBack,

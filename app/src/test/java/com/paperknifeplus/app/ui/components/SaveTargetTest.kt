@@ -277,7 +277,7 @@ class SaveTargetTest {
         rule.waitUntil(30_000) { rule.onAllNodes(hasText("Repair PDF")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Save elsewhere…").assertExists()
         rule.onNodeWithText("Repair PDF").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodes(hasText("Repair complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(30_000) { rule.onAllNodes(hasText("PDF repaired")).fetchSemanticsNodes().isNotEmpty() }
 
         val entry = files.entries().single()
         assertEquals(SavedPlace.APP, entry.place)

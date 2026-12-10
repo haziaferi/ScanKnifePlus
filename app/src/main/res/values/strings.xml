@@ -511,7 +511,7 @@
     <string name="bookmarks_page_range">Page (1-%1$s)</string>
     <string name="bookmarks_pages_extracted">%1$s pages extracted</string>
     <string name="bookmarks_reading_outlines">Reading outlines…</string>
-    <string name="bookmarks_task_complete">Task complete</string>
+    <string name="bookmarks_task_complete">Bookmarks saved</string>
     <string name="bookmarks_updating_document">Updating document…</string>
     <string name="compare_analyzing_document">Analyzing document…</string>
     <string name="compare_end_of_file_a">End of file A</string>
@@ -525,7 +525,7 @@
     <string name="compare_visual_difference_tool">Visual difference tool</string>
     <string name="compress_analyzing_file_structure">Analyzing file structure…</string>
     <string name="compress_compress_pdf">Compress PDF</string>
-    <string name="compress_compression_complete">Compression complete</string>
+    <string name="compress_compression_complete">PDF compressed</string>
     <string name="compress_maintains_high_visual_fidelity">Maintains high visual fidelity</string>
     <string name="compress_optimization_level">Optimization level</string>
     <string name="compress_optimize_any_pdf_document">Optimize any PDF document</string>
@@ -545,12 +545,15 @@
     <string name="crop_move_corner">Move a corner to crop</string>
     <string name="crop_type_pages">Type the pages to crop</string>
     <string name="crop_cropping">Cropping pages…</string>
-    <string name="crop_done">Crop complete</string>
+    <string name="crop_done">PDF cropped</string>
     <plurals name="crop_pages_cropped">
         <item quantity="one">%d page cropped</item>
         <item quantity="other">%d pages cropped</item>
     </plurals>
-    <string name="delete_delete_complete">Delete complete</string>
+    <plurals name="delete_delete_complete">
+        <item quantity="one">Page deleted</item>
+        <item quantity="other">Pages deleted</item>
+    </plurals>
     <string name="delete_delete_pages">Delete %1$s pages</string>
     <string name="delete_delete_pages_instantly">Delete pages instantly</string>
     <string name="delete_example_2_4_6_9">Example: 2, 4-6, 9</string>
@@ -589,7 +592,7 @@
     <string name="extract_images_extract_assets_from_pdf">Extract assets from PDF</string>
     <string name="extract_images_extract_assets_from_pdfs">Extract assets from PDFs</string>
     <string name="extract_images_extract_images_zip">Extract images (ZIP)</string>
-    <string name="extract_images_extraction_complete">Extraction complete</string>
+    <string name="extract_images_extraction_complete">Images extracted</string>
     <string name="extract_images_ready_to_strip_assets">Ready to strip assets</string>
     <string name="extract_images_strip_and_save_all_raw">Strip and save all raw image files from the document.</string>
     <string name="extract_images_stripping_image_assets">Stripping image assets…</string>
@@ -601,7 +604,7 @@
     <string name="grayscale_convert_pdf_to_b_w">Convert PDF to B&amp;W</string>
     <string name="grayscale_converted_to_b_w">Converted to B&amp;W</string>
     <string name="grayscale_grayscale_any_pdf_document">Grayscale any PDF document</string>
-    <string name="grayscale_grayscale_complete">Grayscale complete</string>
+    <string name="grayscale_grayscale_complete">PDF converted to grayscale</string>
     <string name="grayscale_instant_black_and_white_preview">Instant black and white preview</string>
     <string name="grayscale_preview">Preview</string>
     <string name="grayscale_reading_document_layers">Reading document layers…</string>
@@ -647,13 +650,13 @@
     <string name="links_type_pages">Type the pages to remove links from</string>
     <string name="links_removing">Removing links…</string>
     <string name="links_removed">Links removed</string>
-    <string name="links_done">Link removal complete</string>
+    <string name="links_done">Links removed</string>
     <string name="links_report_links">Links</string>
     <string name="links_report_scripts">Scripts that run on their own</string>
     <string name="merge_files_joined">%1$s files joined</string>
     <string name="merge_join_multiple_documents">Join multiple documents</string>
     <string name="merge_locked">Locked</string>
-    <string name="merge_merge_complete">Merge complete</string>
+    <string name="merge_merge_complete">Files merged</string>
     <string name="merge_merge_files">Merge %1$s files</string>
     <string name="merge_merging_documents">Merging documents…</string>
     <string name="merge_reading_files">Reading files…</string>
@@ -687,7 +690,7 @@
     <string name="page_numbers_format_n">Format ({n})</string>
     <string name="page_numbers_live_preview">Live preview</string>
     <string name="page_numbers_numbering_applied">Numbering applied</string>
-    <string name="page_numbers_numbering_complete">Numbering complete</string>
+    <string name="page_numbers_numbering_complete">Page numbers added</string>
     <string name="page_numbers_numbering_options">Numbering options</string>
     <string name="page_numbers_page_number_settings">Page number settings</string>
     <string name="page_numbers_page_numbers_added_successfully">Page numbers added successfully</string>
@@ -701,7 +704,7 @@
     <string name="pdf2img_convert_pages_to">Convert %1$s pages to %2$s</string>
     <string name="pdf2img_format">Format</string>
     <string name="pdf2img_images">%1$s images</string>
-    <string name="pdf2img_images_exported">Images exported</string>
+    <string name="pdf2img_images_exported">Pages converted</string>
     <string name="pdf2img_native_export_engine">Native export engine</string>
     <string name="pdf2img_pages_saved_to_zip">%1$s pages saved to ZIP</string>
     <string name="pdf2img_quality">Quality</string>
@@ -720,7 +723,7 @@
     <string name="pdf2text_save_as_txt">Save as TXT</string>
     <string name="pdf2text_saved_as_txt">Saved as TXT</string>
     <string name="pdf2text_scan_pdf_text_layers_and">Scan PDF text layers and output a plain .txt file.</string>
-    <string name="pdf2zip_archive_created">Archive created</string>
+    <string name="pdf2zip_archive_created">PDF converted to ZIP</string>
     <string name="pdf2zip_archive_info">Archive info</string>
     <string name="pdf2zip_archiving_page_of">Archiving page %1$s of %2$s…</string>
     <string name="pdf2zip_convert_and_save_zip">Convert and save ZIP</string>
@@ -734,7 +737,7 @@
     <string name="protect_encrypted">Encrypted</string>
     <string name="protect_new_password">New password</string>
     <string name="protect_protect_any_pdf_document">Protect any PDF document</string>
-    <string name="protect_protect_complete">Protect complete</string>
+    <string name="protect_protect_complete">PDF protected</string>
     <string name="protect_protect_pdf">Protect PDF</string>
     <string name="protect_set_protection">Set protection</string>
     <string name="reader_cannot_open_link">Cannot open link</string>
@@ -751,7 +754,7 @@
     <string name="rearrange_page_order_updated_successfully">Page order updated successfully</string>
     <string name="rearrange_pages_tap_to_select">%1$s pages • tap to select</string>
     <string name="rearrange_preparing_rearrange_grid">Preparing rearrange grid…</string>
-    <string name="rearrange_rearrange_complete">Rearrange complete</string>
+    <string name="rearrange_rearrange_complete">Pages rearranged</string>
     <string name="rearrange_reorder_pages_reliably">Reorder pages reliably</string>
     <string name="rearrange_reordered_pages">Reordered pages</string>
     <string name="rearrange_target_page_range">Target page (1-%1$s)</string>
@@ -761,7 +764,7 @@
     <string name="repair_recover_corrupt_documents">Recover corrupt documents</string>
     <string name="repair_repair_pdf">Repair PDF</string>
     <string name="repair_repair_broken_pdf_structure">Repair broken PDF structure</string>
-    <string name="repair_repair_complete">Repair complete</string>
+    <string name="repair_repair_complete">PDF repaired</string>
     <string name="repair_restored">Restored</string>
     <string name="repair_structure_rebuilt_successfully">Structure rebuilt successfully</string>
     <string name="rotate_applying_rotations_to_document">Applying rotations to document…</string>
@@ -771,7 +774,7 @@
     <string name="rotate_pages_modified">%1$s / %2$s pages modified</string>
     <string name="rotate_rotate_all_90">Rotate all 90°</string>
     <string name="rotate_rotate_any_pdf_document">Rotate any PDF document</string>
-    <string name="rotate_rotate_complete">Rotate complete</string>
+    <string name="rotate_rotate_complete">Pages rotated</string>
     <string name="sign_add_sign">Add sign</string>
     <string name="sign_add_signature">Add signature</string>
     <string name="sign_adopt">Adopt</string>
@@ -784,7 +787,7 @@
     <string name="sign_secure_signature">Secure signature</string>
     <string name="sign_select_a_page_to_sign">Select a page to sign</string>
     <string name="sign_sign_any_pdf_document">Sign any PDF document</string>
-    <string name="sign_sign_complete">Sign complete</string>
+    <string name="sign_sign_complete">PDF signed</string>
     <string name="sign_signature_placed_successfully">Signature placed successfully</string>
     <string name="sign_synthesizing_pdf">Synthesizing PDF…</string>
     <string name="sign_upload">Upload</string>
@@ -802,14 +805,17 @@
         <item quantity="other">%1$d / %2$d pages selected</item>
     </plurals>
     <string name="split_selected_pages_saved_successfully">Selected pages saved successfully</string>
-    <string name="split_split_complete">Split complete</string>
+    <plurals name="split_split_complete">
+        <item quantity="one">Page extracted</item>
+        <item quantity="other">Pages extracted</item>
+    </plurals>
     <string name="split_split_pdf_into_parts">Split PDF into parts</string>
     <string name="split_tip_use_commas_for_lists">Tip: Use commas for lists and dashes for spans.</string>
     <string name="unlock_decrypted">Decrypted</string>
     <string name="unlock_decrypting_document">Decrypting document…</string>
     <string name="unlock_document_unlocked">Document unlocked</string>
     <string name="unlock_file_is_not_encrypted">File is not encrypted</string>
-    <string name="unlock_file_unlocked">File unlocked</string>
+    <string name="unlock_file_unlocked">PDF unlocked</string>
     <string name="unlock_password_protection_removed">Password protection removed</string>
     <string name="unlock_ready_to_save_without_restrictions">Ready to save without restrictions.</string>
     <string name="unlock_remove_password_protection">Remove password protection</string>
@@ -829,7 +835,7 @@
     <string name="watermark_approved">APPROVED</string>
     <string name="watermark_text_watermark">Text watermark</string>
     <string name="watermark_upload_image">Upload image</string>
-    <string name="watermark_watermark_complete">Watermark complete</string>
+    <string name="watermark_watermark_complete">Watermark added</string>
     <string name="watermark_watermark_pages">Watermark pages</string>
     <string name="watermark_watermarks_applied_successfully">Watermarks applied successfully</string>
     <string name="bookmarks_extract_pages">Extract pages</string>

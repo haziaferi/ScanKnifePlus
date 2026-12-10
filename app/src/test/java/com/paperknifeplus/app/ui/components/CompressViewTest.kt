@@ -115,7 +115,7 @@ class CompressViewTest {
         }
         rule.waitUntil(10_000) { rule.onAllNodes(hasText("Compress PDF")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Compress PDF").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodes(hasText("Compression complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(30_000) { rule.onAllNodes(hasText("PDF compressed")).fetchSemanticsNodes().isNotEmpty() }
 
         PDDocument.load(output).use { doc ->
             assertFalse(doc.isEncrypted)

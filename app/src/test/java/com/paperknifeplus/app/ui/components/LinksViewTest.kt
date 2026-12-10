@@ -594,7 +594,7 @@ class LinksViewTest {
         const val NOTHING = "Nothing to remove"
         const val TYPE = "Type the pages to remove links from"
         const val CHECK = "Check the page range"
-        const val DONE = "Link removal complete"
+        const val DONE = "Links removed"
         const val FOUND = "Found in this file"
         const val FOUND_ON_PAGES = "Found on these pages"
         const val WHOLE_FILE = "Scripts and actions that run on their own go from the whole file."

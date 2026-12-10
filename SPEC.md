@@ -1247,17 +1247,44 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R132 · Done headlines
 
-**Rule:** Each Done headline states the result in the commit's own words, in the past tense: "Links removed" after "Remove links", "PDF cropped" after "Crop PDF", "PDF made searchable" after "Make searchable".
+**Rule:** Each Done headline states the result in the commit's own words, in the past tense: "Links removed" after "Remove links", "PDF cropped" after "Crop PDF", "PDF made searchable" after "Make searchable". A tool whose commit reads only "Save PDF" states its own result instead, and a headline about pages takes the singular when one page was involved. The rows below give each headline.
 
 **Why:** visual-craft's copy rules ask that the result match the button ("Publish", then "Published") and that one thing have one word.
 
-**Evidence:** Not checked: `strings.xml` still reads "<action> complete" (`crop_done` "Crop complete", `links_done` "Link removal complete", `merge_merge_complete` "Merge complete" and the rest); the rewording in English and Italian goes to the owner for approval.
+**Values:**
 
-**Acceptance:** Every tool's Done headline is the past tense of its commit label (R83), in each language.
+| Tool | Commit | English | Italian |
+|---|---|---|---|
+| Compress | "Compress PDF" | "PDF compressed" | "PDF compresso" |
+| Crop | "Crop PDF" | "PDF cropped" | "PDF ritagliato" |
+| Grayscale | "Convert to grayscale" | "PDF converted to grayscale" | "PDF convertito in scala di grigi" |
+| Remove links | "Remove links" | "Links removed" | "Link rimossi" |
+| Protect | "Protect PDF" | "PDF protected" | "PDF protetto" |
+| Repair | "Repair PDF" | "PDF repaired" | "PDF riparato" |
+| Split, Pick pages | "Extract 3 pages" | "Page extracted" / "Pages extracted" | "Pagina estratta" / "Pagine estratte" |
+| Delete | "Delete 3 pages" | "Page deleted" / "Pages deleted" | "Pagina eliminata" / "Pagine eliminate" |
+| Merge | "Merge 3 files" | "Files merged" | "File uniti" |
+| PDF to ZIP | "Convert and save ZIP" | "PDF converted to ZIP" | "PDF convertito in ZIP" |
+| PDF to image | "Convert 3 pages to PNG" | "Pages converted" | "Pagine convertite" |
+| Extract images | "Extract images (ZIP)" | "Images extracted" | "Immagini estratte" |
+| Image to PDF | "Create PDF from 3 images" | "PDF created" | "PDF creato" |
+| Make searchable | "Make searchable" | "PDF made searchable" | "PDF reso ricercabile" |
+| Bookmarks | "Save PDF" | "Bookmarks saved" | "Segnalibri salvati" |
+| Metadata | "Save PDF" | "Properties updated" | "Proprietà aggiornate" |
+| Page numbers | "Save PDF" | "Page numbers added" | "Numeri di pagina aggiunti" |
+| Rearrange | "Save PDF" | "Pages rearranged" | "Pagine riordinate" |
+| Rotate | "Save PDF" | "Pages rotated" | "Pagine ruotate" |
+| Sign | "Save PDF" | "PDF signed" | "PDF firmato" |
+| Unlock | "Save PDF" | "PDF unlocked" | "PDF sbloccato" |
+| Watermark | "Save PDF" | "Watermark added" | "Filigrana aggiunta" |
 
-**Not:** "<action> complete" for every headline (the judged fixes of 2026-11-01).
+**Evidence:** `values/strings.xml` and `values-it/strings.xml` hold each row; Split and Delete read `R.plurals.split_split_complete` and `R.plurals.delete_delete_complete` by the page count (`SplitView.kt`, `DeleteView.kt`); checked 2026-12-11.
 
-**Since:** 2026-12-10 · owner · agreed rewording
+**Acceptance:** Each tool's Done headline reads its row in each language; `PasswordLineTest`, `SplitViewTest`, `CropViewTest` and `LinksViewTest` wait for the new headlines.
+
+**Not:** "<action> complete" for every headline (the judged fixes of 2026-11-01). "PDF saved" on every tool whose commit reads "Save PDF": eight screens would say the same thing.
+
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### D-R86 · Password line
 
@@ -1475,7 +1502,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Done headline | "Links removed" (R132) |
 | Nothing to remove | the counts read "No links or scripts in this file", the button is disabled and reads "Nothing to remove", no choices show, and nothing is saved |
 
-**Evidence:** #74, #77. Not checked: the Done headline in `strings.xml` (`links_done`) still reads "Link removal complete".
+**Evidence:** #74, #77. The Done headline is `links_done`, "Links removed" ("Link rimossi"); checked 2026-12-11.
 
 **Acceptance:** Each element shows its row's text.
 
@@ -1954,7 +1981,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R83 · Commit labels: Each tool's commit reads its row's label in each language.
 - R84 · New-PDF line: `ToolLabelsTest` passes.
 - R85 · Done screens: `ResultPlaceTest` and `ToolScaffoldTest` pass, and on every Done screen Open and Share sit on the result card.
-- R132 · Done headlines: Every tool's Done headline is the past tense of its commit label (R83), in each language.
+- R132 · Done headlines: Each tool's Done headline reads its row in each language; `PasswordLineTest`, `SplitViewTest`, `CropViewTest` and `LinksViewTest` wait for the new headlines.
 - R86 · Password line: `PasswordLineTest` and `KeepProtectionTest` pass.
 - R87 · File card: Every tool screen with a chosen file shows its name, Change and, for a protected file, the password line.
 - R88 · Page-range field: TalkBack reads the label and the typed range.
