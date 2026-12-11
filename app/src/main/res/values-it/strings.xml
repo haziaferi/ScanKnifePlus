@@ -619,9 +619,12 @@
     <string name="extract_images_strip_and_save_all_raw">Estrai e salva tutti i file immagine originali del documento.</string>
     <string name="extract_images_stripping_image_assets">Estrazione delle immagini…</string>
     <string name="grayscale_applying_grayscale_filter">Applicazione del filtro scala di grigi…</string>
-    <string name="grayscale_colors_removed_1_page_could">Colori rimossi; 1 pagina è stata convertita solo come immagine</string>
     <string name="grayscale_colors_removed_from_all_elements">Colori rimossi da tutti gli elementi</string>
-    <string name="grayscale_colors_removed_pages_could_only">Colori rimossi; %1$d pagine sono state convertite solo come immagini</string>
+    <plurals name="grayscale_colors_removed_pages_could_only">
+        <item quantity="one">Colori rimossi; %d pagina è stata convertita solo come immagine</item>
+        <item quantity="many">Colori rimossi; %d pagine sono state convertite solo come immagini</item>
+        <item quantity="other">Colori rimossi; %d pagine sono state convertite solo come immagini</item>
+    </plurals>
     <string name="grayscale_convert_to_grayscale">Converti in scala di grigi</string>
     <string name="grayscale_convert_pdf_to_b_w">Converti il PDF in bianco e nero</string>
     <string name="grayscale_grayscale_any_pdf_document">Converti in scala di grigi qualsiasi PDF</string>
@@ -823,7 +826,11 @@
     <string name="rotate_applying_rotations_to_document">Applicazione delle rotazioni al documento…</string>
     <string name="rotate_fix_document_orientation">Correggi l\'orientamento del documento</string>
     <string name="rotate_orientation_updated_successfully">Orientamento aggiornato</string>
-    <string name="rotate_pages_modified">%1$s / %2$s pagine modificate</string>
+    <plurals name="rotate_pages_modified">
+        <item quantity="one">%1$d / %2$d pagina modificata</item>
+        <item quantity="many">%1$d / %2$d pagine modificate</item>
+        <item quantity="other">%1$d / %2$d pagine modificate</item>
+    </plurals>
     <string name="rotate_rotate_all_90">Ruota tutte di 90°</string>
     <string name="rotate_rotate_any_pdf_document">Ruota qualsiasi documento PDF</string>
     <plurals name="rotate_rotate_complete">

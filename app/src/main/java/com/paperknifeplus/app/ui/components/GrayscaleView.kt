@@ -256,6 +256,5 @@ fun GrayscaleView(
 /** The result line; pages that had to be stored as images lose their text layer, so the user is told how many there were. */
 internal fun grayscaleSummary(context: Context, imagePages: Int): String = when (imagePages) {
     0 -> context.getString(R.string.grayscale_colors_removed_from_all_elements)
-    1 -> context.getString(R.string.grayscale_colors_removed_1_page_could)
-    else -> context.getString(R.string.grayscale_colors_removed_pages_could_only, imagePages)
+    else -> context.resources.getQuantityString(R.plurals.grayscale_colors_removed_pages_could_only, imagePages, imagePages)
 }

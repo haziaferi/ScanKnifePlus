@@ -595,9 +595,11 @@
     <string name="extract_images_strip_and_save_all_raw">Strip and save all raw image files from the document.</string>
     <string name="extract_images_stripping_image_assets">Stripping image assets…</string>
     <string name="grayscale_applying_grayscale_filter">Applying grayscale filter…</string>
-    <string name="grayscale_colors_removed_1_page_could">Colors removed; 1 page could only be converted as an image</string>
     <string name="grayscale_colors_removed_from_all_elements">Colors removed from all elements</string>
-    <string name="grayscale_colors_removed_pages_could_only">Colors removed; %1$d pages could only be converted as images</string>
+    <plurals name="grayscale_colors_removed_pages_could_only">
+        <item quantity="one">Colors removed; %d page could only be converted as an image</item>
+        <item quantity="other">Colors removed; %d pages could only be converted as images</item>
+    </plurals>
     <string name="grayscale_convert_to_grayscale">Convert to grayscale</string>
     <string name="grayscale_convert_pdf_to_b_w">Convert PDF to B&amp;W</string>
     <string name="grayscale_grayscale_any_pdf_document">Grayscale any PDF document</string>
@@ -786,7 +788,10 @@
     <string name="rotate_applying_rotations_to_document">Applying rotations to document…</string>
     <string name="rotate_fix_document_orientation">Fix document orientation</string>
     <string name="rotate_orientation_updated_successfully">Orientation updated successfully</string>
-    <string name="rotate_pages_modified">%1$s / %2$s pages modified</string>
+    <plurals name="rotate_pages_modified">
+        <item quantity="one">%1$d / %2$d page modified</item>
+        <item quantity="other">%1$d / %2$d pages modified</item>
+    </plurals>
     <string name="rotate_rotate_all_90">Rotate all 90°</string>
     <string name="rotate_rotate_any_pdf_document">Rotate any PDF document</string>
     <plurals name="rotate_rotate_complete">
