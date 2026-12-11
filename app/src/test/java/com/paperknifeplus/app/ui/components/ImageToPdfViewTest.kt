@@ -86,6 +86,7 @@ class ImageToPdfViewTest {
         }
         rule.onNode(hasText("Choose images") and hasClickAction()).performClick()
         rule.waitUntil(10_000) { shown(CREATE) }
+        rule.onNodeWithText("1 image selected").assertExists()
 
         rule.assertOneChoice(listOf("Original", "A4 paper"))
         rule.segment("Original").assertIsSelected()
@@ -99,6 +100,7 @@ class ImageToPdfViewTest {
     }
 
     private companion object {
-        const val CREATE = "Create PDF from 1 images"
+        /** One image picked, so the commit reads the singular of SPEC:R83's Image to PDF row. */
+        const val CREATE = "Create PDF from 1 image"
     }
 }

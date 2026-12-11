@@ -169,7 +169,7 @@ fun PdfToImageView(
                 ToolState.CONFIGURING -> {
                     ToolConfigLayout(
                         save = saveLauncher,
-                        action = stringResource(R.string.pdf2img_convert_pages_to, selectedPages.size, format),
+                        action = pluralStringResource(R.plurals.pdf2img_convert_pages_to, selectedPages.size, selectedPages.size, format),
                         onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName), "zip")) },
                         actionEnabled = selectedPages.isNotEmpty(),
                         scroll = false
@@ -262,7 +262,7 @@ fun PdfToImageView(
                 ToolState.SUCCESS -> {
                     SuccessView(
                         message = pluralStringResource(R.plurals.pdf2img_images_exported, selectedPages.size),
-                        subMessage = stringResource(R.string.pdf2img_pages_saved_to_zip, selectedPages.size),
+                        subMessage = pluralStringResource(R.plurals.pdf2img_pages_saved_to_zip, selectedPages.size, selectedPages.size),
                         result = outputUri?.let { ToolResult(it, fileName, ZIP_MIME) },
                         onDone = onBack,
                         onProcessMore = { selectedUri = null; outputUri = null; unlockPassword = ""; currentState = ToolState.SELECTING }

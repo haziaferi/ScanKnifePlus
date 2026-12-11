@@ -503,7 +503,10 @@
     <string name="tool_unreadable">Can\'t read this PDF.</string>
     <string name="tool_file_gone">This file is no longer there.</string>
     <string name="bookmarks_add_bookmark">Add bookmark</string>
-    <string name="bookmarks_bookmarks">%1$s bookmarks</string>
+    <plurals name="bookmarks_bookmarks">
+        <item quantity="one">%d bookmark</item>
+        <item quantity="other">%d bookmarks</item>
+    </plurals>
     <string name="bookmarks_document_updated_successfully">Document updated successfully</string>
     <string name="bookmarks_edit_document_navigation">Edit document navigation</string>
     <string name="bookmarks_manage_pdf_bookmarks">Manage PDF bookmarks</string>
@@ -609,10 +612,16 @@
     <string name="grayscale_preview">Preview</string>
     <string name="grayscale_reading_document_layers">Reading document layers…</string>
     <string name="img2pdf_a4_paper">A4 paper</string>
-    <string name="img2pdf_create_pdf_from_images">Create PDF from %1$s images</string>
+    <plurals name="img2pdf_create_pdf_from_images">
+        <item quantity="one">Create PDF from %d image</item>
+        <item quantity="other">Create PDF from %d images</item>
+    </plurals>
     <string name="img2pdf_images">%1$s images</string>
     <string name="img2pdf_images_merged_into_document">Images merged into document</string>
-    <string name="img2pdf_images_selected">%1$s images selected</string>
+    <plurals name="img2pdf_images_selected">
+        <item quantity="one">%d image selected</item>
+        <item quantity="other">%d images selected</item>
+    </plurals>
     <string name="img2pdf_jpg_png_or_webp">JPG, PNG or WebP</string>
     <string name="img2pdf_original">Original</string>
     <string name="img2pdf_packaging_high_res_document">Packaging high-res document…</string>
@@ -700,7 +709,10 @@
     <string name="password_pdf_password">PDF password</string>
     <string name="password_show_password">Show password</string>
     <string name="pdf2img_convert_document_to_images">Convert document to images</string>
-    <string name="pdf2img_convert_pages_to">Convert %1$s pages to %2$s</string>
+    <plurals name="pdf2img_convert_pages_to">
+        <item quantity="one">Convert %1$d page to %2$s</item>
+        <item quantity="other">Convert %1$d pages to %2$s</item>
+    </plurals>
     <string name="pdf2img_format">Format</string>
     <string name="pdf2img_images">%1$s images</string>
     <plurals name="pdf2img_images_exported">
@@ -708,12 +720,21 @@
         <item quantity="other">Pages converted</item>
     </plurals>
     <string name="pdf2img_native_export_engine">Native export engine</string>
-    <string name="pdf2img_pages_saved_to_zip">%1$s pages saved to ZIP</string>
+    <plurals name="pdf2img_pages_saved_to_zip">
+        <item quantity="one">%d page saved to ZIP</item>
+        <item quantity="other">%d pages saved to ZIP</item>
+    </plurals>
     <string name="pdf2img_quality">Quality</string>
     <string name="pdf2img_rendering_page_of">Rendering page %1$s of %2$s…</string>
     <string name="pdf2img_select_pages_to_export">Select pages to export</string>
-    <string name="pdf2text_characters_found">%1$s characters found</string>
-    <string name="pdf2text_chars">%1$s chars</string>
+    <plurals name="pdf2text_characters_found">
+        <item quantity="one">%d character found</item>
+        <item quantity="other">%d characters found</item>
+    </plurals>
+    <plurals name="pdf2text_chars">
+        <item quantity="one">%d char</item>
+        <item quantity="other">%d chars</item>
+    </plurals>
     <string name="pdf2text_copied_to_clipboard">Copied to clipboard</string>
     <string name="pdf2text_copy_text">Copy text</string>
     <string name="pdf2text_extract_raw_content">Extract raw content</string>
@@ -730,7 +751,10 @@
     <string name="pdf2zip_archiving_page_of">Archiving page %1$s of %2$s…</string>
     <string name="pdf2zip_convert_and_save_zip">Convert and save ZIP</string>
     <string name="pdf2zip_create_pages_archive">Create pages archive</string>
-    <string name="pdf2zip_individual_pages_saved_to_zip">%1$s individual pages saved to ZIP</string>
+    <plurals name="pdf2zip_individual_pages_saved_to_zip">
+        <item quantity="one">%d page saved to ZIP</item>
+        <item quantity="other">%d individual pages saved to ZIP</item>
+    </plurals>
     <string name="pdf2zip_pages_archived">%1$s pages archived</string>
     <string name="pdf2zip_pages_to_archive">Pages to archive</string>
     <string name="protect_applying_encryption_policy">Applying encryption policy…</string>
@@ -745,7 +769,10 @@
     <string name="reader_cannot_open_link">Cannot open link</string>
     <string name="reader_failed_to_load_document">Failed to load document</string>
     <string name="reader_loading_document_view">Loading document view…</string>
-    <string name="reader_of_pages">of %1$s pages</string>
+    <plurals name="reader_of_pages">
+        <item quantity="one">of %d page</item>
+        <item quantity="other">of %d pages</item>
+    </plurals>
     <string name="reader_pdf_viewer">PDF viewer</string>
     <string name="rearrange_applying_new_order">Applying new order…</string>
     <string name="rearrange_current_position">Current position: %1$s</string>
@@ -754,7 +781,10 @@
     <string name="rearrange_move_pages_to_new_slots">Move pages to new slots</string>
     <string name="rearrange_move_to">Move to…</string>
     <string name="rearrange_page_order_updated_successfully">Page order updated successfully</string>
-    <string name="rearrange_pages_tap_to_select">%1$s pages • tap to select</string>
+    <plurals name="rearrange_pages_tap_to_select">
+        <item quantity="one">%d page • tap to select</item>
+        <item quantity="other">%d pages • tap to select</item>
+    </plurals>
     <string name="rearrange_preparing_rearrange_grid">Preparing rearrange grid…</string>
     <string name="rearrange_rearrange_complete">Pages rearranged</string>
     <string name="rearrange_reorder_pages_reliably">Reorder pages reliably</string>

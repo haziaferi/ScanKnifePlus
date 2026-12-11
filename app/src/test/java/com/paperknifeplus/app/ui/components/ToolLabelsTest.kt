@@ -40,7 +40,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The labels of SPEC:R83 and SPEC:R84 on the seven tools that save one new PDF, each with the line over its button that says so;
- * Protect's password field (SPEC:R108); the bottom bar's tab weights (SPEC:R75).
+ * PDF to image's page count (SPEC:R83); Protect's password field (SPEC:R108); the bottom bar's tab weights (SPEC:R75).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -111,6 +111,19 @@ class ToolLabelsTest {
         rule.waitForIdle()
         rule.onNode(hasText("Estrai 1 pagina") and hasClickAction()).assertExists()
         rule.onNode(hasText("Salva un nuovo PDF. L'originale resta com'è.")).assertExists()
+    }
+
+    @Test
+    fun `PDF to image on a one-page file says Convert 1 page`() {
+        open("pdf2img", "Convert 1 page to JPG", TestPdfs.plain(1))
+        rule.onNode(hasText("Convert 1 page to JPG") and hasClickAction()).assertIsEnabled()
+    }
+
+    @Test
+    @Config(qualifiers = "it-w384dp-h2400dp")
+    fun `in Italian PDF to image's one page is Converti 1 pagina`() {
+        open("pdf2img", "Converti 1 pagina in JPG", TestPdfs.plain(1))
+        rule.onNode(hasText("Converti 1 pagina in JPG") and hasClickAction()).assertIsEnabled()
     }
 
     @Test
