@@ -138,8 +138,8 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-10 · R123 · changed · no tag, release workflow or README download section · owner
 - 2026-12-10 · R124 · kind · Q → D · owner
 - 2026-12-10 · R132 · kind · Q → D · owner
-- 2026-12-10 · R118 · changed · Robolectric's framework jar resolved by Gradle in the retried step; tests run Robolectric offline · builder
 - 2026-12-11 · R24 · retired · every listed text now in string resources with Italian · builder
 - 2026-12-11 · R90 · changed · reader's tool sheet shows the file as a chip (decision 35, 2026-10-13) · owner
 - 2026-12-11 · R97 · changed · covers every web link (decision 27d, 2026-10-13) · owner
 - 2026-12-11 · R120 · changed · merge method as the README's "How changes land" says · owner
+- 2026-12-11 · R118 · changed · Robolectric's jar resolved by Gradle from Google's Maven Central mirror in the retried step; tests run offline · owner
