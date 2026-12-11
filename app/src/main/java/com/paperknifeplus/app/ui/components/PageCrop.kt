@@ -47,9 +47,10 @@ fun cropPages(document: PDDocument, area: CropArea, pages: Collection<Int>? = nu
 
 /**
  * Writes [input], opened with [password], to [output] with [area] cropped on [pages] as [cropPages] does, as protected as the source
- * ([editKeepingProtection]). Returns how many pages were cropped; throws on failure.
+ * ([editKeepingProtection]). Throws on failure.
  */
-internal suspend fun cropPdf(context: Context, input: Uri, output: Uri, password: String?, area: CropArea, pages: Collection<Int>?): Int =
+internal suspend fun cropPdf(context: Context, input: Uri, output: Uri, password: String?, area: CropArea, pages: Collection<Int>?) {
     withContext(Dispatchers.IO) {
         editKeepingProtection(context, input, password.orEmpty(), output) { cropPages(it, area, pages) }
     }
+}

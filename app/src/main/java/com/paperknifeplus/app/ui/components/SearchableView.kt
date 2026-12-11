@@ -411,7 +411,7 @@ private fun readingLabel(reading: OcrReading): Int = when (reading) {
     OcrReading.RECEIPTS -> R.string.scan_ocr_receipts
 }
 
-/** How many pages a run read, for History. */
+/** How many pages a run read: the start of the Done screen's result line ([resultSummary]). */
 internal fun readSummary(context: Context, result: SearchableResult): String =
     context.resources.getQuantityString(R.plurals.searchable_read, result.read, result.read)
 
