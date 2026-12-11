@@ -181,7 +181,7 @@ fun RotateView(
                                 )
                                 Column(Modifier.padding(horizontal = 20.dp)) {
                                     ToolStatusRow(
-                                        stringResource(R.string.rotate_pages_modified, pageRotations.values.count { it != 0 }, pageCount),
+                                        pluralStringResource(R.plurals.rotate_pages_modified, pageCount, pageRotations.values.count { it != 0 }, pageCount),
                                         Modifier.fillMaxWidth().padding(vertical = 12.dp)
                                     ) {
                                         TextButton(onClick = {

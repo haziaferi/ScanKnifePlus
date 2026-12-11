@@ -10,8 +10,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The ten count strings that put a number before a noun read in the singular for one and in the plural otherwise, in English and
- * Italian; two of them are SPEC:R83's PDF to image and Image to PDF commit labels.
+ * The twelve count strings that put a number before a noun read in the singular for one and in the plural otherwise, in English and
+ * Italian; two of them are SPEC:R83's PDF to image and Image to PDF commit labels. Rotate's status line counts by the document's
+ * pages, its second number.
  */
 @RunWith(RobolectricTestRunner::class)
 class PluralCountsTest {
@@ -36,6 +37,17 @@ class PluralCountsTest {
         assertForms(R.plurals.rearrange_pages_tap_to_select, "1 page • tap to select", "3 pages • tap to select")
         assertForms(R.plurals.pdf2text_characters_found, "1 character found", "3 characters found")
         assertForms(R.plurals.pdf2text_chars, "1 char", "3 chars")
+        assertForms(
+            R.plurals.grayscale_colors_removed_pages_could_only,
+            "Colors removed; 1 page could only be converted as an image",
+            "Colors removed; 3 pages could only be converted as images"
+        )
+        assertRotate("0 / 1 page modified", "1 / 3 pages modified")
+    }
+
+    private fun assertRotate(oneOfOne: String, oneOfThree: String) {
+        assertEquals(oneOfOne, context.resources.getQuantityString(R.plurals.rotate_pages_modified, 1, 0, 1))
+        assertEquals(oneOfThree, context.resources.getQuantityString(R.plurals.rotate_pages_modified, 3, 1, 3))
     }
 
     @Test
@@ -51,5 +63,11 @@ class PluralCountsTest {
         assertForms(R.plurals.rearrange_pages_tap_to_select, "1 pagina • tocca per selezionare", "3 pagine • tocca per selezionare")
         assertForms(R.plurals.pdf2text_characters_found, "1 carattere trovato", "3 caratteri trovati")
         assertForms(R.plurals.pdf2text_chars, "1 carattere", "3 caratteri")
+        assertForms(
+            R.plurals.grayscale_colors_removed_pages_could_only,
+            "Colori rimossi; 1 pagina è stata convertita solo come immagine",
+            "Colori rimossi; 3 pagine sono state convertite solo come immagini"
+        )
+        assertRotate("0 / 1 pagina modificata", "1 / 3 pagine modificate")
     }
 }
