@@ -5,6 +5,10 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.net.Uri
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -19,6 +23,12 @@ import com.paperknifeplus.app.data.image.PdfPageRequest
 import com.paperknifeplus.app.testing.ComposeSnapshotPump
 import com.paperknifeplus.app.testing.TestPdfs
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDPage
+import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.destination.PDPageFitDestination
+import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.outline.PDDocumentOutline
+import com.tom_roush.pdfbox.pdmodel.interactive.documentnavigation.outline.PDOutlineItem
+import java.io.ByteArrayOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -28,7 +38,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowToast
 
-/** Bookmarks on its screen: unlocking a protected file, and a protected file without pages. */
+/** Bookmarks on its screen: unlocking a protected file, a protected file without pages, and when Extract pages is on (SPEC:R145). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BookmarksViewTest {
@@ -78,5 +88,33 @@ class BookmarksViewTest {
         rule.waitUntil(10_000) { ShadowToast.getTextOfLatestToast() == "Can't read this PDF." }
         rule.onNodeWithText("Password required").assertDoesNotExist()
         rule.onNodeWithText("Choose PDF").assertExists()
+    }
+
+    /** One page, with a bookmark "Notes" that leads nowhere and, when [withPage], a bookmark "Intro" on the page. */
+    private fun outline(withPage: Boolean): ByteArray = PDDocument().use { doc ->
+        val page = PDPage().also { doc.addPage(it) }
+        val outline = PDDocumentOutline()
+        doc.documentCatalog.documentOutline = outline
+        outline.addLast(PDOutlineItem().apply { title = "Notes" })
+        if (withPage) outline.addLast(PDOutlineItem().apply { title = "Intro"; destination = PDPageFitDestination().apply { this.page = page } })
+        ByteArrayOutputStream().also { doc.save(it) }.toByteArray()
+    }
+
+    private fun extractPagesWith(withPage: Boolean): SemanticsNodeInteraction {
+        val source = TestPdfs.write(context.cacheDir, outline(withPage), "bookmarks-targets-$withPage.pdf")
+        rule.setContent { BookmarksView(initialUri = source, onBack = {}, onOpenPreview = { _, _, _ -> }) }
+        rule.waitUntil(10_000) { rule.onAllNodes(hasText("Notes")).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("No page").assertExists()
+        return rule.onNode(hasText("Extract pages") and hasClickAction())
+    }
+
+    @Test
+    fun `Extract pages is off when no bookmark leads to a page (SPEC R145)`() {
+        extractPagesWith(withPage = false).assertIsNotEnabled()
+    }
+
+    @Test
+    fun `Extract pages is on once one bookmark leads to a page (SPEC R145)`() {
+        extractPagesWith(withPage = true).assertIsEnabled()
     }
 }

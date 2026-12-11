@@ -115,6 +115,7 @@ class PasswordLineTest {
         unlockAtPrompt()
         waitFor(SAVE)
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
+        rule.onNodeWithText("Rotate all 90°").performClick()
         rule.onNodeWithText(SAVE).performClick()
         waitFor("Pages rotated")
 

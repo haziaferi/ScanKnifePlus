@@ -121,6 +121,8 @@ Kinds: O owner rule · D decided · I inherited · A assumed · Q open.
 | D-R138 | Page number placeholders | 10. Tools |
 | Q-R139 | Font for page numbers and watermarks | 10. Tools |
 | A-R140 | Saved signatures | 10. Tools |
+| D-R144 | Rotate commit | 10. Tools |
+| D-R145 | Bookmarks' Extract pages | 10. Tools |
 | D-R112 | Settings, About and credits | 10. Tools |
 | O-R113 | Launcher icon dart | 11. Brand |
 | D-R114 | Icon colours | 11. Brand |
@@ -1241,9 +1243,9 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Split | Open opens the first part, with "Share all" beside; every part in the list opens |
 | Redact | before and after, then the skipped notice, in the card; the report card under it |
 | Remove links | report rows of what was removed |
-| Crop, Remove links, Page numbers | the line under the headline gives the page count ("12 pages") |
+| Crop, Remove links, Page numbers, Bookmarks' Extract pages | the line under the headline gives the page count ("12 pages") |
 
-**Evidence:** `SuccessView.kt` (#85 added the size and folder line). `CropView.kt`, `LinksView.kt` and `PageNumbersView.kt` pass `R.plurals.scan_pages` as the line under the headline; checked 2026-12-11. Not checked: the Split row is not built; `SplitView.kt:307` shows the plain result card, with no "Share all".
+**Evidence:** `SuccessView.kt` (#85 added the size and folder line). `CropView.kt`, `LinksView.kt` and `PageNumbersView.kt` pass `R.plurals.scan_pages` as the line under the headline, and `BookmarksView.kt` does after Extract pages; `BookmarksDoneTest` reads "1 page" and "2 pages"; checked 2026-12-11. Not checked: the Split row is not built; `SplitView.kt:307` shows the plain result card, with no "Share all".
 
 **Acceptance:** `ResultPlaceTest` and `ToolScaffoldTest` pass, and on every Done screen Open and Share sit on the result card.
 
@@ -1734,6 +1736,30 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Since:** 2026-10-17 · owner · migrated
 
+### D-R144 · Rotate commit
+
+**Rule:** Rotate's "Save PDF" is disabled until at least one page is turned from where it started. Turning every page back upright disables it again.
+
+**Evidence:** `RotateView.kt` passes `actionEnabled` when any page's rotation is not 0; checked 2026-12-11.
+
+**Acceptance:** `RotateViewTest` passes: "Save PDF" is off at "0 / 2 pages modified", on after "Rotate all 90°", and off again after four turns.
+
+**Not:** Saving an unchanged copy headed "Pages rotated": it reports a change that did not happen.
+
+**Since:** 2026-12-11 · owner · agreed rewording
+
+### D-R145 · Bookmarks' Extract pages
+
+**Rule:** Bookmarks' "Extract pages" is enabled only when at least one bookmark leads to a page. A bookmark that shows "No page" adds nothing to the extracted file.
+
+**Evidence:** `BookmarksView.kt` enables it when some bookmark's `pageIndex` is a page of the file, the same pages `extractBookmarkedPages` writes; checked 2026-12-11.
+
+**Acceptance:** `BookmarksViewTest` passes: "Extract pages" is off when the only bookmark shows "No page", and on when another bookmark leads to a page.
+
+**Not:** Enabling it whenever any bookmark exists: with none leading to a page it wrote an empty PDF.
+
+**Since:** 2026-12-11 · owner · agreed rewording
+
 ### D-R112 · Settings, About and credits
 
 **Rule:** Settings uses one-line rows that open sheets, and Clear cache acts at once. About names the authors of OpenScan and PaperKnife+ with no handles, links to the repository for contributors, carries a line saying the owner is not affiliated with them, links to the source code, and shows `NOTICE` with OpenScan's full BSD licence. Upstream branding is removed; the tagline "Native PDF workshop" and the long credits stay.
@@ -2022,6 +2048,8 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R110 · PDF to images: PDF to images shows Format, then Quality, each one row at 1.3x on a 320 dp phone, and the commit names the page count.
 - R111 · Images to PDF: `ImageToPdfViewTest` passes, and the "Page size" row scrolls with the images.
 - R138 · Page number placeholders: `{page} of {total}` on page 2 of 5 reads "2 of 5".
+- R144 · Rotate commit: `RotateViewTest` passes: "Save PDF" is off at "0 / 2 pages modified", on after "Rotate all 90°", and off again after four turns.
+- R145 · Bookmarks' Extract pages: `BookmarksViewTest` passes: "Extract pages" is off when the only bookmark shows "No page", and on when another bookmark leads to a page.
 - R112 · Settings, About and credits: `AboutViewTest`, `SettingsViewTest` and `ClearCacheTest` pass, and About shows no handles.
 - R114 · Icon colours: Running `make_icon.py` regenerates the drawables with the row's colours and leaves no diff.
 - R115 · Wordmark: `WordmarkTest` passes.

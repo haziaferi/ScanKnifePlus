@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -25,7 +27,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.shadows.ShadowToast
 
-/** Rotate on its screen: running out of memory while saving, and a protected file picked after another file's pages were turned. */
+/**
+ * Rotate on its screen: running out of memory while saving, a protected file picked after another file's pages were turned, and Save
+ * PDF off while no page is turned (SPEC:R144).
+ */
 @RunWith(RobolectricTestRunner::class)
 class RotateViewTest {
     @get:Rule(order = 0)
@@ -51,16 +56,18 @@ class RotateViewTest {
             }
         }
         rule.waitUntil(10_000) { shown("0 / 2 pages modified") }
+        rule.onNodeWithText("Rotate all 90°").performClick()
+        rule.waitUntil(10_000) { shown("2 / 2 pages modified") }
 
         source.runOutOfMemory()
         rule.onNodeWithText("Save PDF").performClick()
         // Reading the screen runs the main thread's queue, where the failure handler shows its message and goes back to the pages.
-        rule.waitUntil(30_000) { shown("0 / 2 pages modified") && ShadowToast.getTextOfLatestToast() == TestPdfs.OUT_OF_MEMORY }
+        rule.waitUntil(30_000) { shown("2 / 2 pages modified") && ShadowToast.getTextOfLatestToast() == TestPdfs.OUT_OF_MEMORY }
         assertFalse("the created file is removed", created.exists())
     }
 
     @Test
-    fun `a protected file unlocked after Change starts with no page turned, and is saved so`() {
+    fun `a protected file unlocked after Change starts with no page turned, so one turn saves 90 degrees`() {
         val first = TestPdfs.write(context.cacheDir, TestPdfs.plain(2), "rotate-first.pdf")
         val locked = TestPdfs.write(context.cacheDir, TestPdfs.userPassword(pages = 2), "rotate-then-locked.pdf")
         val output = File(context.cacheDir, "rotate-locked-out.pdf").apply { delete() }
@@ -81,8 +88,24 @@ class RotateViewTest {
         rule.waitUntil(30_000) { shown("Save PDF") }
         rule.onNodeWithText("0 / 2 pages modified").assertExists()
 
+        rule.onNodeWithText("Rotate all 90°").performClick()
         rule.onNodeWithText("Save PDF").performClick()
         rule.waitUntil(30_000) { shown("Pages rotated") }
-        PDDocument.load(output, TestPdfs.USER_PASSWORD).use { doc -> assertEquals(listOf(0, 0), doc.pages.map { it.rotation }) }
+        PDDocument.load(output, TestPdfs.USER_PASSWORD).use { doc -> assertEquals(listOf(90, 90), doc.pages.map { it.rotation }) }
+    }
+
+    @Test
+    fun `Save PDF waits for a page to be turned and is off again once every page is back upright`() {
+        val source = TestPdfs.write(context.cacheDir, TestPdfs.plain(2), "rotate-upright.pdf")
+        rule.setContent { RotateView(initialUri = source, onBack = {}, onOpenPreview = { _, _, _ -> }) }
+        rule.waitUntil(10_000) { shown("0 / 2 pages modified") }
+        rule.onNodeWithText("Save PDF").assertIsNotEnabled()
+
+        rule.onNodeWithText("Rotate all 90°").performClick()
+        rule.onNodeWithText("Save PDF").assertIsEnabled()
+
+        repeat(3) { rule.onNodeWithText("Rotate all 90°").performClick() }
+        rule.onNodeWithText("0 / 2 pages modified").assertExists()
+        rule.onNodeWithText("Save PDF").assertIsNotEnabled()
     }
 }
