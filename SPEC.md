@@ -1798,13 +1798,17 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R118 · CI
 
-**Rule:** CI builds and runs the unit tests and lint on every pull request to any base, and on a schedule twice a week (Monday and Thursday, 05:17 UTC), with dependency resolution retried. The `main` ruleset requires the `build` check.
+**Rule:** CI builds and runs the unit tests and lint on every pull request to any base, and on a schedule twice a week (Monday and Thursday, 05:17 UTC). Before the build, a step retried up to three times resolves the build's plugins and, through Gradle, Robolectric's Android framework jar, from Google's copy of Maven Central only; the unit tests then run Robolectric offline, so the test JVMs download nothing. The `main` ruleset requires the `build` check.
 
-**Evidence:** `.github/workflows/`, ruleset 25093496; #76.
+**Why:** Robolectric left to itself downloads that jar at test time, outside Gradle's retries and cache, and one failed download failed every Robolectric test class (scheduled run of 2026-12-04, #90 twice on 2026-12-10). Maven Central answers CI runners 429 Too Many Requests for it, three attempts in a row on #91.
 
-**Acceptance:** none: CI's own configuration and the ruleset are the check.
+**Evidence:** `.github/workflows/build.yml`, `settings.gradle.kts` (`exclusiveContent`), `app/build.gradle.kts` (`robolectricAndroidAll`), `gradle/libs.versions.toml` (`robolectricAndroidAll`), ruleset 25093496; #76, #91. The mirror's jar has Maven Central's SHA-1 (`42dc8bf9…`), checked 2026-12-11.
 
-**Since:** 2026-11-21 · owner · migrated
+**Acceptance:** With the dependencies resolved, `:app:testDebugUnitTest` passes with the network blocked (Gradle `--offline`, test JVMs behind a dead proxy).
+
+**Not:** Maven Central for that jar, with a longer wait between attempts: the owner chose the mirror (2026-12-11).
+
+**Since:** 2026-12-11 · owner
 
 ### D-R119 · Device tests
 
@@ -1988,6 +1992,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R114 · Icon colours: Running `make_icon.py` regenerates the drawables with the row's colours and leaves no diff.
 - R115 · Wordmark: `WordmarkTest` passes.
 - R117 · Builds and signing: A local release build with `keystore.properties` gives signed APKs per ABI and a universal APK; CI without `SIGNING_KEY` uploads unsigned APKs.
+- R118 · CI: With the dependencies resolved, `:app:testDebugUnitTest` passes with the network blocked (Gradle `--offline`, test JVMs behind a dead proxy).
 - R123 · Release 2.0: The built APK reports versionName 2.0 and versionCode 3.
 
 ## Out of scope
