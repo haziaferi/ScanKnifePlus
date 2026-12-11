@@ -1195,17 +1195,18 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Protect | "Protect PDF" | "Proteggi il PDF" |
 | Repair | "Repair PDF" | "Ripara il PDF" |
 | Split, Pick pages | "Extract 1 page" / "Extract 3 pages" | "Estrai 1 pagina" / "Estrai 3 pagine" |
+| Delete | "Delete 1 page" / "Delete 3 pages" | "Elimina 1 pagina" / "Elimina 3 pagine" |
 | Split, several files | "Split into 6 files" | |
 | Merge | "Merge 3 files" | |
 | PDF to ZIP | "Convert and save ZIP" | |
 
-**Evidence:** #84. Counts shown before a commit stay in the card above it.
+**Evidence:** #84, #93. Counts shown before a commit stay in the card above it. Split and Delete read `R.plurals.split_extract_pages` and `R.plurals.delete_delete_pages` by the page count (`SplitView.kt`, `DeleteView.kt`); checked 2026-12-11.
 
 **Acceptance:** Each tool's commit reads its row's label in each language.
 
 **Not:** "<verb> and save PDF" and "Extract and save PDF".
 
-**Since:** 2026-11-24 · owner · migrated
+**Since:** 2026-12-11 · owner · migrated
 
 ### D-R143 · Copy
 
