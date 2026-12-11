@@ -98,7 +98,7 @@ fun ProtectView(
                 outputUri = uri
                 savedPassword = protectPassword
                 fileName = withContext(Dispatchers.IO) { getUriDetails(context, uri).name }
-                outputs.saved(uri, fileName, toolText(context, R.string.protect_encrypted), Icons.Outlined.Lock, pageCount)
+                outputs.saved(uri, fileName, pageCount)
                 currentState = ToolState.SUCCESS
             } catch (e: CancellationException) {
                 deleteCreatedDocument(context, uri)

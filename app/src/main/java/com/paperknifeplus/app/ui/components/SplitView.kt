@@ -143,7 +143,7 @@ fun SplitView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = getUriDetails(context, uri).name
-                    outputs.saved(uri, fileName, toolText(context, R.string.split_pages_extracted, pages.size), Icons.Filled.ContentCut, finalCount)
+                    outputs.saved(uri, fileName, finalCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

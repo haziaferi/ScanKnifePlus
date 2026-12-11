@@ -162,7 +162,7 @@ fun MergeView(
                     processingTime = timeStr
                     mergedUri = uri
                     mergedName = outputName
-                    outputs.saved(uri, outputName, toolText(context, R.string.merge_files_joined, files.size), Icons.Filled.Layers, finalCount)
+                    outputs.saved(uri, outputName, finalCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

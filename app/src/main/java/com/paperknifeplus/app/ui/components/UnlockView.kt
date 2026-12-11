@@ -94,7 +94,7 @@ fun UnlockView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = name
-                    outputs.saved(uri, fileName, toolText(context, R.string.unlock_decrypted), Icons.Outlined.LockOpen, pageCount)
+                    outputs.saved(uri, fileName, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

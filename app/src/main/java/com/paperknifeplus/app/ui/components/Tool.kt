@@ -191,9 +191,9 @@ class ToolOutputs(private val toolId: String, private val context: Context) {
     /**
      * A file the tool saved at [uri] (where its [SaveTarget] put it) as [name], with [pageCount] pages, listed (and a picker file's grant
      * taken) before this returns, so a kill or a cancel right after it never loses the row or deletes the listed file. History draws it from
-     * its row (its date, size and tool), so [summary] and [icon], which describe a session row, are not kept for it. Blocks briefly.
+     * its row (its date, size and tool, SPEC:R63), so it takes no summary or icon. Blocks briefly.
      */
-    fun saved(uri: Uri, name: String, summary: String, icon: ImageVector, pageCount: Int = 0) {
+    fun saved(uri: Uri, name: String, pageCount: Int = 0) {
         SavedFiles.of(context).record(uri, name, toolId, pageCount)
     }
 

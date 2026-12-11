@@ -108,8 +108,8 @@ fun BookmarksView(
         uri?.let { handleFileSelection(it) }
     }
 
-    /** Runs [write] from the source, opened with its password, into [saveUri], then records the result as [summary]. */
-    fun save(saveUri: Uri, summary: (Int) -> String, write: (source: Uri, password: String) -> Unit) {
+    /** Runs [write] from the source, opened with its password, into [saveUri], then records the result. */
+    fun save(saveUri: Uri, write: (source: Uri, password: String) -> Unit) {
         val source = selectedUri ?: return
         val password = unlockPassword
         currentState = ToolState.PROCESSING
@@ -125,7 +125,7 @@ fun BookmarksView(
                     outputUri = saveUri
                     fileName = outputName
                     outputPageCount = finalCount
-                    outputs.saved(saveUri, outputName, summary(finalCount), Icons.Filled.BookmarkBorder, finalCount)
+                    outputs.saved(saveUri, outputName, finalCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {
@@ -146,7 +146,7 @@ fun BookmarksView(
     val extractLauncher = rememberSaveTarget("application/pdf") { uri ->
         val marked = bookmarks
         extracted = true
-        if (uri != null) save(uri, { toolText(context, R.string.bookmarks_pages_extracted, it) }) { source, password ->
+        if (uri != null) save(uri) { source, password ->
             extractBookmarkedPages(context, source, password, uri, marked)
         }
     }
@@ -154,7 +154,7 @@ fun BookmarksView(
     val saveLauncher = rememberSaveTarget("application/pdf") { uri ->
         val edited = bookmarks
         extracted = false
-        if (uri != null) save(uri, { context.resources.getQuantityString(R.plurals.bookmarks_bookmarks, edited.size, edited.size) }) { source, password ->
+        if (uri != null) save(uri) { source, password ->
             rewritePdf(context, source, password, uri) { applyOutline(it, edited) }
         }
     }

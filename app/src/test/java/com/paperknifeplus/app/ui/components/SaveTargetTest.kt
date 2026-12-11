@@ -9,8 +9,6 @@ import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Done
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -243,7 +241,7 @@ class SaveTargetTest {
     @Test
     fun `a tool's saved file is listed, grant and all, before saved returns`() {
         val picked = Uri.fromFile(File(base, "picked.pdf").apply { writeText("picked") })
-        rule.runOnUiThread { ToolOutputs("merge", context).saved(picked, "picked.pdf", "", Icons.Filled.Done) }
+        rule.runOnUiThread { ToolOutputs("merge", context).saved(picked, "picked.pdf") }
         assertEquals(picked, files.entries().single().uri)
         assertTrue(context.contentResolver.persistedUriPermissions.any { it.uri == picked })
     }

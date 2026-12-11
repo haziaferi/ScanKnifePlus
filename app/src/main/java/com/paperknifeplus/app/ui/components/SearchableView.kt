@@ -185,7 +185,7 @@ internal fun SearchableView(
                     outputUri = saveUri
                     outputName = name
                     result = done
-                    outputs.saved(saveUri, name, readSummary(context, done), Icons.Outlined.FindInPage, done.pages)
+                    outputs.saved(saveUri, name, done.pages)
                     handwrittenNotice(context.resources, done.handwritten)?.let {
                         Toast.makeText(context.applicationContext, it, Toast.LENGTH_LONG).show()
                     }
@@ -411,7 +411,7 @@ private fun readingLabel(reading: OcrReading): Int = when (reading) {
     OcrReading.RECEIPTS -> R.string.scan_ocr_receipts
 }
 
-/** How many pages a run read, for History. */
+/** How many pages a run read: the start of the Done screen's result line ([resultSummary]). */
 internal fun readSummary(context: Context, result: SearchableResult): String =
     context.resources.getQuantityString(R.plurals.searchable_read, result.read, result.read)
 

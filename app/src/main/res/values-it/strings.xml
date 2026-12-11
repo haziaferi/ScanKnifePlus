@@ -528,7 +528,6 @@
     <string name="bookmarks_manage_pdf_bookmarks">Gestisci i segnalibri del PDF</string>
     <string name="bookmarks_no_bookmarks_found">Nessun segnalibro trovato</string>
     <string name="bookmarks_page_range">Pagina (1-%1$s)</string>
-    <string name="bookmarks_pages_extracted">%1$s pagine estratte</string>
     <string name="bookmarks_reading_outlines">Lettura dei segnalibri…</string>
     <string name="bookmarks_task_complete">Segnalibri salvati</string>
     <string name="bookmarks_updating_document">Aggiornamento del documento…</string>
@@ -549,7 +548,6 @@
     <string name="compress_optimization_level">Livello di ottimizzazione</string>
     <string name="compress_optimize_any_pdf_document">Ottimizza qualsiasi documento PDF</string>
     <string name="compress_optimize_pdf_size">Riduci le dimensioni del PDF</string>
-    <string name="compress_optimized">Ottimizzato</string>
     <string name="compress_optimizing_document_size">Riduzione delle dimensioni del documento…</string>
     <string name="crop_title">Ritaglia le pagine di un PDF</string>
     <string name="crop_task">Imposta la cornice da tenere, su tutte le pagine o su un intervallo</string>
@@ -565,11 +563,6 @@
     <string name="crop_type_pages">Scrivi le pagine da ritagliare</string>
     <string name="crop_cropping">Ritaglio delle pagine…</string>
     <string name="crop_done">PDF ritagliato</string>
-    <plurals name="crop_pages_cropped">
-        <item quantity="one">%d pagina ritagliata</item>
-        <item quantity="many">%d pagine ritagliate</item>
-        <item quantity="other">%d pagine ritagliate</item>
-    </plurals>
     <plurals name="delete_delete_complete">
         <item quantity="one">Pagina eliminata</item>
         <item quantity="many">Pagine eliminate</item>
@@ -583,12 +576,10 @@
     <string name="delete_delete_pages_instantly">Elimina pagine all\'istante</string>
     <string name="delete_example_2_4_6_9">Esempio: 2, 4-6, 9</string>
     <string name="delete_marked_for_deletion">%1$s / %2$s da eliminare</string>
-    <string name="delete_pages_removed">%1$s pagine rimosse</string>
     <string name="delete_remove_pages_from_pdf">Rimuovi pagine dal PDF</string>
     <string name="delete_removing_selected_pages">Rimozione delle pagine selezionate…</string>
     <string name="delete_selected_pages_were_removed">Le pagine selezionate sono state rimosse</string>
     <string name="delete_tip_pages_selected_in_grid">Suggerimento: le pagine selezionate nella griglia verranno rimosse.</string>
-    <string name="extract_images_assets">%1$s elementi</string>
     <plurals name="extract_found">
         <item quantity="one">Trovato %d elemento nel documento</item>
         <item quantity="many">Trovati %d elementi nel documento</item>
@@ -633,7 +624,6 @@
     <string name="grayscale_colors_removed_pages_could_only">Colori rimossi; %1$d pagine sono state convertite solo come immagini</string>
     <string name="grayscale_convert_to_grayscale">Converti in scala di grigi</string>
     <string name="grayscale_convert_pdf_to_b_w">Converti il PDF in bianco e nero</string>
-    <string name="grayscale_converted_to_b_w">Convertito in bianco e nero</string>
     <string name="grayscale_grayscale_any_pdf_document">Converti in scala di grigi qualsiasi PDF</string>
     <string name="grayscale_grayscale_complete">PDF convertito in scala di grigi</string>
     <string name="grayscale_instant_black_and_white_preview">Anteprima immediata in bianco e nero</string>
@@ -645,7 +635,6 @@
         <item quantity="many">Crea un PDF da %d immagini</item>
         <item quantity="other">Crea un PDF da %d immagini</item>
     </plurals>
-    <string name="img2pdf_images">%1$s immagini</string>
     <string name="img2pdf_images_merged_into_document">Immagini riunite in un documento</string>
     <plurals name="img2pdf_images_selected">
         <item quantity="one">%d immagine selezionata</item>
@@ -691,11 +680,9 @@
     <string name="links_nothing_to_remove">Niente da rimuovere</string>
     <string name="links_type_pages">Scrivi le pagine da cui rimuovere i link</string>
     <string name="links_removing">Rimozione dei link…</string>
-    <string name="links_removed">Link rimossi</string>
     <string name="links_done">Link rimossi</string>
     <string name="links_report_links">Link</string>
     <string name="links_report_scripts">Script che si avviano da soli</string>
-    <string name="merge_files_joined">%1$s file uniti</string>
     <string name="merge_join_multiple_documents">Unisci più documenti</string>
     <string name="merge_locked">Protetto</string>
     <string name="merge_merge_complete">File uniti</string>
@@ -714,7 +701,6 @@
     <string name="metadata_document_metadata_saved">Metadati del documento salvati</string>
     <string name="metadata_edit_document_properties">Modifica le proprietà del documento</string>
     <string name="metadata_edit_pdf_properties">Modifica le proprietà del PDF</string>
-    <string name="metadata_edited_properties">Proprietà modificate</string>
     <string name="metadata_keywords">Parole chiave</string>
     <string name="metadata_producer">Produttore PDF</string>
     <string name="metadata_properties_updated">Proprietà aggiornate</string>
@@ -731,7 +717,6 @@
     <string name="page_numbers_font_size_pt">Dimensione del carattere: %1$s pt</string>
     <string name="page_numbers_format_n">Formato ({n})</string>
     <string name="page_numbers_live_preview">Anteprima dal vivo</string>
-    <string name="page_numbers_numbering_applied">Numerazione applicata</string>
     <string name="page_numbers_numbering_complete">Numeri di pagina aggiunti</string>
     <string name="page_numbers_numbering_options">Opzioni di numerazione</string>
     <string name="page_numbers_page_number_settings">Impostazioni dei numeri di pagina</string>
@@ -748,7 +733,6 @@
         <item quantity="other">Converti %1$d pagine in %2$s</item>
     </plurals>
     <string name="pdf2img_format">Formato</string>
-    <string name="pdf2img_images">%1$s immagini</string>
     <plurals name="pdf2img_images_exported">
         <item quantity="one">Pagina convertita</item>
         <item quantity="many">Pagine convertite</item>
@@ -794,12 +778,10 @@
         <item quantity="many">%d pagine singole salvate nello ZIP</item>
         <item quantity="other">%d pagine singole salvate nello ZIP</item>
     </plurals>
-    <string name="pdf2zip_pages_archived">%1$s pagine archiviate</string>
     <string name="pdf2zip_pages_to_archive">Pagine da archiviare</string>
     <string name="protect_applying_encryption_policy">Applicazione della crittografia…</string>
     <string name="protect_document_encrypted_with_password">Documento crittografato con password</string>
     <string name="protect_encrypt_your_document">Crittografa il documento</string>
-    <string name="protect_encrypted">Crittografato</string>
     <string name="protect_new_password">Nuova password</string>
     <string name="protect_protect_any_pdf_document">Proteggi qualsiasi documento PDF</string>
     <string name="protect_protect_complete">PDF protetto</string>
@@ -829,7 +811,6 @@
     <string name="rearrange_preparing_rearrange_grid">Preparazione della griglia…</string>
     <string name="rearrange_rearrange_complete">Pagine riordinate</string>
     <string name="rearrange_reorder_pages_reliably">Riordina le pagine con precisione</string>
-    <string name="rearrange_reordered_pages">Pagine riordinate</string>
     <string name="rearrange_target_page_range">Pagina di destinazione (1-%1$s)</string>
     <string name="repair_analyzing_structure">Analisi della struttura…</string>
     <string name="repair_ready_to_repair">Pronto per la riparazione</string>
@@ -838,11 +819,9 @@
     <string name="repair_repair_pdf">Ripara il PDF</string>
     <string name="repair_repair_broken_pdf_structure">Ripara la struttura danneggiata di un PDF</string>
     <string name="repair_repair_complete">PDF riparato</string>
-    <string name="repair_restored">Ripristinato</string>
     <string name="repair_structure_rebuilt_successfully">Struttura ricostruita</string>
     <string name="rotate_applying_rotations_to_document">Applicazione delle rotazioni al documento…</string>
     <string name="rotate_fix_document_orientation">Correggi l\'orientamento del documento</string>
-    <string name="rotate_fixed_orientation">Orientamento corretto</string>
     <string name="rotate_orientation_updated_successfully">Orientamento aggiornato</string>
     <string name="rotate_pages_modified">%1$s / %2$s pagine modificate</string>
     <string name="rotate_rotate_all_90">Ruota tutte di 90°</string>
@@ -855,7 +834,6 @@
     <string name="sign_add_sign">Aggiungi la firma</string>
     <string name="sign_add_signature">Aggiungi una firma</string>
     <string name="sign_adopt">Usa</string>
-    <string name="sign_document_signed_locally">Documento firmato sul telefono</string>
     <string name="sign_draw">Disegna</string>
     <string name="sign_draw_signature">Disegna la firma</string>
     <string name="sign_export_signature">Esporta la firma</string>
@@ -877,7 +855,6 @@
     </plurals>
     <string name="split_extract_pages_from_pdf">Estrai pagine dal PDF</string>
     <string name="split_extracting_specified_pages">Estrazione delle pagine indicate…</string>
-    <string name="split_pages_extracted">%1$s pagine estratte</string>
     <plurals name="split_pages_selected">
         <item quantity="one">%1$d / %2$d pagina selezionata</item>
         <item quantity="many">%1$d / %2$d pagine selezionate</item>
@@ -891,7 +868,6 @@
     </plurals>
     <string name="split_split_pdf_into_parts">Dividi il PDF in parti</string>
     <string name="split_tip_use_commas_for_lists">Suggerimento: usa le virgole per gli elenchi e i trattini per gli intervalli.</string>
-    <string name="unlock_decrypted">Decrittografato</string>
     <string name="unlock_decrypting_document">Decrittografia del documento…</string>
     <string name="unlock_document_unlocked">Documento sbloccato</string>
     <string name="unlock_file_is_not_encrypted">Il file non è crittografato</string>
@@ -902,7 +878,6 @@
     <string name="unlock_remove_pdf_restrictions">Rimuovi le restrizioni del PDF</string>
     <string name="watermark_add_watermark">Aggiungi la filigrana</string>
     <string name="watermark_applying_watermarks">Applicazione della filigrana…</string>
-    <string name="watermark_branding_applied_locally">Filigrana applicata sul telefono</string>
     <string name="watermark_custom_overlay">Sovrimpressione personalizzata</string>
     <string name="watermark_enter_watermark_text">Scrivi il testo della filigrana</string>
     <string name="watermark_opacity">Opacità</string>

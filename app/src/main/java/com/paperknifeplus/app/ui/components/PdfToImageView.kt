@@ -127,7 +127,7 @@ fun PdfToImageView(
                     processingTime = timeStr
                     fileName = outputName
                     outputUri = uri
-                    outputs.saved(uri, fileName, toolText(context, R.string.pdf2img_images, selectedPages.size), Icons.Outlined.BurstMode)
+                    outputs.saved(uri, fileName)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

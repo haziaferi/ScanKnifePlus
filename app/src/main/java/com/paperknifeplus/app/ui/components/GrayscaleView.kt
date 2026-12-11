@@ -107,7 +107,7 @@ fun GrayscaleView(
                     fallbackPages = imagePages
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, fileName, toolText(context, R.string.grayscale_converted_to_b_w), Icons.Outlined.Palette, pageCount)
+                    outputs.saved(uri, fileName, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

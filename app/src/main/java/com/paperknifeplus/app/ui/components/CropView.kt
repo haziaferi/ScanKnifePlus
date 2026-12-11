@@ -46,7 +46,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -146,7 +145,6 @@ fun CropView(
     onOpenPreview: (Uri, String, Int) -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val outputs = rememberToolOutputs("crop")
     val tip = rememberToolTip("crop")
@@ -242,15 +240,14 @@ fun CropView(
         val startTime = System.currentTimeMillis()
         scope.launch(Dispatchers.IO) {
             try {
-                val cropped = cropPdf(context, source, uri, pass, area, pages)
+                cropPdf(context, source, uri, pass, area, pages)
                 val timeStr = formatElapsed(startTime)
                 val name = getUriDetails(context, uri).name
                 withContext(Dispatchers.Main) {
                     processingTime = timeStr
                     outputUri = uri
                     outputName = name
-                    val summary = resources.getQuantityString(R.plurals.crop_pages_cropped, cropped, cropped)
-                    outputs.saved(uri, name, summary, Icons.Outlined.Crop, pageCount)
+                    outputs.saved(uri, name, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

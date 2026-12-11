@@ -116,7 +116,7 @@ fun PageNumbersView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, fileName, toolText(context, R.string.page_numbers_numbering_applied), Icons.Filled.FormatListNumbered, pageCount)
+                    outputs.saved(uri, fileName, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

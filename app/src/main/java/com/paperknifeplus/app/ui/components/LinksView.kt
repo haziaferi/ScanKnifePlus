@@ -176,7 +176,7 @@ fun LinksView(
                     outputUri = uri
                     outputName = name
                     removed = removal
-                    outputs.saved(uri, name, toolText(context, R.string.links_removed), Icons.Outlined.LinkOff, pageCount)
+                    outputs.saved(uri, name, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

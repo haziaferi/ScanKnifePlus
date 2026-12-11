@@ -108,7 +108,7 @@ fun RotateView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, fileName, toolText(context, R.string.rotate_fixed_orientation), Icons.AutoMirrored.Filled.RotateRight, pageCount)
+                    outputs.saved(uri, fileName, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

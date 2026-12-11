@@ -100,7 +100,7 @@ fun ExtractImagesView(
                     fileName = outputName
                     resultSummary = counts.summary(resources)
                     outputUri = uri
-                    outputs.saved(uri, fileName, toolText(context, R.string.extract_images_assets, extractedCount), Icons.Filled.Collections)
+                    outputs.saved(uri, fileName)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

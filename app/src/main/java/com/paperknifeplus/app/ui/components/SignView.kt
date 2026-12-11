@@ -204,7 +204,7 @@ fun SignView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, outputName, toolText(context, R.string.sign_document_signed_locally), Icons.Filled.Draw, pageCount)
+                    outputs.saved(uri, outputName, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {
