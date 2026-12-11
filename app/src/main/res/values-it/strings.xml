@@ -518,7 +518,11 @@
     <string name="tool_unreadable">Impossibile leggere questo PDF.</string>
     <string name="tool_file_gone">Questo file non c\'è più.</string>
     <string name="bookmarks_add_bookmark">Aggiungi un segnalibro</string>
-    <string name="bookmarks_bookmarks">%1$s segnalibri</string>
+    <plurals name="bookmarks_bookmarks">
+        <item quantity="one">%d segnalibro</item>
+        <item quantity="many">%d segnalibri</item>
+        <item quantity="other">%d segnalibri</item>
+    </plurals>
     <string name="bookmarks_document_updated_successfully">Documento aggiornato</string>
     <string name="bookmarks_edit_document_navigation">Modifica la navigazione del documento</string>
     <string name="bookmarks_manage_pdf_bookmarks">Gestisci i segnalibri del PDF</string>
@@ -564,7 +568,11 @@
         <item quantity="many">Pagine eliminate</item>
         <item quantity="other">Pagine eliminate</item>
     </plurals>
-    <string name="delete_delete_pages">Elimina %1$s pagine</string>
+    <plurals name="delete_delete_pages">
+        <item quantity="one">Elimina %d pagina</item>
+        <item quantity="many">Elimina %d pagine</item>
+        <item quantity="other">Elimina %d pagine</item>
+    </plurals>
     <string name="delete_delete_pages_instantly">Elimina pagine all\'istante</string>
     <string name="delete_example_2_4_6_9">Esempio: 2, 4-6, 9</string>
     <string name="delete_marked_for_deletion">%1$s / %2$s da eliminare</string>
@@ -622,9 +630,17 @@
     <string name="grayscale_preview">Anteprima</string>
     <string name="grayscale_reading_document_layers">Lettura dei livelli del documento…</string>
     <string name="img2pdf_a4_paper">Foglio A4</string>
-    <string name="img2pdf_create_pdf_from_images">Crea un PDF da %1$s immagini</string>
+    <plurals name="img2pdf_create_pdf_from_images">
+        <item quantity="one">Crea un PDF da %d immagine</item>
+        <item quantity="many">Crea un PDF da %d immagini</item>
+        <item quantity="other">Crea un PDF da %d immagini</item>
+    </plurals>
     <string name="img2pdf_images_merged_into_document">Immagini riunite in un documento</string>
-    <string name="img2pdf_images_selected">%1$s immagini selezionate</string>
+    <plurals name="img2pdf_images_selected">
+        <item quantity="one">%d immagine selezionata</item>
+        <item quantity="many">%d immagini selezionate</item>
+        <item quantity="other">%d immagini selezionate</item>
+    </plurals>
     <string name="img2pdf_jpg_png_or_webp">JPG, PNG o WebP</string>
     <string name="img2pdf_original">Originale</string>
     <string name="img2pdf_packaging_high_res_document">Creazione del documento ad alta risoluzione…</string>
@@ -711,7 +727,11 @@
     <string name="password_pdf_password">Password del PDF</string>
     <string name="password_show_password">Mostra la password</string>
     <string name="pdf2img_convert_document_to_images">Converti il documento in immagini</string>
-    <string name="pdf2img_convert_pages_to">Converti %1$s pagine in %2$s</string>
+    <plurals name="pdf2img_convert_pages_to">
+        <item quantity="one">Converti %1$d pagina in %2$s</item>
+        <item quantity="many">Converti %1$d pagine in %2$s</item>
+        <item quantity="other">Converti %1$d pagine in %2$s</item>
+    </plurals>
     <string name="pdf2img_format">Formato</string>
     <plurals name="pdf2img_images_exported">
         <item quantity="one">Pagina convertita</item>
@@ -719,12 +739,24 @@
         <item quantity="other">Pagine convertite</item>
     </plurals>
     <string name="pdf2img_native_export_engine">Motore di esportazione nativo</string>
-    <string name="pdf2img_pages_saved_to_zip">%1$s pagine salvate nello ZIP</string>
+    <plurals name="pdf2img_pages_saved_to_zip">
+        <item quantity="one">%d pagina salvata nello ZIP</item>
+        <item quantity="many">%d pagine salvate nello ZIP</item>
+        <item quantity="other">%d pagine salvate nello ZIP</item>
+    </plurals>
     <string name="pdf2img_quality">Qualità</string>
     <string name="pdf2img_rendering_page_of">Elaborazione della pagina %1$s di %2$s…</string>
     <string name="pdf2img_select_pages_to_export">Scegli le pagine da esportare</string>
-    <string name="pdf2text_characters_found">%1$s caratteri trovati</string>
-    <string name="pdf2text_chars">%1$s caratteri</string>
+    <plurals name="pdf2text_characters_found">
+        <item quantity="one">%d carattere trovato</item>
+        <item quantity="many">%d caratteri trovati</item>
+        <item quantity="other">%d caratteri trovati</item>
+    </plurals>
+    <plurals name="pdf2text_chars">
+        <item quantity="one">%d carattere</item>
+        <item quantity="many">%d caratteri</item>
+        <item quantity="other">%d caratteri</item>
+    </plurals>
     <string name="pdf2text_copied_to_clipboard">Copiato negli appunti</string>
     <string name="pdf2text_copy_text">Copia il testo</string>
     <string name="pdf2text_extract_raw_content">Estrai il contenuto testuale</string>
@@ -741,7 +773,11 @@
     <string name="pdf2zip_archiving_page_of">Archiviazione della pagina %1$s di %2$s…</string>
     <string name="pdf2zip_convert_and_save_zip">Converti e salva lo ZIP</string>
     <string name="pdf2zip_create_pages_archive">Crea un archivio delle pagine</string>
-    <string name="pdf2zip_individual_pages_saved_to_zip">%1$s pagine singole salvate nello ZIP</string>
+    <plurals name="pdf2zip_individual_pages_saved_to_zip">
+        <item quantity="one">%d pagina salvata nello ZIP</item>
+        <item quantity="many">%d pagine singole salvate nello ZIP</item>
+        <item quantity="other">%d pagine singole salvate nello ZIP</item>
+    </plurals>
     <string name="pdf2zip_pages_to_archive">Pagine da archiviare</string>
     <string name="protect_applying_encryption_policy">Applicazione della crittografia…</string>
     <string name="protect_document_encrypted_with_password">Documento crittografato con password</string>
@@ -754,7 +790,11 @@
     <string name="reader_cannot_open_link">Impossibile aprire il link</string>
     <string name="reader_failed_to_load_document">Impossibile caricare il documento</string>
     <string name="reader_loading_document_view">Caricamento del documento…</string>
-    <string name="reader_of_pages">di %1$s pagine</string>
+    <plurals name="reader_of_pages">
+        <item quantity="one">di %d pagina</item>
+        <item quantity="many">di %d pagine</item>
+        <item quantity="other">di %d pagine</item>
+    </plurals>
     <string name="reader_pdf_viewer">Visualizzatore PDF</string>
     <string name="rearrange_applying_new_order">Applicazione del nuovo ordine…</string>
     <string name="rearrange_current_position">Posizione attuale: %1$s</string>
@@ -763,7 +803,11 @@
     <string name="rearrange_move_pages_to_new_slots">Sposta le pagine in nuove posizioni</string>
     <string name="rearrange_move_to">Sposta in…</string>
     <string name="rearrange_page_order_updated_successfully">Ordine delle pagine aggiornato</string>
-    <string name="rearrange_pages_tap_to_select">%1$s pagine • tocca per selezionare</string>
+    <plurals name="rearrange_pages_tap_to_select">
+        <item quantity="one">%d pagina • tocca per selezionare</item>
+        <item quantity="many">%d pagine • tocca per selezionare</item>
+        <item quantity="other">%d pagine • tocca per selezionare</item>
+    </plurals>
     <string name="rearrange_preparing_rearrange_grid">Preparazione della griglia…</string>
     <string name="rearrange_rearrange_complete">Pagine riordinate</string>
     <string name="rearrange_reorder_pages_reliably">Riordina le pagine con precisione</string>

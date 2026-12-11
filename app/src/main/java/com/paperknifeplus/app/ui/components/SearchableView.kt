@@ -388,7 +388,7 @@ private fun PhotosCard(photos: List<Uri>, onChange: () -> Unit, modifier: Modifi
                 }
             }
             Text(
-                stringResource(R.string.img2pdf_images_selected, photos.size),
+                pluralStringResource(R.plurals.img2pdf_images_selected, photos.size, photos.size),
                 style = MaterialTheme.typography.titleSmall,
                 color = colors.onSurface,
                 modifier = Modifier.weight(1f).padding(horizontal = 12.dp)

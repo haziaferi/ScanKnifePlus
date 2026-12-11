@@ -95,7 +95,7 @@ class PasswordLineTest {
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         rule.onNodeWithText("Enter range").performClick()
         rule.onNode(hasSetTextAction()).performTextInput("1")
-        rule.onNodeWithText("Delete 1 pages").performClick()
+        rule.onNodeWithText("Delete 1 page").performClick()
         waitFor("Page deleted")
 
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
@@ -115,6 +115,7 @@ class PasswordLineTest {
         unlockAtPrompt()
         waitFor(SAVE)
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
+        rule.onNodeWithText("Rotate all 90°").performClick()
         rule.onNodeWithText(SAVE).performClick()
         waitFor("Pages rotated")
 

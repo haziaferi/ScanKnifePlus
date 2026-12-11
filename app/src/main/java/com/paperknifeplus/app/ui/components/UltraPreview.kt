@@ -34,6 +34,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -447,7 +448,7 @@ fun UltraPreview(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text("$currentPage", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                            Text(stringResource(R.string.reader_of_pages, activePageCount), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
+                            Text(pluralStringResource(R.plurals.reader_of_pages, activePageCount, activePageCount), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp))
                             Spacer(Modifier.width(16.dp))
                             Box(Modifier.height(16.dp).width(1.dp).background(MaterialTheme.colorScheme.outline))
                             Spacer(Modifier.width(16.dp))

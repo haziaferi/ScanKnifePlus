@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -39,8 +40,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The labels of SPEC:R83 and SPEC:R84 on the seven tools that save one new PDF, each with the line over its button that says so;
- * Protect's password field (SPEC:R108); the bottom bar's tab weights (SPEC:R75).
+ * The labels of SPEC:R83 and SPEC:R84 on the seven tools R84 names, each with the line over its button that says it saves a new PDF;
+ * Delete's and PDF to image's page counts (SPEC:R83); Protect's password field (SPEC:R108); the bottom bar's tab weights (SPEC:R75).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -111,6 +112,40 @@ class ToolLabelsTest {
         rule.waitForIdle()
         rule.onNode(hasText("Estrai 1 pagina") and hasClickAction()).assertExists()
         rule.onNode(hasText("Salva un nuovo PDF. L'originale resta com'è.")).assertExists()
+    }
+
+    /** Delete with page 1 marked through the range field, so its button counts one page. */
+    private fun markFirstPageForDeletion(ready: String) {
+        open("delete", ready)
+        rule.onNodeWithText(context.getString(R.string.action_enter_range)).performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("1")
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun `Delete counts its pages, one page singular`() {
+        markFirstPageForDeletion("Delete 0 pages")
+        rule.onNode(hasText("Delete 1 page") and hasClickAction()).assertIsEnabled()
+    }
+
+    @Test
+    @Config(qualifiers = "it-w384dp-h2400dp")
+    fun `in Italian Delete's one page is Elimina 1 pagina`() {
+        markFirstPageForDeletion("Elimina 0 pagine")
+        rule.onNode(hasText("Elimina 1 pagina") and hasClickAction()).assertIsEnabled()
+    }
+
+    @Test
+    fun `PDF to image on a one-page file says Convert 1 page`() {
+        open("pdf2img", "Convert 1 page to JPG", TestPdfs.plain(1))
+        rule.onNode(hasText("Convert 1 page to JPG") and hasClickAction()).assertIsEnabled()
+    }
+
+    @Test
+    @Config(qualifiers = "it-w384dp-h2400dp")
+    fun `in Italian PDF to image's one page is Converti 1 pagina`() {
+        open("pdf2img", "Converti 1 pagina in JPG", TestPdfs.plain(1))
+        rule.onNode(hasText("Converti 1 pagina in JPG") and hasClickAction()).assertIsEnabled()
     }
 
     @Test

@@ -117,7 +117,7 @@ fun PdfToTextView(
                 .onSuccess { (text, chunks) ->
                     extractedText = text
                     textChunks = chunks
-                    outputs.record(fileName, toolText(context, R.string.pdf2text_chars, text.length), Icons.Outlined.Description)
+                    outputs.record(fileName, context.resources.getQuantityString(R.plurals.pdf2text_chars, text.length, text.length), Icons.Outlined.Description)
                     currentState = ToolState.SUCCESS
                 }
                 .onFailure { e ->
@@ -193,7 +193,7 @@ fun PdfToTextView(
                             ) {
                                 Column(Modifier.weight(1f)) {
                                     ToolSectionLabel(stringResource(R.string.pdf2text_extracted_content))
-                                    Text(stringResource(R.string.pdf2text_characters_found, extractedText.length), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(pluralStringResource(R.plurals.pdf2text_characters_found, extractedText.length, extractedText.length), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 Row {
                                     IconButton(onClick = {

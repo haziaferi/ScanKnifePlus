@@ -150,6 +150,8 @@ fun RotateView(
                             save = saveLauncher,
                             action = stringResource(R.string.action_save_pdf),
                             onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName) + "-rotated", "pdf")) },
+                            // Nothing to save until a page is turned (SPEC:R144).
+                            actionEnabled = pageRotations.values.any { it != 0 },
                             scroll = false
                         ) {
                             // The file card and the choices scroll with the pages, so no text size squeezes the grid out (SPEC:R71).

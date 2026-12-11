@@ -188,7 +188,8 @@ fun BookmarksView(
                             action = stringResource(R.string.action_save_pdf),
                             onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName) + "-nav", "pdf")) },
                             scroll = false,
-                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.isNotEmpty()) {
+                            // Only bookmarks that lead to a page give Extract pages something to write (SPEC:R145).
+                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.any { it.pageIndex in 0 until pageCount }) {
                                 extractLauncher.launch(outputFileName(pdfBaseName(fileName) + "-extract", "pdf"))
                             }
                         ) {
@@ -202,7 +203,7 @@ fun BookmarksView(
                             )
                             Column(Modifier.weight(1f).padding(horizontal = 20.dp)) {
                                 Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    ToolStatusText(stringResource(R.string.bookmarks_bookmarks, bookmarks.size))
+                                    ToolStatusText(pluralStringResource(R.plurals.bookmarks_bookmarks, bookmarks.size, bookmarks.size))
                                     Button(onClick = { showAddDialog = true }, shape = RoundedCornerShape(12.dp), modifier = Modifier.heightIn(min = TargetStep.ACT.drawn)) {
                                         Icon(Icons.Filled.Add, null, modifier = Modifier.size(20.dp))
                                         Spacer(Modifier.width(8.dp))
@@ -255,7 +256,9 @@ fun BookmarksView(
                         SuccessView(
                             message = if (extracted) pluralStringResource(R.plurals.split_split_complete, outputPageCount)
                                 else stringResource(R.string.bookmarks_task_complete),
-                            subMessage = stringResource(R.string.bookmarks_document_updated_successfully),
+                            // Extract pages makes a new file, so the line gives its page count (SPEC:R85).
+                            subMessage = if (extracted) pluralStringResource(R.plurals.scan_pages, outputPageCount, outputPageCount)
+                                else stringResource(R.string.bookmarks_document_updated_successfully),
                             result = outputUri?.let { ToolResult(it, fileName) },
                             onDone = onBack,
                             onProcessMore = ::reset,
