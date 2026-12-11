@@ -509,10 +509,7 @@
     <string name="bookmarks_manage_pdf_bookmarks">Manage PDF bookmarks</string>
     <string name="bookmarks_no_bookmarks_found">No bookmarks found</string>
     <string name="bookmarks_page_range">Page (1-%1$s)</string>
-    <plurals name="bookmarks_pages_extracted">
-        <item quantity="one">%d page extracted</item>
-        <item quantity="other">%d pages extracted</item>
-    </plurals>
+    <string name="bookmarks_pages_extracted">%1$s pages extracted</string>
     <string name="bookmarks_reading_outlines">Reading outlines…</string>
     <string name="bookmarks_task_complete">Bookmarks saved</string>
     <string name="bookmarks_updating_document">Updating document…</string>

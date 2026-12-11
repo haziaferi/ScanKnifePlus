@@ -146,7 +146,7 @@ fun BookmarksView(
     val extractLauncher = rememberSaveTarget("application/pdf") { uri ->
         val marked = bookmarks
         extracted = true
-        if (uri != null) save(uri, { context.resources.getQuantityString(R.plurals.bookmarks_pages_extracted, it, it) }) { source, password ->
+        if (uri != null) save(uri, { toolText(context, R.string.bookmarks_pages_extracted, it) }) { source, password ->
             extractBookmarkedPages(context, source, password, uri, marked)
         }
     }
@@ -189,7 +189,7 @@ fun BookmarksView(
                             onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName) + "-nav", "pdf")) },
                             scroll = false,
                             // Only bookmarks that lead to a page give Extract pages something to write (SPEC:R145).
-                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.any { it.pageIndex != null }) {
+                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.any { it.pageIndex in 0 until pageCount }) {
                                 extractLauncher.launch(outputFileName(pdfBaseName(fileName) + "-extract", "pdf"))
                             }
                         ) {

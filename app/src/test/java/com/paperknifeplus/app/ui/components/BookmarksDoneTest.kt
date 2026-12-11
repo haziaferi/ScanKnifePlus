@@ -50,13 +50,13 @@ class BookmarksDoneTest {
     @Before
     fun setUp() = PDFBoxResourceLoader.init(context)
 
-    /** [titles].size pages, each with one bookmark on it named by [titles]. */
-    private fun outlined(vararg titles: String): ByteArray = PDDocument().use { doc ->
+    /** [pages] pages, the first [titles].size each with one bookmark on it named by [titles]. */
+    private fun outlined(titles: List<String>, pages: Int = titles.size): ByteArray = PDDocument().use { doc ->
+        repeat(pages) { doc.addPage(PDPage()) }
         val outline = PDDocumentOutline()
         doc.documentCatalog.documentOutline = outline
-        titles.forEach { name ->
-            val page = PDPage().also { doc.addPage(it) }
-            outline.addLast(PDOutlineItem().apply { title = name; destination = PDPageFitDestination().apply { this.page = page } })
+        titles.forEachIndexed { index, name ->
+            outline.addLast(PDOutlineItem().apply { title = name; destination = PDPageFitDestination().apply { page = doc.getPage(index) } })
         }
         ByteArrayOutputStream().also { doc.save(it) }.toByteArray()
     }
@@ -77,9 +77,9 @@ class BookmarksDoneTest {
 
     private fun click(label: String) = rule.onNode(hasText(label) and hasClickAction()).performClick()
 
-    /** Opens a file whose pages carry [titles] in Bookmarks and runs the commit [label]. */
-    private fun commit(label: String, name: String, vararg titles: String = arrayOf("Intro")) {
-        val source = TestPdfs.write(context.cacheDir, outlined(*titles), "bookmarks-$name.pdf")
+    /** Opens a file of [pages] pages whose first pages carry [titles] in Bookmarks, and runs the commit [label]. */
+    private fun commit(label: String, name: String, titles: List<String> = listOf("Intro"), pages: Int = titles.size) {
+        val source = TestPdfs.write(context.cacheDir, outlined(titles, pages), "bookmarks-$name.pdf")
         val output = File(context.cacheDir, "bookmarks-$name-out.pdf").apply { delete() }
         rule.setContent {
             CompositionLocalProvider(LocalActivityResultRegistryOwner provides pickers(source, Uri.fromFile(output))) {
@@ -106,10 +106,11 @@ class BookmarksDoneTest {
     }
 
     @Test
-    fun `Extract pages of two pages reads Pages extracted and 2 pages`() {
-        commit("Extract pages", "extract-two", "Intro", "Outro")
+    fun `Extract pages of two of three pages reads Pages extracted and the new file's 2 pages`() {
+        commit("Extract pages", "extract-two", listOf("Intro", "Outro"), pages = 3)
         waitFor("Pages extracted")
         rule.onNode(hasText("2 pages")).assertExists()
+        rule.onNode(hasText("3 pages")).assertDoesNotExist()
     }
 
     @Test
@@ -122,6 +123,7 @@ class BookmarksDoneTest {
         waitFor("Intro")
         click("Save PDF")
         waitFor("Bookmarks saved")
+        rule.onNode(hasText("Document updated successfully")).assertExists()
         rule.onNode(hasText("Page extracted")).assertDoesNotExist()
     }
 }

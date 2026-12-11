@@ -1750,7 +1750,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 **Rule:** Bookmarks' "Extract pages" is enabled only when at least one bookmark leads to a page. A bookmark that shows "No page" adds nothing to the extracted file.
 
-**Evidence:** `BookmarksView.kt` enables it when some bookmark's `pageIndex` is set, and `extractBookmarkedPages` writes only those pages; checked 2026-12-11.
+**Evidence:** `BookmarksView.kt` enables it when some bookmark's `pageIndex` is a page of the file, the same pages `extractBookmarkedPages` writes; checked 2026-12-11.
 
 **Acceptance:** `BookmarksViewTest` passes: "Extract pages" is off when the only bookmark shows "No page", and on when another bookmark leads to a page.
 
