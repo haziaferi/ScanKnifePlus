@@ -182,7 +182,7 @@ fun PdfToZipView(
                     ToolState.SUCCESS -> {
                         SuccessView(
                             message = stringResource(R.string.pdf2zip_archive_created),
-                            subMessage = stringResource(R.string.pdf2zip_individual_pages_saved_to_zip, pageCount),
+                            subMessage = pluralStringResource(R.plurals.pdf2zip_individual_pages_saved_to_zip, pageCount, pageCount),
                             result = outputUri?.let { ToolResult(it, fileName, ZIP_MIME) },
                             onDone = onBack,
                             onProcessMore = { selectedUri = null; outputUri = null; unlockPassword = ""; currentState = ToolState.SELECTING }

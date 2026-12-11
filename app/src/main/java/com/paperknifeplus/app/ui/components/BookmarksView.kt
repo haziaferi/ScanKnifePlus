@@ -154,7 +154,7 @@ fun BookmarksView(
     val saveLauncher = rememberSaveTarget("application/pdf") { uri ->
         val edited = bookmarks
         extracted = false
-        if (uri != null) save(uri, { toolText(context, R.string.bookmarks_bookmarks, edited.size) }) { source, password ->
+        if (uri != null) save(uri, { context.resources.getQuantityString(R.plurals.bookmarks_bookmarks, edited.size, edited.size) }) { source, password ->
             rewritePdf(context, source, password, uri) { applyOutline(it, edited) }
         }
     }
@@ -203,7 +203,7 @@ fun BookmarksView(
                             )
                             Column(Modifier.weight(1f).padding(horizontal = 20.dp)) {
                                 Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    ToolStatusText(stringResource(R.string.bookmarks_bookmarks, bookmarks.size))
+                                    ToolStatusText(pluralStringResource(R.plurals.bookmarks_bookmarks, bookmarks.size, bookmarks.size))
                                     Button(onClick = { showAddDialog = true }, shape = RoundedCornerShape(12.dp), modifier = Modifier.heightIn(min = TargetStep.ACT.drawn)) {
                                         Icon(Icons.Filled.Add, null, modifier = Modifier.size(20.dp))
                                         Spacer(Modifier.width(8.dp))

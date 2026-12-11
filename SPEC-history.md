@@ -150,3 +150,4 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R85 · changed · Bookmarks' Extract pages Done line gives the new file's page count · owner
 - 2026-12-11 · R144 · added · Rotate's Save PDF disabled until a page is turned · owner
 - 2026-12-11 · R145 · added · Bookmarks' Extract pages enabled only when a bookmark leads to a page · owner
+- 2026-12-11 · R83 · changed · PDF to image and Image to PDF rows added; singular for one page or image · owner

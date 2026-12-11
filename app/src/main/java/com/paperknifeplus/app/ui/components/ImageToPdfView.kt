@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -145,7 +146,7 @@ fun ImageToPdfView(
                         var selectedIndex by remember { mutableStateOf<Int?>(null) }
                         ToolConfigLayout(
                             save = saveLauncher,
-                            action = stringResource(R.string.img2pdf_create_pdf_from_images, selectedUris.size),
+                            action = pluralStringResource(R.plurals.img2pdf_create_pdf_from_images, selectedUris.size, selectedUris.size),
                             onAction = { saveLauncher.launch(outputFileName("images", "pdf")) },
                             scroll = false
                         ) {
@@ -167,7 +168,7 @@ fun ImageToPdfView(
                                         ToolSectionLabel(stringResource(R.string.scan_page_size), Modifier.padding(start = 4.dp, end = 4.dp, top = 20.dp, bottom = 8.dp))
                                         SegmentedChoice(sizeLabels, PAGE_SIZES.indexOf(pageSize), onSelect = { pageSize = PAGE_SIZES[it] })
                                         ToolSectionLabel(stringResource(R.string.img2pdf_reorder_assets), Modifier.padding(start = 4.dp, end = 4.dp, top = 20.dp))
-                                        Box(Modifier.padding(horizontal = 4.dp)) { ToolStatusText(stringResource(R.string.img2pdf_images_selected, selectedUris.size)) }
+                                        Box(Modifier.padding(horizontal = 4.dp)) { ToolStatusText(pluralStringResource(R.plurals.img2pdf_images_selected, selectedUris.size, selectedUris.size)) }
                                     }
                                 }
                                 itemsIndexed(selectedUris) { index, uri ->

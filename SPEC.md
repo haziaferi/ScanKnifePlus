@@ -1201,8 +1201,10 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Split, several files | "Split into 6 files" | |
 | Merge | "Merge 3 files" | |
 | PDF to ZIP | "Convert and save ZIP" | |
+| PDF to image | "Convert 1 page to PNG" / "Convert 3 pages to PNG" | "Converti 1 pagina in PNG" / "Converti 3 pagine in PNG" |
+| Image to PDF | "Create PDF from 1 image" / "Create PDF from 3 images" | "Crea un PDF da 1 immagine" / "Crea un PDF da 3 immagini" |
 
-**Evidence:** #84, #93. Split's and Delete's labels take their page count from `R.plurals.split_extract_pages` and `R.plurals.delete_delete_pages` (`SplitView.kt`, `DeleteView.kt`), checked 2026-12-11; other counts shown before a commit stay in the card above it.
+**Evidence:** #84, #93. Split's, Delete's, PDF to image's and Image to PDF's labels take their count from `R.plurals.split_extract_pages`, `R.plurals.delete_delete_pages`, `R.plurals.pdf2img_convert_pages_to` and `R.plurals.img2pdf_create_pdf_from_images` (`SplitView.kt`, `DeleteView.kt`, `PdfToImageView.kt`, `ImageToPdfView.kt`), checked 2026-12-11; other counts shown before a commit stay in the card above it.
 
 **Acceptance:** Each tool's commit reads its row's label in each language.
 

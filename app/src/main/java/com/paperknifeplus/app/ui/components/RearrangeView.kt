@@ -212,7 +212,7 @@ fun RearrangeView(
                                         keepsPassword = unlockPassword.isNotEmpty()
                                     )
                                     Column(Modifier.padding(horizontal = 20.dp)) {
-                                        ToolStatusText(stringResource(R.string.rearrange_pages_tap_to_select, pageOrder.size))
+                                        ToolStatusText(pluralStringResource(R.plurals.rearrange_pages_tap_to_select, pageOrder.size, pageOrder.size))
                                         Spacer(Modifier.height(12.dp))
                                     }
                                 }
