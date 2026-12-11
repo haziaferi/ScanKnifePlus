@@ -300,7 +300,7 @@ fun WatermarkView(
                             actionEnabled = hasWatermark,
                             scroll = false
                         ) {
-                            // The file card scrolls with the pages, so no text size squeezes the grid out (rule 10).
+                            // The file card scrolls with the pages, so no text size squeezes the grid out (SPEC:R71).
                             UnifiedPdfPreview(
                                 uri = selectedUri!!,
                                 fileName = fileName,
@@ -462,7 +462,7 @@ fun WatermarkView(
                                         shape = RoundedCornerShape(16.dp)
                                     ) { Text(stringResource(R.string.action_save), style = MaterialTheme.typography.labelLarge) }
                                 }
-                                // Under the page view's Save too, as under the screen's own (ledger L8).
+                                // Under the page view's Save too, as under the screen's own (SPEC:R57 and SPEC:R58).
                                 SaveElsewhereButton(
                                     onClick = {
                                         lightboxPage = null

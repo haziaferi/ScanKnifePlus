@@ -91,19 +91,19 @@ object PreferencesManager {
         return AppPalette.fromStorageName(prefs.getString("palette", null))
     }
 
-    /** Keeps the tip of the tool whose catalog id is [toolId] [closed], or shows it again (R4). */
+    /** Keeps the tip of the tool whose catalog id is [toolId] [closed], or shows it again (SPEC:R81). */
     fun setTipClosed(context: Context, toolId: String, closed: Boolean) {
         val prefs = context.getSharedPreferences("pk_prefs", Context.MODE_PRIVATE)
         prefs.edit { putBoolean("tip_closed_$toolId", closed) }
     }
 
-    /** Whether the tip of the tool whose catalog id is [toolId] was closed; it stays closed until the top bar's (i) brings it back (R4). */
+    /** Whether the tip of the tool whose catalog id is [toolId] was closed; it stays closed until the top bar's (i) brings it back (SPEC:R81). */
     fun isTipClosed(context: Context, toolId: String): Boolean {
         val prefs = context.getSharedPreferences("pk_prefs", Context.MODE_PRIVATE)
         return prefs.getBoolean("tip_closed_$toolId", false)
     }
 
-    /** Keeps that the user has touched and held a page miniature, so the page grids stop showing the hint (rule 10). */
+    /** Keeps that the user has touched and held a page miniature, so the page grids stop showing the hint (SPEC:R79). */
     fun setPageHoldUsed(context: Context) {
         val prefs = context.getSharedPreferences("pk_prefs", Context.MODE_PRIVATE)
         prefs.edit { putBoolean("page_hold_used", true) }

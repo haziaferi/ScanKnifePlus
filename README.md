@@ -39,6 +39,8 @@ Every change reaches `main` through a pull request. Pick the merge method per PR
 - **Rebase-merge** when each commit was deliberately kept clean and self-contained.
 - **Merge commit** only for syncing branches, never for feature work.
 
+The app's rules are in [SPEC.md](SPEC.md), and [SPEC-history.md](SPEC-history.md) records each change to them. Code cites a rule as `SPEC:Rnn`.
+
 ---
 
 ## Credits

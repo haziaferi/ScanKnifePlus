@@ -45,7 +45,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-/** The result card (3b) names the file the picker saved, not the file the tool opened, and draws an encrypted result with its password. */
+/** The result card (SPEC:R85) names the file the picker saved, not the file the tool opened, and draws an encrypted result with its password. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // Drawing the window, so Coil loads the thumbnail.
 class ToolResultNameTest {
@@ -93,7 +93,7 @@ class ToolResultNameTest {
         rule.onNodeWithText("DRAFT").performClick()
         rule.onNodeWithText("Apply").performClick()
         rule.onNodeWithText("Save").performClick()
-        waitFor("Watermark complete")
+        waitFor("Watermark added")
         rule.onNodeWithText(SAVED).assertExists()
     }
 
@@ -112,7 +112,7 @@ class ToolResultNameTest {
         val locked = TestPdfs.write(context.cacheDir, TestPdfs.userPassword(pages = 1), "protected-result.pdf")
         rule.setContent {
             SuccessView(
-                message = "Protect complete", subMessage = "", result = ToolResult(locked, "protected-result.pdf", password = TestPdfs.USER_PASSWORD),
+                message = "PDF protected", subMessage = "", result = ToolResult(locked, "protected-result.pdf", password = TestPdfs.USER_PASSWORD),
                 onDone = {}, onProcessMore = {}, onOpen = {}
             )
         }

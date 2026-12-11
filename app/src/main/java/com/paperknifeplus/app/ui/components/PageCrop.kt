@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 /**
  * The part of a page the Crop tool keeps, held as fractions of the displayed page (its /Rotate applied), measured from the top-left corner of
  * its current crop box, y down, as the Sign and Watermark overlays measure: [left] and [right] of its width, [top] and [bottom] of its height,
- * 0 <= left < right <= 1 and the same for y. One frame scales to pages of every size (question 14a).
+ * 0 <= left < right <= 1 and the same for y. One frame scales to pages of every size (SPEC:R99).
  */
 data class CropArea(val left: Float, val top: Float, val right: Float, val bottom: Float) {
     init {

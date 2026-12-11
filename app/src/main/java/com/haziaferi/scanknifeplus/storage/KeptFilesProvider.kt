@@ -15,7 +15,7 @@ import java.io.FileNotFoundException
 import java.net.URLConnection
 
 /**
- * The files kept in the app as a location of the system picker (ledger 2026-11-27), so every tool takes them, Merge's multi-select
+ * The files kept in the app as a location of the system picker (SPEC:R66), so every tool takes them, Merge's multi-select
  * included. Read only: open and copy, never write, rename or delete. Its one root shows only while a finished file is kept in the app, and
  * is local only, with no Recent and no search, so kept files never surface in another app's Recent view unasked.
  *

@@ -43,7 +43,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 
-/** The tools' shared scaffold: the empty screen's recent list (1b + 1c), the pinned action (2b) and the result screen (3b). */
+/** The tools' shared scaffold: the empty screen's recent list (SPEC:R93), the pinned action (SPEC:R87) and the result screen (SPEC:R85). */
 @RunWith(RobolectricTestRunner::class)
 class ToolScaffoldTest {
     @get:Rule(order = 0)
@@ -176,7 +176,7 @@ class ToolScaffoldTest {
 
     private fun result(onOpen: (() -> Unit)?, mime: String = PDF_MIME, done: () -> Unit = {}, more: () -> Unit = {}) = rule.setContent {
         SuccessView(
-            message = "Compression complete",
+            message = "PDF compressed",
             subMessage = "",
             result = ToolResult(Uri.parse("content://test/out.pdf"), "out.pdf", mime),
             onDone = done,
@@ -189,7 +189,7 @@ class ToolScaffoldTest {
     fun `the result card names the file and opens it in the reader`() {
         var opened = 0
         result(onOpen = { opened++ })
-        rule.onNodeWithText("Compression complete").assertExists()
+        rule.onNodeWithText("PDF compressed").assertExists()
         rule.onNodeWithText("out.pdf").assertExists()
         rule.onNodeWithText("Open").performClick()
         assertEquals(1, opened)

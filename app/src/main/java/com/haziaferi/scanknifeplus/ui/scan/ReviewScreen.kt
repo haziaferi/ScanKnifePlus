@@ -140,7 +140,7 @@ internal class ReviewActions(
 /**
  * Review (prototype "Review", one layout per capture mode): the page large (Single page), the selected page with arrows that move it and a page
  * strip (Multi page), or the spread with its labels below it and the split line slider (Book). The page actions keep Delete apart behind a
- * divider, with Undo after a delete (2c); Done sits bottom-right (3a); thumbnails are dimmed in OLED (3g).
+ * divider, with Undo after a delete (SPEC:R45); Done sits bottom-right and thumbnails are dimmed in OLED (SPEC:R141).
  */
 @Composable
 internal fun ReviewScreen(ui: ReviewUi, actions: ReviewActions) {
@@ -481,7 +481,7 @@ private fun Footer(ui: ReviewUi, actions: ReviewActions) {
     }
 }
 
-/** A page in the strip; in OLED the page is dimmed and framed in the surface colour so it does not outweigh Done (3g). */
+/** A page in the strip; in OLED the page is dimmed and framed in the surface colour so it does not outweigh Done (SPEC:R141). */
 @Composable
 private fun Thumbnail(page: ReviewPage, number: Int, selected: Boolean, onClick: () -> Unit) {
     val c = LocalScanPalette.current
@@ -515,14 +515,14 @@ private fun Thumbnail(page: ReviewPage, number: Int, selected: Boolean, onClick:
     }
 }
 
-/** The frame of a strip thumbnail: the focus ring when selected, else the surface colour in OLED (3g), else none. */
+/** The frame of a strip thumbnail: the focus ring when selected, else the surface colour in OLED (SPEC:R141), else none. */
 internal fun thumbnailFrame(selected: Boolean, oled: Boolean, c: ScanPalette): Color? = when {
     selected -> c.ring
     oled -> c.sf2
     else -> null
 }
 
-/** In OLED the thumbnails' pages are drawn at [DIM] of their luminance, so the strip does not outweigh Done (3g). */
+/** In OLED the thumbnails' pages are drawn at [DIM] of their luminance, so the strip does not outweigh Done (SPEC:R141). */
 internal fun thumbnailFilter(oled: Boolean): ColorFilter? =
     if (oled) ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(DIM, DIM, DIM, 1f) }) else null
 

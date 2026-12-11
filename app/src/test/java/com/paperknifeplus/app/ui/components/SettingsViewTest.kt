@@ -24,7 +24,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** Settings (4c): each one-line row shows its value and opens a sheet whose choice applies and closes it. */
+/** Settings (SPEC:R112): each one-line row shows its value and opens a sheet whose choice applies and closes it. */
 @RunWith(RobolectricTestRunner::class)
 class SettingsViewTest {
     @get:Rule(order = 0)

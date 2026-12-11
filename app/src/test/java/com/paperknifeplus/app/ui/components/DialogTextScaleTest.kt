@@ -60,8 +60,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Every dialog of the app, opened: R5's filled commit (the only filled button, a pixel check), R14's hit areas (none under its step, none
- * overlapping), and the title's words whole at no less than the body text's size (decision 6 of 2026-11-24). At the default text size the
+ * Every dialog of the app, opened: SPEC:R82's filled commit (the only filled button, a pixel check), SPEC:R68's hit areas (none under its
+ * step, none overlapping), and the title's words whole at no less than the body text's size (SPEC:R74). At the default text size the
  * dialogs' text is also held to the type scale, with Page numbers' sheets. Four sizes: [DialogTextScaleTest] at the default text size on the
  * 6T's 384 dp, then twice it on 320 dp in English ([DialogLargeTextSmallPhoneTest]) and Italian ([DialogLargeTextSmallPhoneItalianTest]) and
  * on 384 dp in Italian ([DialogLargeTextItalianTest]). Watermark's focus bar, whose buttons share one row while their words fit, too. The
@@ -293,7 +293,7 @@ abstract class DialogWalk(private val fontScale: Float) {
 
 @RunWith(RobolectricTestRunner::class)
 class DialogTextScaleTest : DialogWalk(fontScale = 1f) {
-    /** Rule 5: Keep scanning (stay), Discard, then Save scan (keep), start to end in a row, or stacked with Save scan on top. */
+    /** SPEC:R40: Keep scanning (stay), Discard, then Save scan (keep), start to end in a row, or stacked with Save scan on top. */
     @Test
     fun `leaving the scanner offers Keep scanning, Discard and Save scan in that order`() {
         var kept = 0

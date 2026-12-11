@@ -45,7 +45,7 @@ enum class PreviewMode {
 /**
  * The pages of [uri] for a tool screen: as a grid of tiles in [mode] GRID, ROTATE and REORDER, under the screen's [header] (its file card
  * and choices), which scrolls with the tiles; or as the first page large ([PreviewMode.COVER]). Touch and hold on any tile opens its page
- * full screen, titled "Page N of [fileName]" (R3); [disableLightbox] stops only a tap from doing so.
+ * full screen, titled "Page N of [fileName]" (SPEC:R79); [disableLightbox] stops only a tap from doing so.
  */
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
@@ -210,7 +210,7 @@ private val TILE_GAP = 16.dp
 
 /**
  * The page tiles, two a row, as one lazy grid under the screen's [header] (full width, padded by the screen): the file card and choices
- * scroll with the pages, so at large text the grid is never squeezed out of reach and long files stay lazy (rule 10). [count] tiles keyed by
+ * scroll with the pages, so at large text the grid is never squeezed out of reach and long files stay lazy (SPEC:R71). [count] tiles keyed by
  * [key]; each [tile] gets its place in the grid as a modifier, which keeps the tiles [TILE_SIDE] from the sides however the header is
  * padded. [top] is the room above the first row. While [hint] shows, its line sits under the grid's view, outside the scroll, so it is
  * seen without scrolling.

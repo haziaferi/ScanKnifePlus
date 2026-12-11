@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
 
 /**
  * The pages of [uri] (opened with [password]) full screen, from [initialPage]: swipe or the arrows to page, double tap or pinch to zoom,
- * Close and Share. With [fileName] it is also the readable page card that touch and hold on a page miniature opens (R3): its counter reads
+ * Close and Share. With [fileName] it is also the readable page card that touch and hold on a page miniature opens (SPEC:R79): its counter reads
  * "Page N of <file>", which TalkBack announces as the window's title.
  */
 @Composable

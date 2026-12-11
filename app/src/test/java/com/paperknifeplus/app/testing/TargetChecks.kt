@@ -15,7 +15,7 @@ import com.paperknifeplus.app.ui.theme.TargetStep
 import org.junit.Assert.fail
 
 /**
- * R14's checks over every target on screen, in every window (a dialog or sheet is its own root): each hit area is at least its step's,
+ * SPEC:R68's checks over every target on screen, in every window (a dialog or sheet is its own root): each hit area is at least its step's,
  * 48 x 48 dp, or 24 x 24 dp for a T4 control (marked by [DenseTargets]), and no two hit areas overlap, touching edges aside. A hit area is
  * the node's touch bounds, which include Compose's minimum touch target, cut to
  * its window and, for a node scrolled partly out of view, to what shows of it; a node out of its window is not on screen. A target inside

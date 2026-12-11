@@ -35,7 +35,7 @@ private fun jakarta(weight: FontWeight, size: Int, lineHeight: Int, letterSpacin
 )
 
 /**
- * The app's type scale (rule 1 of 2026-11-21): every Material slot in Plus Jakarta Sans, so no Material component falls back to the system
+ * The app's type scale (SPEC:R70): every Material slot in Plus Jakarta Sans, so no Material component falls back to the system
  * font, and nothing under 12 sp. The sizes are those the screens drew, by role; the display slots are unused and keep Material's sizes.
  */
 val Typography = Typography(

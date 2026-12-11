@@ -190,7 +190,7 @@ class CropViewTest {
         assertEquals(0.2f, frame.left, 0.01f)
 
         rule.onNodeWithText(CROP).performClick()
-        waitFor("Crop complete")
+        waitFor("PDF cropped")
         PDDocument.load(output).use { doc ->
             for (page in doc.pages) {
                 // A Letter page, 612 x 792, y up: the frame's top is 792 down by top * 792.
@@ -254,7 +254,7 @@ class CropViewTest {
         rule.onNode(hasSetTextAction()).performTextInput("2, 4-5")
         edge("Left edge").performSemanticsAction(SemanticsActions.SetProgress) { it(0.25f) }
         rule.onNodeWithText(CROP).assertIsEnabled().performClick()
-        waitFor("Crop complete")
+        waitFor("PDF cropped")
 
         assertEquals(pdfBaseName(getUriDetails(context, input).name) + "-cropped.pdf", suggested)
         PDDocument.load(output).use { doc ->
@@ -347,7 +347,7 @@ class CropViewTest {
 
         edit()
         rule.onNodeWithText(CROP).performClick()
-        waitFor("Crop complete")
+        waitFor("PDF cropped")
         next = TestPdfs.write(context.cacheDir, TestPdfs.plain(4), "third.pdf")
         rule.onNodeWithText("Process more files").performClick()
         rule.onNodeWithText("Choose PDF").performClick()
@@ -446,7 +446,7 @@ class CropViewTest {
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         edge("Top edge").performSemanticsAction(SemanticsActions.SetProgress) { it(0.5f) }
         rule.onNodeWithText(CROP).performClick()
-        waitFor("Crop complete")
+        waitFor("PDF cropped")
 
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         assertThrows(InvalidPasswordException::class.java) { PDDocument.load(output).close() }

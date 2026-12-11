@@ -39,7 +39,7 @@ private val MARK = 18.dp
 private val MARK_GAP = 4.dp
 
 /**
- * The one control for a small single choice (R2): [options] as segments (T2), the [selected] one tonal with a check. Side by
+ * The one control for a small single choice (SPEC:R78): [options] as segments (T2), the [selected] one tonal with a check. Side by
  * side, the segments are one row of one line and one height, never wrapping. When the labels, measured at the current text size, do not fit
  * that row, the segments stack as full-width rows, and a label too long even for its row wraps onto more lines and its row grows. Each
  * segment is a radio button of one group.

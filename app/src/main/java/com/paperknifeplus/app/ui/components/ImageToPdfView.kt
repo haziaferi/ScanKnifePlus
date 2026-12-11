@@ -152,7 +152,7 @@ fun ImageToPdfView(
                             Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
                             val sizeLabels = listOf(stringResource(R.string.img2pdf_original), stringResource(R.string.img2pdf_a4_paper))
                             // The page size scrolls with the images: pinned above them, it left the grid about 30 dp at twice the text size on a
-                            // 320 x 640 dp phone (rule 10).
+                            // 320 x 640 dp phone (SPEC:R71).
                             LazyVerticalGrid(
                                 columns = GridCells.Fixed(2),
                                 modifier = Modifier.weight(1f),

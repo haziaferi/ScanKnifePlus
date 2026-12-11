@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.paperknifeplus.app.R
 
 /**
- * Whether a tool's tip shows (R4, decision 6): it does until the user closes it; closed, it stays closed for that tool, kept in the app's
+ * Whether a tool's tip shows (SPEC:R81): it does until the user closes it; closed, it stays closed for that tool, kept in the app's
  * preferences, until [show] (the top bar's (i)) brings it back. Read and change it on the main thread.
  */
 class ToolTipState(private val context: Context, private val toolId: String) {
@@ -54,7 +54,7 @@ fun rememberToolTip(toolId: String): ToolTipState {
 }
 
 /**
- * A tip that points elsewhere (R4): a card in the screen, under the file card, so it scrolls with the body and covers nothing. An (i), [text]
+ * A tip that points elsewhere (SPEC:R81): a card in the screen, under the file card, so it scrolls with the body and covers nothing. An (i), [text]
  * and a close button ([onClose], T3 as Material draws it).
  */
 @Composable

@@ -96,7 +96,7 @@ class PasswordLineTest {
         rule.onNodeWithText("Enter range").performClick()
         rule.onNode(hasSetTextAction()).performTextInput("1")
         rule.onNodeWithText("Delete 1 page").performClick()
-        waitFor("Delete complete")
+        waitFor("Page deleted")
 
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         assertSavedWithPassword(2)
@@ -116,7 +116,7 @@ class PasswordLineTest {
         waitFor(SAVE)
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         rule.onNodeWithText(SAVE).performClick()
-        waitFor("Rotate complete")
+        waitFor("Pages rotated")
 
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         assertSavedWithPassword(3)
@@ -135,7 +135,7 @@ class PasswordLineTest {
         waitFor(SAVE)
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         rule.onNodeWithText(SAVE).performClick()
-        waitFor("Rearrange complete")
+        waitFor("Pages rearranged")
 
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         assertSavedWithPassword(3)
@@ -147,7 +147,7 @@ class PasswordLineTest {
         waitFor(SAVE)
         rule.onNodeWithText(PASSWORD_LINE).assertDoesNotExist()
         rule.onNodeWithText(SAVE).performClick()
-        waitFor("Rearrange complete")
+        waitFor("Pages rearranged")
         rule.onNodeWithText(PASSWORD_LINE).assertDoesNotExist()
         PDDocument.load(output).use { assertEquals(2, it.numberOfPages) }
     }
@@ -160,7 +160,7 @@ class PasswordLineTest {
         // On the default small window the pinned bar's save line leaves Select all partly under the bar.
         rule.onNodeWithText("Select all").performScrollTo().performClick()
         rule.onNodeWithText("Extract 3 pages").performClick()
-        waitFor("Split complete")
+        waitFor("Pages extracted")
 
         rule.onNodeWithText(PASSWORD_LINE).assertExists()
         assertSavedWithPassword(3)

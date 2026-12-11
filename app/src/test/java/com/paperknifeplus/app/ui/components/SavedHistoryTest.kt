@@ -38,8 +38,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /**
- * Ledger L8 in History, Home and Settings: the saved files are listed across restarts, Move to folder shows only while files wait in the app
- * with no folder, a file kept in the app is deleted only after its confirmation, and Clear history keeps every file kept in the app.
+ * SPEC:R59, SPEC:R63 and SPEC:R64 in History, Home and Settings: the saved files are listed across restarts, Move to folder shows only
+ * while files wait in the app with no folder, a file kept in the app is deleted only after its confirmation, and Clear history keeps every
+ * file kept in the app.
  */
 @RunWith(RobolectricTestRunner::class)
 class SavedHistoryTest {

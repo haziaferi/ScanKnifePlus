@@ -43,7 +43,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** One member of each R14 step is drawn at its step's height and answers touches across its step's hit area. */
+/** One member of each SPEC:R68 step is drawn at its step's height and answers touches across its step's hit area. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class TargetStepsTest {
@@ -208,7 +208,7 @@ class TargetStepsTest {
         val uri = TestPdfs.write(context.cacheDir, TestPdfs.plain(12), "steps-split.pdf")
         rule.setContent { SplitView(initialUri = uri, onBack = {}, onOpenPreview = { _, _, _ -> }) }
         rule.waitUntil("Select all shows", 60_000) { rule.onAllNodes(hasText("Select all")).fetchSemanticsNodes().isNotEmpty() }
-        // The file card and the choices scroll with the tiles (rule 10): a swipe moves Select all and the first row together.
+        // The file card and the choices scroll with the tiles (SPEC:R71): a swipe moves Select all and the first row together.
         val screen = rule.onNode(hasScrollAction() and hasAnyDescendant(hasContentDescription("Page 1")))
         val selectAll = rule.onNode(hasText("Select all") and hasClickAction())
         val firstTile = rule.onNode(hasClickAction() and hasContentDescription("Page 1"))

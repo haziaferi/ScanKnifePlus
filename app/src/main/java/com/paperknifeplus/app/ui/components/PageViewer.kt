@@ -45,7 +45,7 @@ import com.paperknifeplus.app.data.image.PdfPageRequest
 import com.paperknifeplus.app.ui.theme.TargetStep
 
 /**
- * The shared page viewer (R3): "Page N of M" with arrows (T2, [onPageChange]) over [page] of [uri], opened with [password]. The page
+ * The shared page viewer (SPEC:R79): "Page N of M" with arrows (T2, [onPageChange]) over [page] of [uri], opened with [password]. The page
  * keeps its displayed shape [aspect] (width over height), at most 226 dp high and as wide as the viewer, inside [pagePadding];
  * [overlay] draws over the page's own area, so fractions of its size are fractions of the page.
  */

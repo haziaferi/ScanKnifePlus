@@ -99,7 +99,7 @@ internal fun canOpenInReader(mime: String?): Boolean = mime == "application/pdf"
 /** The share intent for [entry]'s output of type [mime]; null when the entry has no file (e.g. PDF to Text). */
 internal fun historyShareIntent(entry: ActivityEntry, mime: String): Intent? = entry.uri?.let { ScanExport.shareIntent(it, entry.name, mime) }
 
-/** History's filter chips (2a), each with the message shown when it matches nothing; [CONFLICTS] shows only for the folder. */
+/** History's filter chips (SPEC:R134), each with the message shown when it matches nothing; [CONFLICTS] shows only for the folder. */
 enum class HistoryFilter(@StringRes val label: Int, @StringRes val empty: Int) {
     ALL(R.string.history_filter_all, R.string.history_empty_all),
     SCANS(R.string.history_filter_scans, R.string.history_empty_scans),
@@ -254,7 +254,7 @@ fun HistoryView(
     }
 }
 
-/** "Delete this file?" for a file kept only in the app, named [name]: Cancel, or Delete, filled in the danger colour (R5). */
+/** "Delete this file?" for a file kept only in the app, named [name]: Cancel, or Delete, filled in the danger colour (SPEC:R82). */
 @Composable
 internal fun DeleteSavedDialog(name: String, onDelete: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
@@ -270,7 +270,7 @@ internal fun DeleteSavedDialog(name: String, onDelete: () -> Unit, onDismiss: ()
     )
 }
 
-/** The search over file names (user answer 7); it narrows whichever list shows. */
+/** The search over file names (SPEC:R134); it narrows whichever list shows. */
 @Composable
 private fun SearchField(query: String, onChange: (String) -> Unit) {
     OutlinedTextField(
@@ -414,7 +414,7 @@ private fun ConflictActions(item: FolderItem, onOpen: (() -> Unit)?, onOpenOrigi
             color = LocalScanPalette.current.mu
         )
         if (onOpen != null || onOpenOriginal != null) {
-            // Buttons on one line grow to one height (R14 rule 1).
+            // Buttons on one line grow to one height (SPEC:R69).
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 onOpen?.let { RowButton(stringResource(R.string.history_open), it, Modifier.fillMaxRowHeight()) }
                 onOpenOriginal?.let { RowButton(stringResource(R.string.history_conflict_open_original, original), it, Modifier.fillMaxRowHeight()) }

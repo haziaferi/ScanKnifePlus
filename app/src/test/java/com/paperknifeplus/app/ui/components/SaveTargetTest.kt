@@ -45,8 +45,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.shadows.ShadowToast
 
 /**
- * Ledger L8: the tools' one save path. With no folder an output is made in the app, with a folder at its top level, with a folder out of
- * reach in the app with a notice, and Save elsewhere asks the picker; no save writes over a file, and a failed save removes what it made.
+ * SPEC:R57 and SPEC:R58: the tools' one save path. With no folder an output is made in the app, with a folder at its top level, with a
+ * folder out of reach in the app with a notice, and Save elsewhere asks the picker; no save writes over a file, and a failed save removes
+ * what it made.
  */
 @RunWith(RobolectricTestRunner::class)
 class SaveTargetTest {
@@ -276,7 +277,7 @@ class SaveTargetTest {
         rule.waitUntil(30_000) { rule.onAllNodes(hasText("Repair PDF")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Save elsewhere…").assertExists()
         rule.onNodeWithText("Repair PDF").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodes(hasText("Repair complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(30_000) { rule.onAllNodes(hasText("PDF repaired")).fetchSemanticsNodes().isNotEmpty() }
 
         val entry = files.entries().single()
         assertEquals(SavedPlace.APP, entry.place)

@@ -189,7 +189,7 @@ fun SplitView(
                             actionEnabled = selectedPages.isNotEmpty(),
                             scroll = false
                         ) {
-                            // The file card and the choices scroll with the pages, so no text size squeezes the grid out (rule 10).
+                            // The file card and the choices scroll with the pages, so no text size squeezes the grid out (SPEC:R71).
                             UnifiedPdfPreview(
                                 uri = selectedUri!!,
                                 fileName = fileName,
@@ -305,7 +305,7 @@ fun SplitView(
                     }
                     ToolState.SUCCESS -> {
                         SuccessView(
-                            message = stringResource(R.string.split_split_complete),
+                            message = pluralStringResource(R.plurals.split_split_complete, selectedPages.size),
                             subMessage = stringResource(R.string.split_selected_pages_saved_successfully),
                             result = outputUri?.let { ToolResult(it, fileName, password = unlockPassword.ifEmpty { null }) },
                             onDone = onBack,

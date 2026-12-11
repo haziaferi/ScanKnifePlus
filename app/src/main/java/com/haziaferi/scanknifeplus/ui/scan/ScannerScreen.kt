@@ -125,7 +125,7 @@ internal class ScannerActions(
 /**
  * The Scanner (prototype "Scanner", proposal 3f): the camera [preview] full screen under a close button, the auto-capture and torch toggles,
  * the capture modes in a band below them, the holding-steady cue (only with auto-capture on) and a solid footer with the shutter exactly
- * centred between the page stack and Done (3a). While the page is held steady a ring on the shutter fills over the hold. Everything over the
+ * centred between the page stack and Done (SPEC:R141). While the page is held steady a ring on the shutter fills over the hold. Everything over the
  * picture sits on the camera colour at 75% (offBg). Colours are the palette's camera colours, which are the same in Light and OLED.
  */
 @Composable
@@ -250,7 +250,7 @@ internal fun ScannerScreen(ui: ScannerUi, actions: ScannerActions, preview: @Com
                 .padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 24.dp)
         ) {
             if (!single) {
-                // Each side slot ends where the centred shutter begins, so neither reaches its hit area (R14 rule 4).
+                // Each side slot ends where the centred shutter begins, so neither reaches its hit area (SPEC:R69).
                 val side = Modifier.widthIn(max = (maxWidth - SHUTTER) / 2)
                 PageStack(ui, actions.onReview, side.align(Alignment.CenterStart))
                 DoneButton(ui.count > 0, actions.onReview, side.align(Alignment.CenterEnd))
@@ -451,7 +451,7 @@ private fun Modifier.horizontalPaddingUpTo(max: Dp, min: Dp): Modifier = layout 
     layout(constraints.constrainWidth(placeable.width + 2 * pad), placeable.height) { placeable.place(pad, 0) }
 }
 
-/** The camera's problems and the failed shots (7b) as banners under the header; text keeps its contrast on the camera scrim. */
+/** The camera's problems and the failed shots (SPEC:R38) as banners under the header; text keeps its contrast on the camera scrim. */
 @Composable
 private fun CameraMessages(ui: ScannerUi, actions: ScannerActions) {
     val messages = listOfNotNull(

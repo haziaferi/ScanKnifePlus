@@ -185,7 +185,7 @@ fun PageNumbersView(
                                         }
                                     }
 
-                                    // The file card scrolls with the pages, so no text size squeezes the grid out (rule 10); the options button
+                                    // The file card scrolls with the pages, so no text size squeezes the grid out (SPEC:R71); the options button
                                     // stays under it.
                                     UnifiedPdfPreview(
                                         uri = selectedUri!!,

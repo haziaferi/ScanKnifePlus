@@ -25,7 +25,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
-/** R8 and rule 14: the result card's line under the file name, its size and the folder it is in, as far as Android reports them. */
+/** SPEC:R85: the result card's line under the file name, its size and the folder it is in, as far as Android reports them. */
 @RunWith(RobolectricTestRunner::class)
 class ResultPlaceTest {
     @get:Rule(order = 0)
@@ -95,7 +95,7 @@ class ResultPlaceTest {
     private fun showResult(uri: Uri) {
         rule.setContent {
             SuccessView(
-                message = "Compression complete", subMessage = "Optimized", result = ToolResult(uri, "report.pdf"),
+                message = "PDF compressed", subMessage = "Optimized", result = ToolResult(uri, "report.pdf"),
                 onDone = {}, onProcessMore = {}, onOpen = {}
             )
         }

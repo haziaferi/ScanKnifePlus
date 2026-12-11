@@ -108,7 +108,7 @@ class RearrangeViewTest {
         }
         rule.waitUntil(60_000) { rule.onAllNodes(hasText("Save PDF")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Save PDF").performClick()
-        rule.waitUntil(60_000) { rule.onAllNodes(hasText("Rearrange complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(60_000) { rule.onAllNodes(hasText("Pages rearranged")).fetchSemanticsNodes().isNotEmpty() }
 
         PDDocument.load(output).use { doc ->
             assertEquals(2, doc.numberOfPages)
@@ -134,7 +134,7 @@ class RearrangeViewTest {
         rule.onNodeWithText("Unlock").performClick()
         rule.waitUntil(60_000) { rule.onAllNodes(hasText("Save PDF")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Save PDF").performClick()
-        rule.waitUntil(60_000) { rule.onAllNodes(hasText("Rearrange complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(60_000) { rule.onAllNodes(hasText("Pages rearranged")).fetchSemanticsNodes().isNotEmpty() }
 
         assertThrows(InvalidPasswordException::class.java) { PDDocument.load(output).close() }
         PDDocument.load(output, TestPdfs.USER_PASSWORD).use { doc ->

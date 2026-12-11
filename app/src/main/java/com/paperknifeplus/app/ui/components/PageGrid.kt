@@ -63,10 +63,10 @@ import androidx.compose.ui.unit.dp
 import com.paperknifeplus.app.R
 import com.paperknifeplus.app.ui.theme.TargetStep
 
-/** Miniatures per grid row (U1). */
+/** Miniatures per grid row (SPEC:R80). */
 private const val COLUMNS = 5
 
-/** Up to this many pages a grid shows every page; a longer file shows [FIRST_PAGES] (two rows) and "Show all N pages" (U1). */
+/** Up to this many pages a grid shows every page; a longer file shows [FIRST_PAGES] (two rows) and "Show all N pages" (SPEC:R80). */
 internal const val GRID_ALL_UP_TO = 15
 private const val FIRST_PAGES = 10
 
@@ -74,7 +74,7 @@ private const val FIRST_PAGES = 10
 private val MINIATURE_SIDE = 64.dp
 
 /**
- * Whether the page grids still show the first-time hint "Touch and hold a page to read it." (rule 10): until the user first touches and holds
+ * Whether the page grids still show the first-time hint "Touch and hold a page to read it." (SPEC:R79): until the user first touches and holds
  * a page miniature, or uses its TalkBack action, on any screen; kept in the app's preferences. Read and change it on the main thread.
  */
 class PageHoldHint(private val context: Context) {
@@ -110,7 +110,7 @@ internal fun PageGridNote(note: String?, hint: PageHoldHint, modifier: Modifier 
 }
 
 /**
- * The shared page grid (U1): [pageCount] miniatures, five per row, rows wrapping, nothing scrolling sideways. A file of more than
+ * The shared page grid (SPEC:R79): [pageCount] miniatures, five per row, rows wrapping, nothing scrolling sideways. A file of more than
  * [GRID_ALL_UP_TO] pages shows two rows and "Show all N pages", which opens the rest in place.
  *
  * Each tile is the [miniature] of its page (0-based index) with its number under it, and the accent ring and a check when [isSelected]. A

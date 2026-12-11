@@ -107,7 +107,7 @@ private val THEMES = listOf(
 private enum class SettingsSheet { THEME, PALETTE, FOLDER, AUTHOR, CLEAR_HISTORY }
 
 /**
- * Settings (4c): groups under headings (Appearance, Files, Privacy and storage, About), each a card of one-line rows of at least 60 dp that
+ * Settings (SPEC:R112): groups under headings (Appearance, Files, Privacy and storage, About), each a card of one-line rows of at least 60 dp that
  * show the current value and open a bottom sheet with the choices; Clear cache acts at once. Then the version.
  */
 @Composable

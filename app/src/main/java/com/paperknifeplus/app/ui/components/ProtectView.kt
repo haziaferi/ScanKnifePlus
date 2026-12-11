@@ -153,7 +153,7 @@ fun ProtectView(
                                 ToolSectionLabel(stringResource(R.string.protect_set_protection))
                                 Spacer(Modifier.height(8.dp))
 
-                                // Masked, with a show toggle (T3), as the unlock prompt's; no confirm field (decision 5 of 2026-11-24).
+                                // Masked, with a show toggle (T3), as the unlock prompt's; no confirm field (SPEC:R108).
                                 var visible by remember { mutableStateOf(false) }
                                 OutlinedTextField(
                                     value = protectPassword,

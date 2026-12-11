@@ -280,7 +280,7 @@ class LargeTextLayoutTest {
     fun `the result screen's password line and report rows show their text uncut`() {
         atDoubleText {
             SuccessView(
-                message = "Link removal complete",
+                message = "Links removed",
                 subMessage = "12 pages",
                 result = ToolResult(Uri.parse("content://test/a-no-links.pdf"), "Insurance letters-no-links.pdf"),
                 onDone = {},
@@ -290,7 +290,7 @@ class LargeTextLayoutTest {
                 report = listOf("Links" to 14, "Scripts that run on their own" to 1)
             )
         }
-        val shown = listOf("Link removal complete", "Insurance letters-no-links.pdf", "12 pages", PASSWORD_LINE, "What was removed", "Links", "14",
+        val shown = listOf("Links removed", "Insurance letters-no-links.pdf", "12 pages", PASSWORD_LINE, "What was removed", "Links", "14",
             "Scripts that run on their own", "1")
         for (text in shown) assertNotClipped(text)
         assertTrue("a count is beside its label", text("1").left >= text("Scripts that run on their own").right)
@@ -647,7 +647,7 @@ class LargeTextLayoutTest {
         assertNothingSideways()
     }
 
-    /** PDF to images on a small phone at twice the text size: its format and quality stack, and the page grid scrolls with them (rule 10). */
+    /** PDF to images on a small phone at twice the text size: its format and quality stack, and the page grid scrolls with them (SPEC:R71). */
     @Test
     @Config(qualifiers = "w320dp-h640dp")
     fun `PDF to images' last page is in reach on a small phone`() {
@@ -775,7 +775,7 @@ class LargeTextLayoutTest {
     }
 
     /**
-     * The tool [id]'s page grid at twice the text size (rule 10): swipes on the screen's one scroll bring the last page's tile whole into view,
+     * The tool [id]'s page grid at twice the text size (SPEC:R71): swipes on the screen's one scroll bring the last page's tile whole into view,
      * its touch area inside the window and the scroll's view, so clear of the pinned button, while the first-time hold hint shows under the
      * grid. On main the grid got no height here.
      */

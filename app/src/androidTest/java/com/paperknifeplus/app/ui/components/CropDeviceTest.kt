@@ -191,7 +191,7 @@ class CropDeviceTest {
 
             waitFor("the button to offer cropping") { node(CROP) }
             tap(CROP)
-            waitFor("the result") { node("Crop complete") }
+            waitFor("the result") { node("PDF cropped") }
 
             PDDocument.load(output).use { doc ->
                 // Rotated 90: the displayed left edge is the crop box's bottom (y up 500 across), its displayed top the crop box's left.

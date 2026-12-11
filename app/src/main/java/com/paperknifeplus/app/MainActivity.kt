@@ -400,7 +400,7 @@ class MainActivity : ComponentActivity() {
                                         }
                                         ScanFlow(onClose = leave, onSaved = leave, importUris = importUris, folder = folder)
                                     }
-                                    // Any other route is a tool id; its saves go into the folder, else into the app (ledger L8).
+                                    // Any other route is a tool id; its saves go into the folder, else into the app (SPEC:R57 and SPEC:R58).
                                     else -> ToolCatalog.byId(route)?.let { tool ->
                                         CompositionLocalProvider(LocalSavePlaces provides folder) {
                                             key(tool.id) { tool.screen(ToolLaunch(toolInitialUri, toolInitialPassword, closeTool, openPreview)) }
@@ -420,7 +420,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Home | Scan | History (3c): Scan is the bar's filled rank-1 action; the active tab is the only other accent (3d). */
+/** Home | Scan | History (SPEC:R75): Scan is the bar's filled rank-1 action; the active tab is the only other accent (SPEC:R73). */
 @Composable
 internal fun MainBottomBar(currentScreen: String, onNavigate: (String) -> Unit, onScan: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surface) {

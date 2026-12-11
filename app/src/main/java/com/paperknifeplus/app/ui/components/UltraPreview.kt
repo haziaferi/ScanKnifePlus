@@ -169,7 +169,7 @@ fun UltraPreview(
     var showJumpDialog by remember { mutableStateOf(false) }
     var jumpPageInput by remember { mutableStateOf("") }
     var showToolPicker by remember { mutableStateOf(false) }
-    // A link tapped in the PDF waits here until the user confirms it (decision 27d), as every other web link in the app does.
+    // A link tapped in the PDF waits here until the user confirms it (SPEC:R97), as every other web link in the app does.
     var pendingLink by remember { mutableStateOf<String?>(null) }
     val sheetState = rememberToolSheetState()
 

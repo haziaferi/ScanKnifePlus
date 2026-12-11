@@ -225,7 +225,7 @@ class MainActivityTest {
         rule.onNode(hasText("History") and isSelectable()).assertIsSelected()
     }
 
-    /** Home's scan card (rule 3) opens the scanner on the same route as the bar's Scan: the camera, not Review, and no picker first. */
+    /** Home's scan card (SPEC:R130) opens the scanner on the same route as the bar's Scan: the camera, not Review, and no picker first. */
     @Test
     fun `Home's scan card opens the scanner as the bar's Scan does`() {
         launch()
