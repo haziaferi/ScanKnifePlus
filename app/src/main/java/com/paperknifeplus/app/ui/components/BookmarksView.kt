@@ -188,7 +188,8 @@ fun BookmarksView(
                             action = stringResource(R.string.action_save_pdf),
                             onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName) + "-nav", "pdf")) },
                             scroll = false,
-                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.isNotEmpty()) {
+                            // Only bookmarks that lead to a page give Extract pages something to write (SPEC:R145).
+                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.any { it.pageIndex in 0 until pageCount }) {
                                 extractLauncher.launch(outputFileName(pdfBaseName(fileName) + "-extract", "pdf"))
                             }
                         ) {
@@ -255,7 +256,9 @@ fun BookmarksView(
                         SuccessView(
                             message = if (extracted) pluralStringResource(R.plurals.split_split_complete, outputPageCount)
                                 else stringResource(R.string.bookmarks_task_complete),
-                            subMessage = stringResource(R.string.bookmarks_document_updated_successfully),
+                            // Extract pages makes a new file, so the line gives its page count (SPEC:R85).
+                            subMessage = if (extracted) pluralStringResource(R.plurals.scan_pages, outputPageCount, outputPageCount)
+                                else stringResource(R.string.bookmarks_document_updated_successfully),
                             result = outputUri?.let { ToolResult(it, fileName) },
                             onDone = onBack,
                             onProcessMore = ::reset,
