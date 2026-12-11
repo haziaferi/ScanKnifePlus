@@ -12,7 +12,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Rule 16 over the worst camera pixel, a white page: every text and icon the Scanner draws over the picture keeps 4.5:1 against its backing
+ * SPEC:R37 over the worst camera pixel, a white page: every text and icon the Scanner draws over the picture keeps 4.5:1 against its backing
  * (offBg, the token the screen draws them on) composited over white, in every palette; the selected mode keeps 4.5:1 on its fill, and the
  * shutter's ring 3:1 against the solid footer. The figures are printed for the report.
  */

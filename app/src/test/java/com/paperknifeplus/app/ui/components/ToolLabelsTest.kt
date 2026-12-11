@@ -39,8 +39,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * R6's labels (decisions 1 and 2 of 2026-11-24) on the seven tools that save one new PDF, each with the line over its button that says so;
- * Protect's password field (decision 5); the bottom bar's tab weights (decision 7).
+ * The labels of SPEC:R83 and SPEC:R84 on the seven tools that save one new PDF, each with the line over its button that says so;
+ * Protect's password field (SPEC:R108); the bottom bar's tab weights (SPEC:R75).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

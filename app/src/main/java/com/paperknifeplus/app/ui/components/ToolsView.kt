@@ -43,7 +43,7 @@ internal fun searchWords(text: String): List<String> =
         .split(NON_WORD).filter { it.isNotEmpty() }
 
 /**
- * Whether a tool called [name], described by [description], matches [query] (decision 4): every word typed starts some word of the two,
+ * Whether a tool called [name], described by [description], matches [query] (SPEC:R91): every word typed starts some word of the two,
  * ignoring case and accents. A typed word of [FORGIVING_LENGTH] letters or more need not match its last letter, so a singular finds the
  * plural ("pagina" finds "pagine", "immagine" finds "immagini"); shorter ones match in full, so "file" does not find "Filigrana". A blank
  * query matches every tool.
@@ -56,7 +56,7 @@ internal fun toolMatches(query: String, name: String, description: String): Bool
     }
 }
 
-/** From this many letters a typed word may differ in its last one (user's choice, 2026-11-25). */
+/** From this many letters a typed word may differ in its last one (SPEC:R91). */
 private const val FORGIVING_LENGTH = 5
 
 /**
@@ -103,7 +103,7 @@ fun ToolsView(
     }
 }
 
-/** One tool: icon tile, name and description in a row (T2). Accent-free (3d): the accent is kept for Scan. */
+/** One tool: icon tile, name and description in a row (T2). Accent-free (SPEC:R73): the accent is kept for Scan. */
 @Composable
 private fun ToolRow(tool: Tool, onClick: () -> Unit) {
     Row(

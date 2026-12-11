@@ -52,7 +52,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The page grids' arrows, touch and hold and first-time hint (R3, rule 10): every arrow that would do nothing at the first or last page is
+ * The page grids' arrows, touch and hold and first-time hint (SPEC:R79): every arrow that would do nothing at the first or last page is
  * disabled (inert, read out as such, and drawn faded); touch and hold on every tile opens its page titled with the file's name, while a tap
  * keeps its own job; and the grids say so once, until the first touch and hold.
  */
@@ -186,7 +186,7 @@ class PageGridBehaviourTest {
         waitFor("Document.pdf")
     }
 
-    /** Touch and hold on page [page]'s tile opens that page full screen, titled with the file's name (R3), and Close shuts it. */
+    /** Touch and hold on page [page]'s tile opens that page full screen, titled with the file's name (SPEC:R79), and Close shuts it. */
     private fun assertHoldReadsPage(page: Int) {
         tile(page).performTouchInput { longClick() }
         waitFor("Page $page of Document.pdf")

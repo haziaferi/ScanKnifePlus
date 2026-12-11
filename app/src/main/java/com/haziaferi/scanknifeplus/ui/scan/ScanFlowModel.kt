@@ -252,7 +252,7 @@ internal class ScanFlowModel(
     val canShoot: Boolean
         get() = !shooting && (mode != CaptureMode.SINGLE || (sessionState.count == 0 && sessionState.failures.isEmpty()))
 
-    /** Back from Single page Review would retake an edited page, so it asks first (decision 6). */
+    /** Back from Single page Review would retake an edited page, so it asks first (SPEC:R40). */
     val backNeedsPrompt: Boolean get() = mode == CaptureMode.SINGLE && edited && pages.isNotEmpty()
 
     val failure: ShotFailure? get() = sessionState.failures.firstOrNull()
@@ -273,7 +273,7 @@ internal class ScanFlowModel(
         if (canChangeMode) mode = next
     }
 
-    /** Turns auto-capture on or off and remembers the choice for the next scan (decision 8a). */
+    /** Turns auto-capture on or off and remembers the choice for the next scan (SPEC:R36). */
     fun toggleAutoCapture() {
         autoCapture = !autoCapture
         prefs.autoCapture = autoCapture
@@ -328,7 +328,7 @@ internal class ScanFlowModel(
 
     /**
      * Queues camera shot [shot] cropped to [quad] as a [shotMode] shot: a Book mode shot becomes two pages, turned upright by [quarterTurns].
-     * A Single page shot opens Review once its page is stored; one that fails stays on the Scanner with retry and dismiss (7b). False if the
+     * A Single page shot opens Review once its page is stored; one that fails stays on the Scanner with retry and dismiss (SPEC:R38). False if the
      * session is not running.
      */
     fun add(shot: File, quad: Quad?, quarterTurns: Int, shotMode: CaptureMode = mode): Boolean {
@@ -527,7 +527,7 @@ internal class ScanFlowModel(
         }
     }
 
-    /** Pauses a save's OCR after the page it is reading, as the app goes to the background (decision of 2026-10-20, item 6). */
+    /** Pauses a save's OCR after the page it is reading, as the app goes to the background (SPEC:R51). */
     fun pauseReading() {
         foreground.value = false
     }
@@ -575,7 +575,7 @@ internal class ScanFlowModel(
         scope.launch { withContext(io) { deleteCreatedDocument(appContext, dest) } }
     }
 
-    /** Leaves the flow without saving a PDF (decision 6): [keep] keeps the pages in the scan library, otherwise they are discarded. */
+    /** Leaves the flow without saving a PDF (SPEC:R40): [keep] keeps the pages in the scan library, otherwise they are discarded. */
     fun leave(keep: Boolean, onDone: () -> Unit) {
         if (keep) commitDelete() else deleted = null
         busy = true

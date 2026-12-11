@@ -26,7 +26,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 
-/** Decision 37: one tool catalog that every tool is in and every tool list reads from. */
+/** SPEC:R90: one tool catalog that every tool is in and every tool list reads from. */
 @RunWith(RobolectricTestRunner::class)
 class ToolCatalogTest {
     @get:Rule(order = 0)
@@ -100,7 +100,7 @@ class ToolCatalogTest {
         }
         val sources = sourceDir("").walkTopDown().filter { it.extension == "kt" }.toList()
         val writers = sources.filter { it.readText().contains("SessionManager.addEntry(") }.map { it.name }
-        // Ledger L8: this session's list holds only what a tool read on screen; saved files go into the index.
+        // SPEC:R63: this session's list holds only what a tool read on screen; saved files go into the index.
         assertEquals(setOf("Tool.kt"), writers.toSet())
         val listing = Regex("""\.record(Later)?\(""")
         val indexWriters = sources.filter { it.name != "SavedFiles.kt" && "SavedFiles" in it.readText() && listing.containsMatchIn(it.readText()) }

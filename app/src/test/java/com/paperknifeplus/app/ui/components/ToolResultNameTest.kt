@@ -45,7 +45,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-/** The result card (3b) names the file the picker saved, not the file the tool opened, and draws an encrypted result with its password. */
+/** The result card (SPEC:R85) names the file the picker saved, not the file the tool opened, and draws an encrypted result with its password. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // Drawing the window, so Coil loads the thumbnail.
 class ToolResultNameTest {

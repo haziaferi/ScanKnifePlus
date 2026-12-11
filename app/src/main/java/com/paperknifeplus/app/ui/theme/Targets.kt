@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 
 /**
- * The target-size ladder (R14): every control takes one step, and one role takes the same step on every screen. A step is a minimum: a
+ * The target-size ladder (SPEC:R68): every control takes one step, and one role takes the same step on every screen. A step is a minimum: a
  * control grows with its text, and controls in one row grow together to the tallest. Material's own buttons and icon buttons come as T3:
  * drawn 40 dp in a 48 dp interactive size.
  */

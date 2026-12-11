@@ -25,7 +25,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
-/** R8 and rule 14: the result card's line under the file name, its size and the folder it is in, as far as Android reports them. */
+/** SPEC:R85: the result card's line under the file name, its size and the folder it is in, as far as Android reports them. */
 @RunWith(RobolectricTestRunner::class)
 class ResultPlaceTest {
     @get:Rule(order = 0)

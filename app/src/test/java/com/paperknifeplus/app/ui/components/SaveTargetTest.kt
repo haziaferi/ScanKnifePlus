@@ -45,8 +45,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.shadows.ShadowToast
 
 /**
- * Ledger L8: the tools' one save path. With no folder an output is made in the app, with a folder at its top level, with a folder out of
- * reach in the app with a notice, and Save elsewhere asks the picker; no save writes over a file, and a failed save removes what it made.
+ * SPEC:R57 and SPEC:R58: the tools' one save path. With no folder an output is made in the app, with a folder at its top level, with a
+ * folder out of reach in the app with a notice, and Save elsewhere asks the picker; no save writes over a file, and a failed save removes
+ * what it made.
  */
 @RunWith(RobolectricTestRunner::class)
 class SaveTargetTest {

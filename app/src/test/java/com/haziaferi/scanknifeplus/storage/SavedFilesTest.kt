@@ -22,7 +22,10 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
-/** The index of saved files and the files kept in the app (ledger L8): unique names, restarts, a damaged index, the grant cap and the checks. */
+/**
+ * The index of saved files and the files kept in the app (SPEC:R57 and SPEC:R63): unique names, restarts, a damaged index, the grant cap
+ * and the checks.
+ */
 @RunWith(RobolectricTestRunner::class)
 class SavedFilesTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

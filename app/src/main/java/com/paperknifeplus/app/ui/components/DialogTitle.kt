@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.TextUnit
 import com.paperknifeplus.app.ui.theme.resizedTo
 
 /**
- * A dialog's title (decision 6 of 2026-11-24), for the title slot of every AlertDialog, in the slot's style. When its longest word is wider
+ * A dialog's title (SPEC:R74), for the title slot of every AlertDialog, in the slot's style. When its longest word is wider
  * than the line, as Italian's are at large text, the size drops just enough for that word to fit, never below the dialog's body text, so
  * words wrap whole rather than break.
  */

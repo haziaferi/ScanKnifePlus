@@ -97,7 +97,7 @@ fun ScanFlow(onClose: () -> Unit, onSaved: () -> Unit, importUris: List<Uri> = e
         granted = CameraPermission.isGranted(context)
         onPauseOrDispose {}
     }
-    // A save's OCR finishes the page it is reading and waits while the app is in the background (decision of 2026-10-20, item 6).
+    // A save's OCR finishes the page it is reading and waits while the app is in the background (SPEC:R51).
     LifecycleStartEffect(model) {
         model.resumeReading()
         onStopOrDispose { model.pauseReading() }
@@ -248,7 +248,7 @@ fun ScanFlow(onClose: () -> Unit, onSaved: () -> Unit, importUris: List<Uri> = e
         val into = folder?.takeIf { state != null && state != FolderState.NotChosen }?.let { it.name ?: yourFolder }
         val prefs = remember(context) { ScanPreferences(context) }
         val locale = LocalLocale.current.platformLocale
-        // Without a folder the scan's PDF is kept in the app; Save elsewhere asks the picker, as every save did before (ledger L8).
+        // Without a folder the scan's PDF is kept in the app; Save elsewhere asks the picker, as every save did before (SPEC:R57).
         val save = { options: SaveOptions, elsewhere: Boolean ->
             saveOptions = false
             prefs.searchable = options.text != null

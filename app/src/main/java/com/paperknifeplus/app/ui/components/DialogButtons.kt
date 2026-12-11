@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.paperknifeplus.app.ui.theme.LocalScanPalette
 import com.paperknifeplus.app.ui.theme.TargetStep
 
-/** How a dialog button draws (R5): as text, or as the dialog's one commit, filled with the accent or, when it deletes, the danger colour. */
+/** How a dialog button draws (SPEC:R82): as text, or as the dialog's one commit, filled with the accent or, when it deletes, the danger colour. */
 enum class DialogButtonKind { TEXT, COMMIT, DANGER_COMMIT }
 
 /** A dialog's button (T2): [label] as [kind] says, a text button's label in [color] (the button's own when unspecified). */
@@ -41,7 +41,7 @@ fun DialogButton(
 
 /**
  * A dialog's buttons, given start to end with the commit last, for its confirm slot. They sit in one row at the end when they fit, sharing
- * one height (R14 rule 1), else stack with the commit on top. Material's own button row places a commit taller than the button under it over
+ * one height (SPEC:R69), else stack with the commit on top. Material's own button row places a commit taller than the button under it over
  * that button, as a wrapped label at large text makes it (the Save PDF dialog at twice the text size); this never overlaps.
  */
 @Composable

@@ -27,7 +27,7 @@ import org.robolectric.Shadows.shadowOf
 import org.w3c.dom.Element
 
 /**
- * The files kept in the app as a location of the system picker (ledger 2026-11-27): a root only while a finished file is kept, local only,
+ * The files kept in the app as a location of the system picker (SPEC:R66): a root only while a finished file is kept, local only,
  * every file read only, and nothing else reachable through it.
  */
 @RunWith(RobolectricTestRunner::class)

@@ -1,0 +1,144 @@
+# ScanKnife+ spec history
+
+Not a source of current rules: `SPEC.md` is. One line per change, newest at the bottom. Retired wording is in git.
+
+- 2026-10-09 · R16 · added · Personal use · owner
+- 2026-10-09 · R19 · added · Permissions · owner
+- 2026-10-09 · R26 · added · Dart behaviours kept · builder
+- 2026-10-09 · R121 · added · Design before build · owner
+- 2026-10-09 · R136 · added · OpenScan quirks fixed · owner
+- 2026-10-09 · R137 · added · Scan library records · owner
+- 2026-10-10 · R25 · added · OpenScan parity · owner
+- 2026-10-11 · R17 · added · Offline and de-googled · owner
+- 2026-10-11 · R18 · added · Device-agnostic camera · owner
+- 2026-10-11 · R20 · added · Licences · owner
+- 2026-10-11 · R33 · added · Image sizes · owner
+- 2026-10-11 · R34 · added · Flash and zoom · owner
+- 2026-10-11 · R38 · added · Failed shot · owner
+- 2026-10-13 · R21 · added · App identity · owner
+- 2026-10-13 · R22 · added · App backup · owner
+- 2026-10-13 · R32 · added · Camera lens · owner
+- 2026-10-13 · R45 · added · Page edits in Review · owner
+- 2026-10-13 · R47 · added · Document names · owner
+- 2026-10-13 · R56 · added · Folder layout · owner
+- 2026-10-13 · R67 · added · Home's recent files · owner
+- 2026-10-13 · R96 · added · Output metadata · owner
+- 2026-10-13 · R127 · added · No splash wait · owner
+- 2026-10-14 · R109 · added · Tool-quality choices · builder
+- 2026-10-14 · R138 · added · Page number placeholders · builder
+- 2026-10-14 · R139 · added · Font for page numbers and watermarks · builder
+- 2026-10-15 · R42 · added · Page sizes · owner
+- 2026-10-15 · R60 · added · Working copy · owner
+- 2026-10-16 · R30 · added · Capture modes · owner
+- 2026-10-16 · R73 · added · Palettes and themes · owner
+- 2026-10-16 · R141 · added · Done in the scan flow · owner
+- 2026-10-17 · R31 · added · Mode lock · owner
+- 2026-10-17 · R39 · added · Camera turned off · owner
+- 2026-10-17 · R41 · added · Detected outline kept · owner
+- 2026-10-17 · R61 · added · Sync conflicts · owner
+- 2026-10-17 · R93 · added · Empty tool screen · owner
+- 2026-10-17 · R97 · added · Links inside PDFs · owner
+- 2026-10-17 · R112 · added · Settings, About and credits · owner
+- 2026-10-17 · R133 · added · Screens of their own · owner
+- 2026-10-17 · R134 · added · History search · owner
+- 2026-10-17 · R140 · added · Saved signatures · owner
+- 2026-10-17 · R143 · added · Copy · owner
+- 2026-10-20 · R113 · added · Launcher icon dart · owner
+- 2026-10-20 · R114 · added · Icon colours · owner
+- 2026-10-20 · R115 · added · Wordmark · owner
+- 2026-10-20 · R125 · added · No LLM in OCR · owner
+- 2026-10-22 · R126 · added · No handwriting recognition · owner
+- 2026-10-23 · R27 · added · Document detection · owner
+- 2026-10-23 · R29 · added · Book split · owner
+- 2026-10-25 · R122 · added · Code conventions · owner
+- 2026-10-26 · R46 · added · Check crop · owner
+- 2026-10-26 · R50 · added · OCR language and reading · owner
+- 2026-10-26 · R51 · added · Make searchable on Save · owner
+- 2026-10-26 · R52 · added · Text copy · owner
+- 2026-10-26 · R53 · added · Handwriting notice · owner
+- 2026-10-26 · R54 · added · Text layer · builder
+- 2026-10-27 · R23 · added · Languages · owner
+- 2026-10-27 · R24 · added · English-only text · builder
+- 2026-10-27 · R49 · added · OCR settings · owner
+- 2026-10-27 · R55 · added · Make PDF searchable tool · owner
+- 2026-10-27 · R128 · added · OCR redo limits · owner
+- 2026-10-28 · R35 · added · Camera lifecycle · owner
+- 2026-10-28 · R116 · added · Toolchain · owner
+- 2026-10-29 · R117 · added · Builds and signing · owner
+- 2026-10-29 · R119 · added · Device tests · owner
+- 2026-10-29 · R123 · added · Release 2.0 · owner
+- 2026-10-29 · R124 · added · Release channel · owner
+- 2026-10-29 · R131 · added · Merge card height · owner
+- 2026-10-31 · R103 · added · Add a link · owner
+- 2026-10-31 · R105 · added · New scanner filters · owner
+- 2026-11-01 · R44 · added · Review · owner
+- 2026-11-01 · R77 · added · Mode controls · owner
+- 2026-11-01 · R80 · added · Long files in grids · owner
+- 2026-11-01 · R81 · added · Notes · owner
+- 2026-11-01 · R87 · added · File card · owner
+- 2026-11-01 · R100 · added · Split · owner
+- 2026-11-01 · R101 · added · Merge · owner
+- 2026-11-01 · R102 · added · Redact · owner
+- 2026-11-01 · R104 · added · Filters and the filter picker · owner
+- 2026-11-01 · R106 · added · Re-edit a scan · owner
+- 2026-11-01 · R142 · added · Colours over pages · owner
+- 2026-11-20 · R88 · added · Page-range field · owner
+- 2026-11-20 · R95 · added · Default author · owner
+- 2026-11-20 · R98 · added · Remove links · owner
+- 2026-11-20 · R99 · added · Crop pages · owner
+- 2026-11-20 · R129 · added · Remove links wording · owner
+- 2026-11-21 · R28 · added · Auto-capture timing · owner
+- 2026-11-21 · R68 · added · Target-size ladder · owner
+- 2026-11-21 · R69 · added · Applying the steps · owner
+- 2026-11-21 · R72 · added · Contrast · owner
+- 2026-11-21 · R76 · added · Moving pages · owner
+- 2026-11-21 · R79 · added · Page viewer and page grid · owner
+- 2026-11-21 · R86 · added · Password line · owner
+- 2026-11-21 · R94 · added · Passwords in tools · owner
+- 2026-11-21 · R107 · added · Grayscale · owner
+- 2026-11-21 · R118 · added · CI · owner
+- 2026-11-22 · R120 · added · How changes land · owner
+- 2026-11-24 · R70 · added · Text styles · owner
+- 2026-11-24 · R74 · added · Dialog titles at large text · owner
+- 2026-11-24 · R75 · added · Bottom bar · owner
+- 2026-11-24 · R82 · added · Confirm dialog · owner
+- 2026-11-24 · R83 · added · Commit labels · owner
+- 2026-11-24 · R84 · added · New-PDF line · owner
+- 2026-11-24 · R108 · added · Protect · owner
+- 2026-11-25 · R40 · added · Leaving the scanner · owner
+- 2026-11-25 · R48 · added · Save dialog · owner
+- 2026-11-25 · R71 · added · Large text · owner
+- 2026-11-25 · R78 · added · Small single choices · owner
+- 2026-11-25 · R85 · added · Done screens · owner
+- 2026-11-25 · R89 · added · Tool screen margins · owner
+- 2026-11-25 · R90 · added · Tool catalog · owner
+- 2026-11-25 · R91 · added · Tool search · owner
+- 2026-11-25 · R92 · added · Tool sheet height · owner
+- 2026-11-25 · R110 · added · PDF to images · owner
+- 2026-11-25 · R111 · added · Images to PDF · owner
+- 2026-11-25 · R130 · added · Home's scan card · owner
+- 2026-11-26 · R36 · added · Auto-capture · owner
+- 2026-11-26 · R37 · added · Scanner overlay · owner
+- 2026-11-26 · R57 · added · Saving with no folder · owner
+- 2026-11-26 · R58 · added · Saving with a folder · owner
+- 2026-11-26 · R59 · added · Choosing a folder · owner
+- 2026-11-26 · R62 · added · Folder out of reach · owner
+- 2026-11-26 · R63 · added · History · owner
+- 2026-11-26 · R64 · added · Deleting and clearing History · owner
+- 2026-11-26 · R65 · added · Folder setup · owner
+- 2026-11-27 · R66 · added · Files kept in the app as tool input · owner
+- 2026-12-10 · R15 · added · Jobs and how often · builder
+- 2026-12-10 · R43 · added · Default page size · builder
+- 2026-12-10 · R132 · added · Done headlines · builder
+- 2026-12-10 · spec · migrated · from the design ledger, the handoff and the decision notes · builder
+- 2026-12-10 · R15 · kind · Q → D · owner
+- 2026-12-10 · R135 · added · How often each tool is used · builder
+- 2026-12-10 · R109 · changed · approved by the owner · owner
+- 2026-12-10 · R117 · changed · local builds signed with the shared keystore; CI unsigned · owner
+- 2026-12-10 · R123 · changed · no tag, release workflow or README download section · owner
+- 2026-12-10 · R124 · kind · Q → D · owner
+- 2026-12-10 · R132 · kind · Q → D · owner
+- 2026-12-11 · R24 · retired · every listed text now in string resources with Italian · builder
+- 2026-12-11 · R90 · changed · reader's tool sheet shows the file as a chip (decision 35, 2026-10-13) · owner
+- 2026-12-11 · R97 · changed · covers every web link (decision 27d, 2026-10-13) · owner
+- 2026-12-11 · R120 · changed · merge method as the README's "How changes land" says · owner

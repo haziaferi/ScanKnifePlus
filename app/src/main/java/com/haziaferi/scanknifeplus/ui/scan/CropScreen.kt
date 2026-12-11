@@ -128,7 +128,7 @@ internal fun CropScreen(source: File, start: Quad?, onApply: (Quad) -> Unit, onC
                 }
             }
         }
-        // Cancel grows with Apply, so the two are one height (R14 rule 1).
+        // Cancel grows with Apply, so the two are one height (SPEC:R69).
         Row(
             Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 20.dp)
                 .height(IntrinsicSize.Min),

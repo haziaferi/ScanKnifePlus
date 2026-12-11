@@ -647,7 +647,7 @@ class LargeTextLayoutTest {
         assertNothingSideways()
     }
 
-    /** PDF to images on a small phone at twice the text size: its format and quality stack, and the page grid scrolls with them (rule 10). */
+    /** PDF to images on a small phone at twice the text size: its format and quality stack, and the page grid scrolls with them (SPEC:R71). */
     @Test
     @Config(qualifiers = "w320dp-h640dp")
     fun `PDF to images' last page is in reach on a small phone`() {
@@ -775,7 +775,7 @@ class LargeTextLayoutTest {
     }
 
     /**
-     * The tool [id]'s page grid at twice the text size (rule 10): swipes on the screen's one scroll bring the last page's tile whole into view,
+     * The tool [id]'s page grid at twice the text size (SPEC:R71): swipes on the screen's one scroll bring the last page's tile whole into view,
      * its touch area inside the window and the scroll's view, so clear of the pinned button, while the first-time hold hint shows under the
      * grid. On main the grid got no height here.
      */

@@ -187,7 +187,7 @@ fun RearrangeView(
                             onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName) + "-reordered", "pdf")) },
                             scroll = false
                         ) {
-                            // The file card scrolls with the pages, so no text size squeezes the grid or the move bar under it (rule 10).
+                            // The file card scrolls with the pages, so no text size squeezes the grid or the move bar under it (SPEC:R71).
                             Box(modifier = Modifier.weight(1f)) {
                                 UnifiedPdfPreview(
                                     uri = selectedUri!!,
@@ -223,7 +223,7 @@ fun RearrangeView(
                                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                                     shape = RoundedCornerShape(20.dp)
                                 ) {
-                                    // The arrows and Move to grow together (R14 rule 1).
+                                    // The arrows and Move to grow together (SPEC:R69).
                                     Row(
                                         modifier = Modifier.padding(12.dp).height(IntrinsicSize.Min),
                                         horizontalArrangement = Arrangement.SpaceAround,
