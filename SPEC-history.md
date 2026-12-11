@@ -146,3 +146,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R132 · changed · headlines per tool in en and it; "Save PDF" tools state their own result; singular for one page · owner
 - 2026-12-11 · R85 · changed · Page numbers' Done line gives the page count, like Crop and Remove links · owner
 - 2026-12-11 · R85 · changed · Bookmarks' Extract pages Done line gives the new file's page count · owner
+- 2026-12-11 · R144 · added · Rotate's Save PDF disabled until a page is turned · owner
+- 2026-12-11 · R145 · added · Bookmarks' Extract pages enabled only when a bookmark leads to a page · owner

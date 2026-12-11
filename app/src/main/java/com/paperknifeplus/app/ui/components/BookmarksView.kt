@@ -188,7 +188,8 @@ fun BookmarksView(
                             action = stringResource(R.string.action_save_pdf),
                             onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName) + "-nav", "pdf")) },
                             scroll = false,
-                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.isNotEmpty()) {
+                            // Only bookmarks that lead to a page give Extract pages something to write (SPEC:R145).
+                            secondary = ToolAction(stringResource(R.string.bookmarks_extract_pages), enabled = bookmarks.any { it.pageIndex != null }) {
                                 extractLauncher.launch(outputFileName(pdfBaseName(fileName) + "-extract", "pdf"))
                             }
                         ) {
