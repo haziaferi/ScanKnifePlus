@@ -142,4 +142,5 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R90 · changed · reader's tool sheet shows the file as a chip (decision 35, 2026-10-13) · owner
 - 2026-12-11 · R97 · changed · covers every web link (decision 27d, 2026-10-13) · owner
 - 2026-12-11 · R120 · changed · merge method as the README's "How changes land" says · owner
+- 2026-12-11 · R118 · changed · Robolectric's jar resolved by Gradle from Google's Maven Central mirror in the retried step; tests run offline · owner
 - 2026-12-11 · R132 · changed · headlines per tool in en and it; "Save PDF" tools state their own result; singular for one page · owner
