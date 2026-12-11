@@ -1200,7 +1200,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Merge | "Merge 3 files" | |
 | PDF to ZIP | "Convert and save ZIP" | |
 
-**Evidence:** #84, #93. Counts shown before a commit stay in the card above it. Split and Delete read `R.plurals.split_extract_pages` and `R.plurals.delete_delete_pages` by the page count (`SplitView.kt`, `DeleteView.kt`); checked 2026-12-11.
+**Evidence:** #84, #93. Split's and Delete's labels take their page count from `R.plurals.split_extract_pages` and `R.plurals.delete_delete_pages` (`SplitView.kt`, `DeleteView.kt`), checked 2026-12-11; other counts shown before a commit stay in the card above it.
 
 **Acceptance:** Each tool's commit reads its row's label in each language.
 
@@ -1220,11 +1220,13 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R84 · New-PDF line
 
-**Rule:** On the screens of the seven commits in R83 that save one PDF, the line above the button reads "Saves a new PDF. The original stays as it is." ("Salva un nuovo PDF. L'originale resta com'è.").
+**Rule:** On the commit screens of Compress, Crop, Grayscale, Remove links, Protect, Repair and Split's Pick pages (rows of R83), the line above the button reads "Saves a new PDF. The original stays as it is." ("Salva un nuovo PDF. L'originale resta com'è.").
+
+**Evidence:** These seven views pass `savesNewPdf = true` to `ToolConfigLayout`; Delete does not; checked 2026-12-11.
 
 **Acceptance:** `ToolLabelsTest` passes.
 
-**Since:** 2026-11-24 · owner · migrated
+**Since:** 2026-12-11 · owner · migrated
 
 ### D-R85 · Done screens
 

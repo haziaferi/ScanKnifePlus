@@ -146,3 +146,4 @@ Not a source of current rules: `SPEC.md` is. One line per change, newest at the 
 - 2026-12-11 · R132 · changed · headlines per tool in en and it; "Save PDF" tools state their own result; singular for one page · owner
 - 2026-12-11 · R85 · changed · Page numbers' Done line gives the page count, like Crop and Remove links · owner
 - 2026-12-11 · R83 · changed · Delete row added; singular for one page · owner
+- 2026-12-11 · R84 · changed · names its seven tools, since R83 now also lists Delete; same screens · builder

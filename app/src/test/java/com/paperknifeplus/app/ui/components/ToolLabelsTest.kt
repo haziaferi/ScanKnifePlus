@@ -40,7 +40,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The labels of SPEC:R83 and SPEC:R84 on the seven tools that save one new PDF, each with the line over its button that says so;
+ * The labels of SPEC:R83 and SPEC:R84 on the seven tools R84 names, each with the line over its button that says it saves a new PDF;
  * Delete's page count (SPEC:R83); Protect's password field (SPEC:R108); the bottom bar's tab weights (SPEC:R75).
  */
 @RunWith(RobolectricTestRunner::class)
