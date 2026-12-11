@@ -723,7 +723,6 @@
     <string name="page_numbers_numbering_complete">Numeri di pagina aggiunti</string>
     <string name="page_numbers_numbering_options">Opzioni di numerazione</string>
     <string name="page_numbers_page_number_settings">Impostazioni dei numeri di pagina</string>
-    <string name="page_numbers_page_numbers_added_successfully">Numeri di pagina aggiunti</string>
     <string name="page_numbers_position">Posizione</string>
     <string name="page_numbers_select_color">Scegli il colore</string>
     <string name="page_numbers_select_position">Scegli la posizione</string>
@@ -734,7 +733,11 @@
     <string name="pdf2img_convert_pages_to">Converti %1$s pagine in %2$s</string>
     <string name="pdf2img_format">Formato</string>
     <string name="pdf2img_images">%1$s immagini</string>
-    <string name="pdf2img_images_exported">Pagine convertite</string>
+    <plurals name="pdf2img_images_exported">
+        <item quantity="one">Pagina convertita</item>
+        <item quantity="many">Pagine convertite</item>
+        <item quantity="other">Pagine convertite</item>
+    </plurals>
     <string name="pdf2img_native_export_engine">Motore di esportazione nativo</string>
     <string name="pdf2img_pages_saved_to_zip">%1$s pagine salvate nello ZIP</string>
     <string name="pdf2img_quality">Qualità</string>
@@ -804,7 +807,11 @@
     <string name="rotate_pages_modified">%1$s / %2$s pagine modificate</string>
     <string name="rotate_rotate_all_90">Ruota tutte di 90°</string>
     <string name="rotate_rotate_any_pdf_document">Ruota qualsiasi documento PDF</string>
-    <string name="rotate_rotate_complete">Pagine ruotate</string>
+    <plurals name="rotate_rotate_complete">
+        <item quantity="one">Pagina ruotata</item>
+        <item quantity="many">Pagine ruotate</item>
+        <item quantity="other">Pagine ruotate</item>
+    </plurals>
     <string name="sign_add_sign">Aggiungi la firma</string>
     <string name="sign_add_signature">Aggiungi una firma</string>
     <string name="sign_adopt">Usa</string>

@@ -696,7 +696,6 @@
     <string name="page_numbers_numbering_complete">Page numbers added</string>
     <string name="page_numbers_numbering_options">Numbering options</string>
     <string name="page_numbers_page_number_settings">Page number settings</string>
-    <string name="page_numbers_page_numbers_added_successfully">Page numbers added successfully</string>
     <string name="page_numbers_position">Position</string>
     <string name="page_numbers_select_color">Select color</string>
     <string name="page_numbers_select_position">Select position</string>
@@ -707,7 +706,10 @@
     <string name="pdf2img_convert_pages_to">Convert %1$s pages to %2$s</string>
     <string name="pdf2img_format">Format</string>
     <string name="pdf2img_images">%1$s images</string>
-    <string name="pdf2img_images_exported">Pages converted</string>
+    <plurals name="pdf2img_images_exported">
+        <item quantity="one">Page converted</item>
+        <item quantity="other">Pages converted</item>
+    </plurals>
     <string name="pdf2img_native_export_engine">Native export engine</string>
     <string name="pdf2img_pages_saved_to_zip">%1$s pages saved to ZIP</string>
     <string name="pdf2img_quality">Quality</string>
@@ -777,7 +779,10 @@
     <string name="rotate_pages_modified">%1$s / %2$s pages modified</string>
     <string name="rotate_rotate_all_90">Rotate all 90°</string>
     <string name="rotate_rotate_any_pdf_document">Rotate any PDF document</string>
-    <string name="rotate_rotate_complete">Pages rotated</string>
+    <plurals name="rotate_rotate_complete">
+        <item quantity="one">Page rotated</item>
+        <item quantity="other">Pages rotated</item>
+    </plurals>
     <string name="sign_add_sign">Add sign</string>
     <string name="sign_add_signature">Add signature</string>
     <string name="sign_adopt">Adopt</string>

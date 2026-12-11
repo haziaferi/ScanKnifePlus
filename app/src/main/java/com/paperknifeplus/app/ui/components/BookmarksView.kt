@@ -55,6 +55,8 @@ fun BookmarksView(
 
     var bookmarks by remember { mutableStateOf<List<Bookmark>>(emptyList()) }
     var showAddDialog by remember { mutableStateOf(false) }
+    // Extract pages and Save PDF share the Done screen; its headline names the commit that ran (SPEC:R132).
+    var extracted by remember { mutableStateOf(false) }
 
     fun reset() {
         selectedUri = null
@@ -143,6 +145,7 @@ fun BookmarksView(
 
     val extractLauncher = rememberSaveTarget("application/pdf") { uri ->
         val marked = bookmarks
+        extracted = true
         if (uri != null) save(uri, { toolText(context, R.string.bookmarks_pages_extracted, it) }) { source, password ->
             extractBookmarkedPages(context, source, password, uri, marked)
         }
@@ -150,6 +153,7 @@ fun BookmarksView(
 
     val saveLauncher = rememberSaveTarget("application/pdf") { uri ->
         val edited = bookmarks
+        extracted = false
         if (uri != null) save(uri, { toolText(context, R.string.bookmarks_bookmarks, edited.size) }) { source, password ->
             rewritePdf(context, source, password, uri) { applyOutline(it, edited) }
         }
@@ -249,7 +253,8 @@ fun BookmarksView(
                     }
                     ToolState.SUCCESS -> {
                         SuccessView(
-                            message = stringResource(R.string.bookmarks_task_complete),
+                            message = if (extracted) pluralStringResource(R.plurals.split_split_complete, outputPageCount)
+                                else stringResource(R.string.bookmarks_task_complete),
                             subMessage = stringResource(R.string.bookmarks_document_updated_successfully),
                             result = outputUri?.let { ToolResult(it, fileName) },
                             onDone = onBack,

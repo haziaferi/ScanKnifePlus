@@ -1237,14 +1237,15 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Split | Open opens the first part, with "Share all" beside; every part in the list opens |
 | Redact | before and after, then the skipped notice, in the card; the report card under it |
 | Remove links | report rows of what was removed |
+| Crop, Remove links, Page numbers | the line under the headline gives the page count ("12 pages") |
 
-**Evidence:** `SuccessView.kt` (#85 added the size and folder line). Not checked: the Split row is not built; `SplitView.kt:307` shows the plain result card, with no "Share all".
+**Evidence:** `SuccessView.kt` (#85 added the size and folder line). `CropView.kt`, `LinksView.kt` and `PageNumbersView.kt` pass `R.plurals.scan_pages` as the line under the headline; checked 2026-12-11. Not checked: the Split row is not built; `SplitView.kt:307` shows the plain result card, with no "Share all".
 
 **Acceptance:** `ResultPlaceTest` and `ToolScaffoldTest` pass, and on every Done screen Open and Share sit on the result card.
 
-**Not:** A "Saved to folder" line.
+**Not:** A "Saved to folder" line. "Page numbers added successfully" under "Page numbers added": it repeats the headline.
 
-**Since:** 2026-11-25 · owner · migrated
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### D-R132 · Done headlines
 
@@ -1266,22 +1267,23 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Delete | "Delete 3 pages" | "Page deleted" / "Pages deleted" | "Pagina eliminata" / "Pagine eliminate" |
 | Merge | "Merge 3 files" | "Files merged" | "File uniti" |
 | PDF to ZIP | "Convert and save ZIP" | "PDF converted to ZIP" | "PDF convertito in ZIP" |
-| PDF to image | "Convert 3 pages to PNG" | "Pages converted" | "Pagine convertite" |
+| PDF to image | "Convert 3 pages to PNG" | "Page converted" / "Pages converted" | "Pagina convertita" / "Pagine convertite" |
 | Extract images | "Extract images (ZIP)" | "Images extracted" | "Immagini estratte" |
 | Image to PDF | "Create PDF from 3 images" | "PDF created" | "PDF creato" |
 | Make searchable | "Make searchable" | "PDF made searchable" | "PDF reso ricercabile" |
 | Bookmarks | "Save PDF" | "Bookmarks saved" | "Segnalibri salvati" |
+| Bookmarks | "Extract pages" | "Page extracted" / "Pages extracted" | "Pagina estratta" / "Pagine estratte" |
 | Metadata | "Save PDF" | "Properties updated" | "Proprietà aggiornate" |
 | Page numbers | "Save PDF" | "Page numbers added" | "Numeri di pagina aggiunti" |
 | Rearrange | "Save PDF" | "Pages rearranged" | "Pagine riordinate" |
-| Rotate | "Save PDF" | "Pages rotated" | "Pagine ruotate" |
+| Rotate | "Save PDF" | "Page rotated" / "Pages rotated" | "Pagina ruotata" / "Pagine ruotate" |
 | Sign | "Save PDF" | "PDF signed" | "PDF firmato" |
 | Unlock | "Save PDF" | "PDF unlocked" | "PDF sbloccato" |
 | Watermark | "Save PDF" | "Watermark added" | "Filigrana aggiunta" |
 
-**Evidence:** `values/strings.xml` and `values-it/strings.xml` hold each row; Split and Delete read `R.plurals.split_split_complete` and `R.plurals.delete_delete_complete` by the page count (`SplitView.kt`, `DeleteView.kt`); checked 2026-12-11.
+**Evidence:** `values/strings.xml` and `values-it/strings.xml` hold each row; Split, Delete, PDF to image and Rotate read a plural by the pages involved (`SplitView.kt`, `DeleteView.kt`, `PdfToImageView.kt`, `RotateView.kt`), and Bookmarks picks its headline by the commit that ran (`BookmarksView.kt`); checked 2026-12-11.
 
-**Acceptance:** Each tool's Done headline reads its row in each language; `PasswordLineTest`, `SplitViewTest`, `CropViewTest` and `LinksViewTest` wait for the new headlines.
+**Acceptance:** Each tool's Done headline reads its row in each language; `PasswordLineTest`, `SplitViewTest`, `CropViewTest`, `LinksViewTest` and `BookmarksDoneTest` wait for the new headlines.
 
 **Not:** "<action> complete" for every headline (the judged fixes of 2026-11-01). "PDF saved" on every tool whose commit reads "Save PDF": eight screens would say the same thing.
 
@@ -1986,7 +1988,7 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 - R83 · Commit labels: Each tool's commit reads its row's label in each language.
 - R84 · New-PDF line: `ToolLabelsTest` passes.
 - R85 · Done screens: `ResultPlaceTest` and `ToolScaffoldTest` pass, and on every Done screen Open and Share sit on the result card.
-- R132 · Done headlines: Each tool's Done headline reads its row in each language; `PasswordLineTest`, `SplitViewTest`, `CropViewTest` and `LinksViewTest` wait for the new headlines.
+- R132 · Done headlines: Each tool's Done headline reads its row in each language; `PasswordLineTest`, `SplitViewTest`, `CropViewTest`, `LinksViewTest` and `BookmarksDoneTest` wait for the new headlines.
 - R86 · Password line: `PasswordLineTest` and `KeepProtectionTest` pass.
 - R87 · File card: Every tool screen with a chosen file shows its name, Change and, for a protected file, the password line.
 - R88 · Page-range field: TalkBack reads the label and the typed range.
