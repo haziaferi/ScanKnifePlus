@@ -242,7 +242,7 @@ fun PageNumbersView(
                     ToolState.SUCCESS -> {
                         SuccessView(
                             message = stringResource(R.string.page_numbers_numbering_complete),
-                            subMessage = stringResource(R.string.page_numbers_page_numbers_added_successfully),
+                            subMessage = pluralStringResource(R.plurals.scan_pages, pageCount, pageCount),
                             result = outputUri?.let { ToolResult(it, fileName) },
                             onDone = onBack,
                             onProcessMore = {

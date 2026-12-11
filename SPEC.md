@@ -1236,14 +1236,15 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Split | Open opens the first part, with "Share all" beside; every part in the list opens |
 | Redact | before and after, then the skipped notice, in the card; the report card under it |
 | Remove links | report rows of what was removed |
+| Crop, Remove links, Page numbers | the line under the headline gives the page count ("12 pages") |
 
-**Evidence:** `SuccessView.kt` (#85 added the size and folder line). Not checked: the Split row is not built; `SplitView.kt:307` shows the plain result card, with no "Share all".
+**Evidence:** `SuccessView.kt` (#85 added the size and folder line). `CropView.kt`, `LinksView.kt` and `PageNumbersView.kt` pass `R.plurals.scan_pages` as the line under the headline; checked 2026-12-11. Not checked: the Split row is not built; `SplitView.kt:307` shows the plain result card, with no "Share all".
 
 **Acceptance:** `ResultPlaceTest` and `ToolScaffoldTest` pass, and on every Done screen Open and Share sit on the result card.
 
-**Not:** A "Saved to folder" line.
+**Not:** A "Saved to folder" line. "Page numbers added successfully" under "Page numbers added": it repeats the headline.
 
-**Since:** 2026-11-25 · owner · migrated
+**Since:** 2026-12-11 · owner · agreed rewording
 
 ### D-R132 · Done headlines
 
