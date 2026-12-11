@@ -143,7 +143,7 @@ fun RearrangeView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, fileName, toolText(context, R.string.rearrange_reordered_pages), Icons.Filled.GridView, order.size)
+                    outputs.saved(uri, fileName, order.size)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

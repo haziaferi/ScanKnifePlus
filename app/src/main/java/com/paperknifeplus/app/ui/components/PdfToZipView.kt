@@ -109,7 +109,7 @@ fun PdfToZipView(
                     processingTime = timeStr
                     fileName = outputName
                     outputUri = uri
-                    outputs.saved(uri, fileName, toolText(context, R.string.pdf2zip_pages_archived, pageCount), Icons.Outlined.FolderZip)
+                    outputs.saved(uri, fileName)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

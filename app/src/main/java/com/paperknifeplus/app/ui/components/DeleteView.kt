@@ -138,7 +138,7 @@ fun DeleteView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = getUriDetails(context, uri).name
-                    outputs.saved(uri, fileName, toolText(context, R.string.delete_pages_removed, toDelete.size), Icons.Filled.Delete, finalCount)
+                    outputs.saved(uri, fileName, finalCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

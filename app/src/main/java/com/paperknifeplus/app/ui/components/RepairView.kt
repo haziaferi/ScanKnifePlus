@@ -89,7 +89,7 @@ fun RepairView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, fileName, toolText(context, R.string.repair_restored), Icons.Outlined.Build, pageCount)
+                    outputs.saved(uri, fileName, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

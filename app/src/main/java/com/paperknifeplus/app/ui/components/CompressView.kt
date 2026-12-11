@@ -130,7 +130,7 @@ fun CompressView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, fileName, toolText(context, R.string.compress_optimized), Icons.Filled.FlashOn, finalCount)
+                    outputs.saved(uri, fileName, finalCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

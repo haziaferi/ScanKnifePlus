@@ -509,7 +509,6 @@
     <string name="bookmarks_manage_pdf_bookmarks">Manage PDF bookmarks</string>
     <string name="bookmarks_no_bookmarks_found">No bookmarks found</string>
     <string name="bookmarks_page_range">Page (1-%1$s)</string>
-    <string name="bookmarks_pages_extracted">%1$s pages extracted</string>
     <string name="bookmarks_reading_outlines">Reading outlines…</string>
     <string name="bookmarks_task_complete">Bookmarks saved</string>
     <string name="bookmarks_updating_document">Updating document…</string>
@@ -530,7 +529,6 @@
     <string name="compress_optimization_level">Optimization level</string>
     <string name="compress_optimize_any_pdf_document">Optimize any PDF document</string>
     <string name="compress_optimize_pdf_size">Optimize PDF size</string>
-    <string name="compress_optimized">Optimized</string>
     <string name="compress_optimizing_document_size">Optimizing document size…</string>
     <string name="crop_title">Crop the pages of a PDF</string>
     <string name="crop_task">Set the frame to keep, on every page or a range</string>
@@ -546,10 +544,6 @@
     <string name="crop_type_pages">Type the pages to crop</string>
     <string name="crop_cropping">Cropping pages…</string>
     <string name="crop_done">PDF cropped</string>
-    <plurals name="crop_pages_cropped">
-        <item quantity="one">%d page cropped</item>
-        <item quantity="other">%d pages cropped</item>
-    </plurals>
     <plurals name="delete_delete_complete">
         <item quantity="one">Page deleted</item>
         <item quantity="other">Pages deleted</item>
@@ -558,12 +552,10 @@
     <string name="delete_delete_pages_instantly">Delete pages instantly</string>
     <string name="delete_example_2_4_6_9">Example: 2, 4-6, 9</string>
     <string name="delete_marked_for_deletion">%1$s / %2$s marked for deletion</string>
-    <string name="delete_pages_removed">%1$s pages removed</string>
     <string name="delete_remove_pages_from_pdf">Remove pages from PDF</string>
     <string name="delete_removing_selected_pages">Removing selected pages…</string>
     <string name="delete_selected_pages_were_removed">Selected pages were removed</string>
     <string name="delete_tip_pages_selected_in_grid">Tip: Pages selected in grid will be removed.</string>
-    <string name="extract_images_assets">%1$s assets</string>
     <plurals name="extract_found">
         <item quantity="one">Found %d asset in document</item>
         <item quantity="other">Found %d assets in document</item>
@@ -602,7 +594,6 @@
     <string name="grayscale_colors_removed_pages_could_only">Colors removed; %1$d pages could only be converted as images</string>
     <string name="grayscale_convert_to_grayscale">Convert to grayscale</string>
     <string name="grayscale_convert_pdf_to_b_w">Convert PDF to B&amp;W</string>
-    <string name="grayscale_converted_to_b_w">Converted to B&amp;W</string>
     <string name="grayscale_grayscale_any_pdf_document">Grayscale any PDF document</string>
     <string name="grayscale_grayscale_complete">PDF converted to grayscale</string>
     <string name="grayscale_instant_black_and_white_preview">Instant black and white preview</string>
@@ -610,7 +601,6 @@
     <string name="grayscale_reading_document_layers">Reading document layers…</string>
     <string name="img2pdf_a4_paper">A4 paper</string>
     <string name="img2pdf_create_pdf_from_images">Create PDF from %1$s images</string>
-    <string name="img2pdf_images">%1$s images</string>
     <string name="img2pdf_images_merged_into_document">Images merged into document</string>
     <string name="img2pdf_images_selected">%1$s images selected</string>
     <string name="img2pdf_jpg_png_or_webp">JPG, PNG or WebP</string>
@@ -649,11 +639,9 @@
     <string name="links_nothing_to_remove">Nothing to remove</string>
     <string name="links_type_pages">Type the pages to remove links from</string>
     <string name="links_removing">Removing links…</string>
-    <string name="links_removed">Links removed</string>
     <string name="links_done">Links removed</string>
     <string name="links_report_links">Links</string>
     <string name="links_report_scripts">Scripts that run on their own</string>
-    <string name="merge_files_joined">%1$s files joined</string>
     <string name="merge_join_multiple_documents">Join multiple documents</string>
     <string name="merge_locked">Locked</string>
     <string name="merge_merge_complete">Files merged</string>
@@ -672,7 +660,6 @@
     <string name="metadata_document_metadata_saved">Document metadata saved</string>
     <string name="metadata_edit_document_properties">Edit document properties</string>
     <string name="metadata_edit_pdf_properties">Edit PDF properties</string>
-    <string name="metadata_edited_properties">Edited properties</string>
     <string name="metadata_keywords">Keywords</string>
     <string name="metadata_producer">Producer</string>
     <string name="metadata_properties_updated">Properties updated</string>
@@ -689,7 +676,6 @@
     <string name="page_numbers_font_size_pt">Font size: %1$s pt</string>
     <string name="page_numbers_format_n">Format ({n})</string>
     <string name="page_numbers_live_preview">Live preview</string>
-    <string name="page_numbers_numbering_applied">Numbering applied</string>
     <string name="page_numbers_numbering_complete">Page numbers added</string>
     <string name="page_numbers_numbering_options">Numbering options</string>
     <string name="page_numbers_page_number_settings">Page number settings</string>
@@ -702,7 +688,6 @@
     <string name="pdf2img_convert_document_to_images">Convert document to images</string>
     <string name="pdf2img_convert_pages_to">Convert %1$s pages to %2$s</string>
     <string name="pdf2img_format">Format</string>
-    <string name="pdf2img_images">%1$s images</string>
     <plurals name="pdf2img_images_exported">
         <item quantity="one">Page converted</item>
         <item quantity="other">Pages converted</item>
@@ -731,12 +716,10 @@
     <string name="pdf2zip_convert_and_save_zip">Convert and save ZIP</string>
     <string name="pdf2zip_create_pages_archive">Create pages archive</string>
     <string name="pdf2zip_individual_pages_saved_to_zip">%1$s individual pages saved to ZIP</string>
-    <string name="pdf2zip_pages_archived">%1$s pages archived</string>
     <string name="pdf2zip_pages_to_archive">Pages to archive</string>
     <string name="protect_applying_encryption_policy">Applying encryption policy…</string>
     <string name="protect_document_encrypted_with_password">Document encrypted with password</string>
     <string name="protect_encrypt_your_document">Encrypt your document</string>
-    <string name="protect_encrypted">Encrypted</string>
     <string name="protect_new_password">New password</string>
     <string name="protect_protect_any_pdf_document">Protect any PDF document</string>
     <string name="protect_protect_complete">PDF protected</string>
@@ -758,7 +741,6 @@
     <string name="rearrange_preparing_rearrange_grid">Preparing rearrange grid…</string>
     <string name="rearrange_rearrange_complete">Pages rearranged</string>
     <string name="rearrange_reorder_pages_reliably">Reorder pages reliably</string>
-    <string name="rearrange_reordered_pages">Reordered pages</string>
     <string name="rearrange_target_page_range">Target page (1-%1$s)</string>
     <string name="repair_analyzing_structure">Analyzing structure…</string>
     <string name="repair_ready_to_repair">Ready to repair</string>
@@ -767,11 +749,9 @@
     <string name="repair_repair_pdf">Repair PDF</string>
     <string name="repair_repair_broken_pdf_structure">Repair broken PDF structure</string>
     <string name="repair_repair_complete">PDF repaired</string>
-    <string name="repair_restored">Restored</string>
     <string name="repair_structure_rebuilt_successfully">Structure rebuilt successfully</string>
     <string name="rotate_applying_rotations_to_document">Applying rotations to document…</string>
     <string name="rotate_fix_document_orientation">Fix document orientation</string>
-    <string name="rotate_fixed_orientation">Fixed orientation</string>
     <string name="rotate_orientation_updated_successfully">Orientation updated successfully</string>
     <string name="rotate_pages_modified">%1$s / %2$s pages modified</string>
     <string name="rotate_rotate_all_90">Rotate all 90°</string>
@@ -783,7 +763,6 @@
     <string name="sign_add_sign">Add sign</string>
     <string name="sign_add_signature">Add signature</string>
     <string name="sign_adopt">Adopt</string>
-    <string name="sign_document_signed_locally">Document signed locally</string>
     <string name="sign_draw">Draw</string>
     <string name="sign_draw_signature">Draw signature</string>
     <string name="sign_export_signature">Export signature</string>
@@ -804,7 +783,6 @@
     </plurals>
     <string name="split_extract_pages_from_pdf">Extract pages from PDF</string>
     <string name="split_extracting_specified_pages">Extracting specified pages…</string>
-    <string name="split_pages_extracted">%1$s pages extracted</string>
     <plurals name="split_pages_selected">
         <item quantity="one">%1$d / %2$d page selected</item>
         <item quantity="other">%1$d / %2$d pages selected</item>
@@ -816,7 +794,6 @@
     </plurals>
     <string name="split_split_pdf_into_parts">Split PDF into parts</string>
     <string name="split_tip_use_commas_for_lists">Tip: Use commas for lists and dashes for spans.</string>
-    <string name="unlock_decrypted">Decrypted</string>
     <string name="unlock_decrypting_document">Decrypting document…</string>
     <string name="unlock_document_unlocked">Document unlocked</string>
     <string name="unlock_file_is_not_encrypted">File is not encrypted</string>
@@ -827,7 +804,6 @@
     <string name="unlock_remove_pdf_restrictions">Remove PDF restrictions</string>
     <string name="watermark_add_watermark">Add watermark</string>
     <string name="watermark_applying_watermarks">Applying watermarks…</string>
-    <string name="watermark_branding_applied_locally">Branding applied locally</string>
     <string name="watermark_custom_overlay">Custom overlay</string>
     <string name="watermark_enter_watermark_text">Enter watermark text</string>
     <string name="watermark_opacity">Opacity</string>

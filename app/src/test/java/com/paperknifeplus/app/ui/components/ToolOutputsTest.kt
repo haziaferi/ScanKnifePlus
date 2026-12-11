@@ -64,7 +64,7 @@ class ToolOutputsTest {
     @Test
     fun `a saved output is listed in the index under the tool's id, not in the session, and nothing is said`() {
         val uri = TestPdfs.write(context.cacheDir, TestPdfs.plain(1), "merged.pdf")
-        rule.runOnUiThread { outputs().saved(uri, "merged.pdf", "2 files joined", Icons.Filled.Description, 4) }
+        rule.runOnUiThread { outputs().saved(uri, "merged.pdf", 4) }
 
         val entry = files.entries().single()
         assertEquals("merge", entry.tool)

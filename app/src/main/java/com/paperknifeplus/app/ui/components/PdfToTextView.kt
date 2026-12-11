@@ -94,7 +94,7 @@ fun PdfToTextView(
                     withContext(Dispatchers.Main) {
                         Toast.makeText(context, toolText(context, R.string.pdf2text_saved_as_txt), Toast.LENGTH_SHORT).show()
                         // A file now, beside the session's row of the text read: listed with the other saved files.
-                        outputs.saved(saveUri, name, toolText(context, R.string.pdf2text_saved_as_txt), Icons.Outlined.Description)
+                        outputs.saved(saveUri, name)
                     }
                 } catch (e: CancellationException) {
                     deleteCreatedDocument(context, saveUri)

@@ -90,7 +90,7 @@ fun ImageToPdfView(
                         outputUri = saveUri
                         outputName = name
                         outputPages = pages
-                        outputs.saved(saveUri, name,toolText(context, R.string.img2pdf_images, pages), Icons.Filled.Description, pages)
+                        outputs.saved(saveUri, name, pages)
                         currentState = ToolState.SUCCESS
                     }
                 } catch (e: CancellationException) {

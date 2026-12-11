@@ -187,7 +187,7 @@ fun WatermarkView(
                     processingTime = timeStr
                     outputUri = uri
                     fileName = outputName
-                    outputs.saved(uri, outputName, toolText(context, R.string.watermark_branding_applied_locally), Icons.Filled.TextFields, pageCount)
+                    outputs.saved(uri, outputName, pageCount)
                     currentState = ToolState.SUCCESS
                 }
             } catch (e: CancellationException) {

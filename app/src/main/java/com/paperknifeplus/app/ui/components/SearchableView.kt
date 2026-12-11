@@ -185,7 +185,7 @@ internal fun SearchableView(
                     outputUri = saveUri
                     outputName = name
                     result = done
-                    outputs.saved(saveUri, name, readSummary(context, done), Icons.Outlined.FindInPage, done.pages)
+                    outputs.saved(saveUri, name, done.pages)
                     handwrittenNotice(context.resources, done.handwritten)?.let {
                         Toast.makeText(context.applicationContext, it, Toast.LENGTH_LONG).show()
                     }
