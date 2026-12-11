@@ -9,7 +9,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Counts read in the singular for one and in the plural otherwise, in English and Italian (SPEC:R83's PDF to image and Image to PDF rows). */
+/**
+ * The ten count strings that put a number before a noun read in the singular for one and in the plural otherwise, in English and
+ * Italian; two of them are SPEC:R83's PDF to image and Image to PDF commit labels.
+ */
 @RunWith(RobolectricTestRunner::class)
 class PluralCountsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
