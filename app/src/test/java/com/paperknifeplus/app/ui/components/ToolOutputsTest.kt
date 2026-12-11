@@ -93,7 +93,7 @@ class ToolOutputsTest {
         }
         rule.waitUntil(30_000) { rule.onAllNodes(hasText("Repair PDF")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Repair PDF").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodes(hasText("Repair complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(30_000) { rule.onAllNodes(hasText("PDF repaired")).fetchSemanticsNodes().isNotEmpty() }
         rule.waitForIdle()
 
         assertEquals("repair", files.entries().single().tool)

@@ -92,7 +92,7 @@ class SplitViewTest {
     private fun extractAll(pages: Int) {
         rule.onNodeWithText("Select all").performClick()
         rule.onNodeWithText(if (pages == 1) "Extract 1 page" else "Extract $pages pages").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodes(hasText("Split complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(30_000) { rule.onAllNodes(hasText(if (pages == 1) "Page extracted" else "Pages extracted")).fetchSemanticsNodes().isNotEmpty() }
     }
 
     // Tall enough that the first page's tile shows over the pinned bar, which now has its save line, and so is drawn.

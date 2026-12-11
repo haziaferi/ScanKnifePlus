@@ -305,7 +305,7 @@ fun SplitView(
                     }
                     ToolState.SUCCESS -> {
                         SuccessView(
-                            message = stringResource(R.string.split_split_complete),
+                            message = pluralStringResource(R.plurals.split_split_complete, selectedPages.size),
                             subMessage = stringResource(R.string.split_selected_pages_saved_successfully),
                             result = outputUri?.let { ToolResult(it, fileName, password = unlockPassword.ifEmpty { null }) },
                             onDone = onBack,

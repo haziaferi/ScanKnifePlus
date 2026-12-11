@@ -95,7 +95,7 @@ class ResultPlaceTest {
     private fun showResult(uri: Uri) {
         rule.setContent {
             SuccessView(
-                message = "Compression complete", subMessage = "Optimized", result = ToolResult(uri, "report.pdf"),
+                message = "PDF compressed", subMessage = "Optimized", result = ToolResult(uri, "report.pdf"),
                 onDone = {}, onProcessMore = {}, onOpen = {}
             )
         }

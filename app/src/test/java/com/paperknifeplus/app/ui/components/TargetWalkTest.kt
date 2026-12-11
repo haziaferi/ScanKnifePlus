@@ -211,7 +211,7 @@ abstract class TargetWalk(private val fontScale: Float) {
     fun `the result screen`() {
         show {
             SuccessView(
-                message = "Link removal complete", subMessage = "12 pages",
+                message = "Links removed", subMessage = "12 pages",
                 result = ToolResult(Uri.parse("content://test/a-no-links.pdf"), "Insurance letters-no-links.pdf"),
                 onDone = {}, onProcessMore = {}, onOpen = {}, keepsPassword = true, report = listOf("Links" to 14)
             )

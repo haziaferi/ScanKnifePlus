@@ -265,7 +265,7 @@ class PageNumbersViewTest {
         }
         rule.waitUntil(30_000) { rule.onAllNodes(hasText("Save PDF")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("Save PDF").performClick()
-        rule.waitUntil(30_000) { rule.onAllNodes(hasText("Numbering complete")).fetchSemanticsNodes().isNotEmpty() }
+        rule.waitUntil(30_000) { rule.onAllNodes(hasText("Page numbers added")).fetchSemanticsNodes().isNotEmpty() }
 
         assertEquals("page-numbers", SavedFiles.of(context).entries().first().tool)
         PDDocument.load(output).use { doc ->

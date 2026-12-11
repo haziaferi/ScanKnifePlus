@@ -82,7 +82,7 @@ class RotateViewTest {
         rule.onNodeWithText("0 / 2 pages modified").assertExists()
 
         rule.onNodeWithText("Save PDF").performClick()
-        rule.waitUntil(30_000) { shown("Rotate complete") }
+        rule.waitUntil(30_000) { shown("Pages rotated") }
         PDDocument.load(output, TestPdfs.USER_PASSWORD).use { doc -> assertEquals(listOf(0, 0), doc.pages.map { it.rotation }) }
     }
 }
