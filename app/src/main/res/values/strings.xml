@@ -554,7 +554,10 @@
         <item quantity="one">Page deleted</item>
         <item quantity="other">Pages deleted</item>
     </plurals>
-    <string name="delete_delete_pages">Delete %1$s pages</string>
+    <plurals name="delete_delete_pages">
+        <item quantity="one">Delete %d page</item>
+        <item quantity="other">Delete %d pages</item>
+    </plurals>
     <string name="delete_delete_pages_instantly">Delete pages instantly</string>
     <string name="delete_example_2_4_6_9">Example: 2, 4-6, 9</string>
     <string name="delete_marked_for_deletion">%1$s / %2$s marked for deletion</string>

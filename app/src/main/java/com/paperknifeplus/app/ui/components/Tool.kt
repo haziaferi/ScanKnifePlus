@@ -506,8 +506,8 @@ fun ToolCard(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 /**
  * A tool screen with its rank-1 [action] (T1, [actionEnabled]) pinned full width at the bottom (SPEC:R87), so no text size scrolls it away; the
  * [content] above it scrolls, or with [scroll] false fills the space and scrolls itself (a lazy grid of pages). A tool with a second way
- * to save ([secondary], T2) shows it beside the action, the two one height. A tool that saves one new PDF says so in a line over the action
- * ([savesNewPdf], SPEC:R84). An action that saves through [save] gets "Save elsewhere…" (T3) under it, which runs it with the system picker. When
+ * to save ([secondary], T2) shows it beside the action, the two one height. The tools SPEC:R84 names say they save a new PDF in a line over
+ * the action ([savesNewPdf]). An action that saves through [save] gets "Save elsewhere…" (T3) under it, which runs it with the system picker. When
  * pinning that would leave the content less than half the window (large text on a short phone), or over a page grid at large text, it goes to the
  * end of the scrolling content instead, or under a page grid's file card ([LocalSaveElsewhere]), so every page stays in reach (SPEC:R71).
  */
