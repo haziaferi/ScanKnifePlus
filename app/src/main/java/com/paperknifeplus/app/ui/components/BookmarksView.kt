@@ -146,7 +146,7 @@ fun BookmarksView(
     val extractLauncher = rememberSaveTarget("application/pdf") { uri ->
         val marked = bookmarks
         extracted = true
-        if (uri != null) save(uri, { toolText(context, R.string.bookmarks_pages_extracted, it) }) { source, password ->
+        if (uri != null) save(uri, { context.resources.getQuantityString(R.plurals.bookmarks_pages_extracted, it, it) }) { source, password ->
             extractBookmarkedPages(context, source, password, uri, marked)
         }
     }
@@ -255,7 +255,9 @@ fun BookmarksView(
                         SuccessView(
                             message = if (extracted) pluralStringResource(R.plurals.split_split_complete, outputPageCount)
                                 else stringResource(R.string.bookmarks_task_complete),
-                            subMessage = stringResource(R.string.bookmarks_document_updated_successfully),
+                            // Extract pages makes a new file, so the line gives its page count (SPEC:R85).
+                            subMessage = if (extracted) pluralStringResource(R.plurals.scan_pages, outputPageCount, outputPageCount)
+                                else stringResource(R.string.bookmarks_document_updated_successfully),
                             result = outputUri?.let { ToolResult(it, fileName) },
                             onDone = onBack,
                             onProcessMore = ::reset,

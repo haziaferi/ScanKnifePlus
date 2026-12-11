@@ -524,7 +524,11 @@
     <string name="bookmarks_manage_pdf_bookmarks">Gestisci i segnalibri del PDF</string>
     <string name="bookmarks_no_bookmarks_found">Nessun segnalibro trovato</string>
     <string name="bookmarks_page_range">Pagina (1-%1$s)</string>
-    <string name="bookmarks_pages_extracted">%1$s pagine estratte</string>
+    <plurals name="bookmarks_pages_extracted">
+        <item quantity="one">%d pagina estratta</item>
+        <item quantity="many">%d pagine estratte</item>
+        <item quantity="other">%d pagine estratte</item>
+    </plurals>
     <string name="bookmarks_reading_outlines">Lettura dei segnalibri…</string>
     <string name="bookmarks_task_complete">Segnalibri salvati</string>
     <string name="bookmarks_updating_document">Aggiornamento del documento…</string>
