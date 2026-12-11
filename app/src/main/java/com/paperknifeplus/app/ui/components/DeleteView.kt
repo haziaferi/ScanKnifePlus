@@ -178,7 +178,7 @@ fun DeleteView(
                     ToolState.CONFIGURING -> {
                         ToolConfigLayout(
                             save = saveLauncher,
-                            action = stringResource(R.string.delete_delete_pages, pagesToDeleteSet.size),
+                            action = pluralStringResource(R.plurals.delete_delete_pages, pagesToDeleteSet.size, pagesToDeleteSet.size),
                             onAction = { saveLauncher.launch(outputFileName(pdfBaseName(fileName) + "-cleaned", "pdf")) },
                             actionEnabled = pagesToDeleteSet.isNotEmpty() && pagesToDeleteSet.size < pageCount,
                             scroll = false

@@ -107,7 +107,7 @@ class DeleteViewTest {
         rule.waitForIdle()
 
         source.runOutOfMemory()
-        rule.onNodeWithText("Delete 1 pages").performClick()
+        rule.onNodeWithText("Delete 1 page").performClick()
         // Back on page selection, which the failure handler shows after its message (reading the screen runs the main thread's queue).
         // Wait for the failure's own message: the Delete button still shows before the failure arrives, so waiting for it let a slow CI
         // runner check too early (reading the screen runs the main thread's queue, where the message is posted).

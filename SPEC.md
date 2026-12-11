@@ -1195,13 +1195,14 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 | Protect | "Protect PDF" | "Proteggi il PDF" |
 | Repair | "Repair PDF" | "Ripara il PDF" |
 | Split, Pick pages | "Extract 1 page" / "Extract 3 pages" | "Estrai 1 pagina" / "Estrai 3 pagine" |
+| Delete | "Delete 1 page" / "Delete 3 pages" | "Elimina 1 pagina" / "Elimina 3 pagine" |
 | Split, several files | "Split into 6 files" | |
 | Merge | "Merge 3 files" | |
 | PDF to ZIP | "Convert and save ZIP" | |
 | PDF to image | "Convert 1 page to PNG" / "Convert 3 pages to PNG" | "Converti 1 pagina in PNG" / "Converti 3 pagine in PNG" |
 | Image to PDF | "Create PDF from 1 image" / "Create PDF from 3 images" | "Crea un PDF da 1 immagine" / "Crea un PDF da 3 immagini" |
 
-**Evidence:** #84. PDF to image's and Image to PDF's labels take their count from `R.plurals.pdf2img_convert_pages_to` and `R.plurals.img2pdf_create_pdf_from_images` (`PdfToImageView.kt`, `ImageToPdfView.kt`), checked 2026-12-11; other counts shown before a commit stay in the card above it.
+**Evidence:** #84, #93. Split's, Delete's, PDF to image's and Image to PDF's labels take their count from `R.plurals.split_extract_pages`, `R.plurals.delete_delete_pages`, `R.plurals.pdf2img_convert_pages_to` and `R.plurals.img2pdf_create_pdf_from_images` (`SplitView.kt`, `DeleteView.kt`, `PdfToImageView.kt`, `ImageToPdfView.kt`), checked 2026-12-11; other counts shown before a commit stay in the card above it.
 
 **Acceptance:** Each tool's commit reads its row's label in each language.
 
@@ -1221,11 +1222,13 @@ ScanKnife+ is a personal-use fork of PaperKnife+, a Kotlin and Jetpack Compose P
 
 ### D-R84 · New-PDF line
 
-**Rule:** On the screens of the seven commits in R83 that save one PDF, the line above the button reads "Saves a new PDF. The original stays as it is." ("Salva un nuovo PDF. L'originale resta com'è.").
+**Rule:** On the commit screens of Compress, Crop, Grayscale, Remove links, Protect, Repair and Split's Pick pages (rows of R83), the line above the button reads "Saves a new PDF. The original stays as it is." ("Salva un nuovo PDF. L'originale resta com'è.").
+
+**Evidence:** These seven views pass `savesNewPdf = true` to `ToolConfigLayout`; Delete does not; checked 2026-12-11.
 
 **Acceptance:** `ToolLabelsTest` passes.
 
-**Since:** 2026-11-24 · owner · migrated
+**Since:** 2026-12-11 · owner · migrated
 
 ### D-R85 · Done screens
 
