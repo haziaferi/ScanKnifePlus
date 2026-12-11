@@ -261,7 +261,7 @@ fun PdfToImageView(
                 }
                 ToolState.SUCCESS -> {
                     SuccessView(
-                        message = stringResource(R.string.pdf2img_images_exported),
+                        message = pluralStringResource(R.plurals.pdf2img_images_exported, selectedPages.size),
                         subMessage = stringResource(R.string.pdf2img_pages_saved_to_zip, selectedPages.size),
                         result = outputUri?.let { ToolResult(it, fileName, ZIP_MIME) },
                         onDone = onBack,

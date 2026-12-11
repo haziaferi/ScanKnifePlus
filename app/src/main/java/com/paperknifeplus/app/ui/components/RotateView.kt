@@ -225,7 +225,7 @@ fun RotateView(
                     }
                     ToolState.SUCCESS -> {
                         SuccessView(
-                            message = stringResource(R.string.rotate_rotate_complete),
+                            message = pluralStringResource(R.plurals.rotate_rotate_complete, pageRotations.values.count { it != 0 }),
                             subMessage = stringResource(R.string.rotate_orientation_updated_successfully),
                             result = outputUri?.let { ToolResult(it, fileName, password = unlockPassword.ifEmpty { null }) },
                             onDone = onBack,
